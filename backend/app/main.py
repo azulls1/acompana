@@ -237,6 +237,20 @@ def entregables():
             "ultimo_paquete": consultas.ultimo_paquete(), "recientes": consultas.paquetes_recientes()}
 
 
+# Tipo de contenido por extensión: el del sistema (mimetypes) no conoce .docx/.md/.yaml en la imagen del contenedor
+TIPOS_ARCHIVO = {
+    ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    ".md": "text/markdown; charset=utf-8",
+    ".yaml": "text/plain; charset=utf-8",
+    ".yml": "text/plain; charset=utf-8",
+}
+
+
+def tipo_de_archivo(destino) -> str | None:
+    """Tipo propio de la extensión, o None para que FileResponse lo deduzca (pdf, zip, png, csv...)."""
+    return TIPOS_ARCHIVO.get(destino.suffix.lower())
+
+
 @app.get("/api/entregables/archivo")
 def entregable_archivo(ruta: str, ver: bool = False):
     """Descarga (o muestra en línea, con ver=1) un archivo del catálogo. Solo se sirven rutas registradas."""
@@ -246,8 +260,8 @@ def entregable_archivo(ruta: str, ver: bool = False):
     if not registro or base not in destino.parents or not destino.is_file():
         raise HTTPException(404, "Archivo no encontrado")
     if ver:
-        return FileResponse(destino, content_disposition_type="inline", filename=destino.name)
-    return FileResponse(destino, filename=destino.name)
+        return FileResponse(destino, media_type=tipo_de_archivo(destino), content_disposition_type="inline", filename=destino.name)
+    return FileResponse(destino, media_type=tipo_de_archivo(destino), filename=destino.name)
 
 
 @app.post("/api/entregables/generar", status_code=202, dependencies=[Depends(desde_el_portal)])

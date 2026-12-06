@@ -110,6 +110,37 @@ def test_solo_se_sirven_archivos_del_catalogo(cliente, monkeypatch):
     assert cliente.get("/api/entregables/archivo", params={"ruta": "secreto.txt"}).status_code == 404
 
 
+@pytest.mark.parametrize("nombre,tipo", [
+    ("a.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"),
+    ("A.DOCX", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"),
+    ("leeme.md", "text/markdown; charset=utf-8"),
+    ("config.yaml", "text/plain; charset=utf-8"),
+    ("config.yml", "text/plain; charset=utf-8"),
+    ("doc.pdf", "application/pdf"),
+    ("figura.png", "image/png"),
+    ("paquete.zip", "application/zip"),
+])
+@pytest.mark.parametrize("ver", [False, True])
+def test_tipo_de_contenido_por_extension(cliente, monkeypatch, tmp_path, nombre, tipo, ver):
+    """.docx, .md y .yaml no dependen del tipo que conozca el sistema: salen con su tipo, con descarga y en línea."""
+    from app import config, consultas
+    (tmp_path / nombre).write_bytes(b"contenido")
+    monkeypatch.setenv("ENTREGABLES_DIR", str(tmp_path))
+    config.config.cache_clear()
+    monkeypatch.setattr(consultas, "entregable_por_ruta", lambda ruta: {"ruta": ruta})
+    r = cliente.get("/api/entregables/archivo", params={"ruta": nombre, "ver": ver})
+    assert r.status_code == 200 and r.headers["content-type"] == tipo
+
+
+def test_el_docx_real_del_catalogo_sale_con_su_tipo(cliente, monkeypatch):
+    from app import config, consultas
+    monkeypatch.setattr(consultas, "entregable_por_ruta", lambda ruta: {"ruta": ruta})
+    docx = next(p for p in config.config().dir_entregables.rglob("*.docx"))
+    ruta = docx.relative_to(config.config().dir_entregables).as_posix()
+    r = cliente.get("/api/entregables/archivo", params={"ruta": ruta})
+    assert r.headers["content-type"] == "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+
+
 def test_no_se_ofrece_la_version_de_revision(sin_base):
     from app import config
     nombres = [p.name for p in config.config().dir_entregables.rglob("*") if p.is_file()]
