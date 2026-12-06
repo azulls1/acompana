@@ -50,7 +50,14 @@ bash scripts/verificar.sh --e2e      # además, un recorrido con navegador sin v
 ```
 
 Imprime una tabla final con cada paso en OK o FALLA y sale con el número de fallas. El flujo `.github/workflows/ci.yml` corre los
-mismos pasos más el escaneo de secretos sobre todo el historial y la auditoría de dependencias.
+mismos pasos más el escaneo de secretos sobre todo el historial (Betterleaks 1.9.0 fijado por versión y checksum, salida
+redactada, reglas en `.betterleaks.toml`) y la auditoría de dependencias (`pip-audit` y `npm audit --omit=dev`). El recorrido
+`--e2e` necesita un Chromium sin ventana ya descargado (`cd frontend && npx playwright-core install chromium-headless-shell`, o la
+variable `CHROMIUM` con su ruta) y levanta solo la API local y un servidor estático; no toca producción.
+
+Política de la auditoría de dependencias: la de Python bloquea con cualquier aviso; la de npm bloquea con avisos críticos y deja el
+informe completo en el registro. Excepción vigente (6-dic-2026): dos avisos altos de `@angular/router` 22.2.0 que solo afectan al
+renderizado en el servidor (SSR), que este portal no usa (nginx sirve archivos estáticos). Se cierran al subir Angular a 22.3.
 
 ## Ganchos de git (una vez por clon)
 

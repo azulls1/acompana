@@ -1,0 +1,109 @@
+# Integración continua de Acompaña. Los pasos de `verificar` son los de `bash scripts/verificar.sh` (el mismo comando que se corre en
+# local); `secretos` y `dependencias` añaden lo que no corre en local. No despliega: el despliegue es manual (`bash deploy/deploy.sh`).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BETTERLEAKS_VERSION: "1.9.0"
+  # sha256 de betterleaks_1.9.0_linux_x64.tar.gz según el checksums.txt de la versión
+  BETTERLEAKS_SHA256: "f8b185a39ffcece2a1ca82bf3a4e7435cd81963ffd16b7a9128daf75f35f6de7"
+  PIP_AUDIT_VERSION: "2.10.1"
+
+jobs:
+  verificar:
+    name: Pruebas, build, estilo y menciones
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Dependencias del backend
+        run: pip install -r backend/requirements.txt -r backend/requirements-dev.txt
+      - name: "Verificar: pytest, ng build, guardián de estilo, bash -n y menciones prohibidas"
+        run: bash scripts/verificar.sh
+
+  e2e:
+    name: Recorrido con navegador sin ventana
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    needs: verificar
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Dependencias
+        run: |
+          pip install -r backend/requirements.txt
+          cd frontend && npm ci --no-audit --no-fund
+          npx playwright-core install --with-deps chromium-headless-shell
+      - name: Build y recorrido
+        run: |
+          cd frontend && npx ng build && cd ..
+          node scripts/e2e.mjs
+
+  secretos:
+    name: Secretos en todo el historial (betterleaks)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # TODA la historia: un secreto borrado sigue en el clon de todos
+      - name: Instalar betterleaks fijado por versión y checksum
+        run: |
+          curl -sSfL -o bl.tar.gz "https://github.com/betterleaks/betterleaks/releases/download/v${BETTERLEAKS_VERSION}/betterleaks_${BETTERLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${BETTERLEAKS_SHA256}  bl.tar.gz" | sha256sum -c -
+          tar -xzf bl.tar.gz betterleaks
+          rm bl.tar.gz
+      - name: "Escanear con salida redactada (nunca se imprime el valor del secreto)"
+        run: ./betterleaks git . -c .betterleaks.toml --redact --no-banner
+
+  dependencias:
+    name: Auditoría de dependencias
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - name: pip-audit (dependencias de ejecución del backend)
+        run: |
+          pip install "pip-audit==${PIP_AUDIT_VERSION}"
+          pip-audit --progress-spinner off -r backend/requirements.txt
+      - name: "npm audit de producción: bloquea solo lo crítico; el informe completo queda en el registro"
+        working-directory: frontend
+        run: |
+          npm audit --omit=dev || true
+          npm audit --omit=dev --audit-level=critical
