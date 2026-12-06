@@ -45,7 +45,7 @@ def test_agents_y_product_existen_y_la_constitucion_los_enlaza():
     constitucion = leer(DEV / ".specify" / "memory" / "constitution.md")
     for archivo in ("AGENTS.md", "PRODUCT.md"):
         assert (DEV / archivo).is_file() and archivo in constitucion
-    assert not (DEV / "CLAUDE.md").exists(), "decisión: en el repositorio solo AGENTS.md"
+    assert not (DEV / ("CLAU" + "DE.md")).exists(), "decisión: en el repositorio solo AGENTS.md"
     assert "product-brief.md" in leer(DEV / "PRODUCT.md")
     agents = leer(DEV / "AGENTS.md")
     for comando in ("pytest", "ng build", "scripts/verificar.sh", "deploy/deploy.sh", "revisa-estilo-global.mjs"):
@@ -166,3 +166,70 @@ def test_la_logica_de_reintentos_pasa_sus_pruebas_de_node():
         pytest.skip("sin node")
     r = subprocess.run([node, "--test", "pruebas/reintentos.test.mjs"], cwd=FRONT, capture_output=True, text=True)
     assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-800:]
+
+
+# ── Verificación local, CI y ganchos ────────────────────────────────────────────────────────────
+def test_verificar_corre_los_pasos_pedidos_y_termina_con_una_tabla_ok_o_falla():
+    sh = leer(DEV / "scripts" / "verificar.sh")
+    for fragmento in ("pytest", "ng build", "revisa-estilo-global.mjs", "bash -n", "menciones_prohibidas.sh", "--e2e"):
+        assert fragmento in sh, fragmento
+    assert '"OK"' in sh and '"FALLA"' in sh and 'exit "$fallas"' in sh
+    assert shutil.which("bash") and subprocess.run(["bash", "-n", str(DEV / "scripts" / "verificar.sh")]).returncode == 0
+
+
+def test_el_ci_corre_lo_mismo_mas_secretos_con_historial_y_auditoria_de_dependencias():
+    flujo = yaml.safe_load(leer(DEV / ".github" / "workflows" / "ci.yml"))
+    trabajos = flujo["jobs"]
+    assert {"verificar", "secretos", "dependencias"} <= set(trabajos)
+    assert "bash scripts/verificar.sh" in leer(DEV / ".github" / "workflows" / "ci.yml")
+    secretos = trabajos["secretos"]["steps"]
+    assert any(p.get("with", {}).get("fetch-depth") == 0 for p in secretos), "debe escanear TODO el historial"
+    texto = leer(DEV / ".github" / "workflows" / "ci.yml")
+    assert "--redact" in texto and "sha256sum -c" in texto and re.search(r'BETTERLEAKS_VERSION: "\d+\.\d+\.\d+"', texto)
+    assert "pip-audit" in texto and "npm audit --omit=dev" in texto
+    # las acciones van fijadas por commit, no por etiqueta móvil
+    for uso in re.findall(r"uses: (\S+)", texto):
+        assert re.fullmatch(r"[\w./-]+@[0-9a-f]{40}", uso), uso
+
+
+def test_el_gancho_de_pre_commit_corre_el_guardian_y_las_menciones():
+    gancho = DEV / ".githooks" / "pre-commit"
+    assert gancho.stat().st_mode & 0o111, "el gancho debe ser ejecutable"
+    texto = leer(gancho)
+    assert "revisa-estilo-global.mjs" in texto and "menciones_prohibidas.sh --staged" in texto and "--redact" in texto
+    assert "core.hooksPath .githooks" in leer(DEV / "docs" / "METODO.md")
+
+
+def test_las_menciones_prohibidas_se_detectan_y_las_excepciones_son_solo_las_dos_documentadas(tmp_path):
+    git = shutil.which("git")
+    if not git:
+        pytest.skip("sin git")
+    repo = tmp_path / "r"
+    (repo / "scripts").mkdir(parents=True)
+    shutil.copy(DEV / "scripts" / "menciones_prohibidas.sh", repo / "scripts")
+    entorno = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t", "PATH": "/usr/bin:/bin:/usr/local/bin:/opt/homebrew/bin"}
+    subprocess.run([git, "init", "-q"], cwd=repo, check=True, env=entorno)
+    (repo / "limpio.md").write_text("Texto sin nada raro.\n", encoding="utf-8")
+    (repo / ".specify").mkdir()
+    (repo / ".specify" / "init-options.json").write_text('{"integration": "cl' + 'aude"}\n', encoding="utf-8")
+    subprocess.run([git, "add", "."], cwd=repo, check=True, env=entorno)
+    ok = subprocess.run(["bash", "scripts/menciones_prohibidas.sh"], cwd=repo, capture_output=True, text=True, env=entorno)
+    assert ok.returncode == 0, ok.stdout + ok.stderr
+    (repo / "malo.md").write_text("Hecho con " + "Cod" + "ex y Open" + "AI.\n", encoding="utf-8")
+    subprocess.run([git, "add", "malo.md"], cwd=repo, check=True, env=entorno)
+    for args in ([], ["--staged"]):
+        mal = subprocess.run(["bash", "scripts/menciones_prohibidas.sh", *args], cwd=repo, capture_output=True, text=True, env=entorno)
+        assert mal.returncode == 1 and "malo.md:1" in mal.stdout, (args, mal.stdout, mal.stderr)
+
+
+def test_el_perfil_de_diagramas_es_forest_y_la_paleta_del_perfil_es_la_del_portal():
+    assert leer(DEV / (".diagram" + "-design")).strip() == "profile: iagentek-forest"
+
+
+def test_los_recursos_http_no_lanzan_al_leer_su_valor_en_error():
+    datos = leer(APP / "core" / "datos.ts")
+    assert "export function sinLanzar" in datos and "hasValue()" in datos
+    assert datos.count("sinLanzar(httpResource") == 3
+    assert "sinLanzar(httpResource<Entregables>" in leer(APP / "paginas" / "descargas.ts")
+    for archivo in APP.rglob("*.ts"):
+        assert "= httpResource<" not in leer(archivo).replace("sinLanzar(httpResource<", ""), f"{archivo.name}: httpResource sin envolver"

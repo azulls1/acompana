@@ -4,6 +4,7 @@ import { Encabezado } from '../componentes/encabezado';
 import { Estado } from '../componentes/estado';
 import { Icono, NombreIcono } from '../componentes/icono';
 import { Kpi } from '../componentes/kpi';
+import { sinLanzar } from '../core/datos';
 import { kb } from '../core/formato';
 import { ArchivoEntregable, Entregables, Paquete } from '../core/modelos';
 
@@ -164,7 +165,7 @@ const ICONO_TIPO: Record<string, NombreIcono> = { Documento: 'libro', PDF: 'arch
 export class DescargasPagina {
   private readonly http = inject(HttpClient);
   private temporizador: ReturnType<typeof setTimeout> | undefined;
-  protected readonly r = httpResource<Entregables>(() => '/api/entregables');
+  protected readonly r = sinLanzar(httpResource<Entregables>(() => '/api/entregables'));
   protected readonly kb = kb;
   protected readonly verLeeme = signal(false);
   protected readonly generando = signal(false);
