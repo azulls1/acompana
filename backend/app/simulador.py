@@ -60,9 +60,9 @@ AJUSTE_NEGATIVA = {"insistir": -0.25, "esperar": 0.0, "avisar": 0.30}  # por int
 
 
 def fmt(x: float, dec: int = 2, signo: bool = False) -> str:
-    """Número con coma decimal, como en el documento (los textos del rastro llegan listos para mostrarse)."""
+    """Número con punto decimal (es-MX), como en el documento (los textos del rastro llegan listos para mostrarse)."""
     t = f"{x:+.{dec}f}" if signo else f"{x:.{dec}f}"
-    return t.replace(".", ",").replace("-", "\u2212")
+    return t.replace("-", "\u2212")
 
 
 class ErrorSimulador(ValueError):
