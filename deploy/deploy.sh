@@ -44,8 +44,11 @@ psql_() { docker exec -i "$DB" psql -v ON_ERROR_STOP=1 -q -U "$DB_SUPERUSUARIO" 
 psql_ < db/migraciones/001_esquema.sql
 psql_ < db/migraciones/003_contenido.sql
 psql_ < db/catalogo_entregables.sql
-# Siempre al final: reaplica RLS y revoca anon/authenticated en cualquier tabla nueva
-psql_ -v app_password="'$ACOMPANA_DB_PASSWORD'" < db/migraciones/002_seguridad.sql 2>&1 | grep -v NOTICE || true
+# Siempre al final: reaplica RLS y revoca anon/authenticated en cualquier tabla nueva.
+# Solo se filtra la salida (grep puede no encontrar nada): el código de psql se propaga con pipefail y detiene el despliegue.
+if ! psql_ -v app_password="'$ACOMPANA_DB_PASSWORD'" < db/migraciones/002_seguridad.sql 2>&1 | { grep -v NOTICE || true; }; then
+  echo "La migración de seguridad (002_seguridad.sql) falló: se detiene el despliegue"; exit 1
+fi
 
 echo "── Imágenes"
 docker build -q -f backend/Dockerfile -t "acompana-backend:$TAG" -t acompana-backend:latest .
@@ -70,7 +73,8 @@ done
 echo "── Contenedores"
 docker ps --filter name=acompana_ --format '{{.Names}}  {{.Status}}' | sed 's/\.[a-z0-9]\{25\}//'
 echo "── Contenido servido"
-sleep 6
-curl -s -o /dev/null -w "web  %{http_code}  %{content_type}\n" "https://$DOMINIO/"
-curl -s -w "\n" "https://$DOMINIO/api/health"
+# --fail: un 4xx/5xx (p. ej. el 503 de /api/health cuando db o redis fallan) hace que el despliegue termine con error.
+# Los reintentos cubren el arranque de los contenedores nuevos y la emisión del certificado.
+curl -sS --fail --retry 10 --retry-delay 3 --retry-all-errors --max-time 15 -o /dev/null -w "web  %{http_code}  %{content_type}\n" "https://$DOMINIO/"
+curl -sS --fail --retry 10 --retry-delay 3 --retry-all-errors --max-time 15 -w "\n" "https://$DOMINIO/api/health"
 REMOTO

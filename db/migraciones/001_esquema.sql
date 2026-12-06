@@ -52,4 +52,20 @@ create table if not exists public."Acompana_paquetes" (
     completado_en  timestamptz
 );
 
+-- Seguridad en la MISMA transacción que crea las tablas: Supabase abre las tablas nuevas de public a anon y
+-- authenticated, así que no puede haber un instante (ni una falla posterior) en que queden con esos privilegios.
+-- Sin políticas ni permisos para acompana_app aquí: lo concede 002_seguridad.sql (que reaplica todo esto).
+alter table public."Acompana_contenido"     enable row level security;
+alter table public."Acompana_contenido"     force row level security;
+revoke all on public."Acompana_contenido"     from anon, authenticated;
+alter table public."Acompana_entrenamientos" enable row level security;
+alter table public."Acompana_entrenamientos" force row level security;
+revoke all on public."Acompana_entrenamientos" from anon, authenticated;
+alter table public."Acompana_entregables"   enable row level security;
+alter table public."Acompana_entregables"   force row level security;
+revoke all on public."Acompana_entregables"   from anon, authenticated;
+alter table public."Acompana_paquetes"      enable row level security;
+alter table public."Acompana_paquetes"      force row level security;
+revoke all on public."Acompana_paquetes"      from anon, authenticated;
+
 commit;

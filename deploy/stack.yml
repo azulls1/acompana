@@ -80,7 +80,10 @@ services:
 
   redis:
     image: redis:7-alpine
-    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
+    # Broker y resultados de Celery: noeviction (nunca se desaloja una tarea ya aceptada; si se llena, rechaza
+    # escrituras en vez de perder datos) y AOF en un volumen para sobrevivir a reinicios.
+    command: ["redis-server", "--save", "", "--appendonly", "yes", "--appendfsync", "everysec", "--maxmemory", "64mb", "--maxmemory-policy", "noeviction"]
+    volumes: [redis_datos:/data]
     networks: [interna]
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
@@ -90,7 +93,7 @@ services:
     deploy:
       replicas: 1
       restart_policy: *reinicio
-      resources: { limits: { memory: 96M } }
+      resources: { limits: { memory: 128M } }  # holgura para la reescritura del AOF
 
   web:
     image: acompana-frontend:${TAG}
@@ -113,6 +116,7 @@ services:
 
 volumes:
   paquetes:   # ZIP de entregables generados desde la web (compartido por api y worker)
+  redis_datos:   # AOF de Redis: la cola y los resultados sobreviven a un reinicio
 
 networks:
   interna:
