@@ -22,12 +22,17 @@ deploy/.env.deploy
 
 .paquetes_local/
 
-# Herramientas de trabajo locales (solo se versiona la constitución)
-_bmad/
+# Herramientas de trabajo locales. Se versiona solo lo que fija su versión y lo propio del proyecto:
+# la constitución, las opciones de Spec Kit y el manifiesto de BMad (restauración en docs/METODO.md).
+_bmad/*
+!_bmad/_config/
+_bmad/_config/*
+!_bmad/_config/manifest.yaml
 .specify/*
 !.specify/memory/
 .specify/memory/*
 !.specify/memory/constitution.md
+!.specify/init-options.json
 
 # Carpetas que generan los instaladores de Spec Kit y BMad (no se versionan).
 # Se escriben con una clase de caracteres para que el nombre no aparezca literal en lo versionado.
