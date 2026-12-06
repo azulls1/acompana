@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secuencia del paso, del refuerzo y del entrenamiento</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&amp;family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --color-paper: #F7F8F7; --color-ink: #04202C; --color-muted: #5B7065; --color-accent: #304040;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-title: 'Sora', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink);
+  min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 1rem; }
+.frame { max-width: 1280px; width: 100%; }
+.diagram-container { width: 100%; overflow-x: auto; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+h1 { font-family: var(--font-title); font-size: clamp(1.4rem, 2vw + 0.75rem, 1.9rem); font-weight: 600;
+  letter-spacing: -0.02em; line-height: 1.15; color: var(--color-ink); margin-bottom: 1.5rem; }
+svg { width: 100%; min-width: 1280px; display: block; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Secuencia · diagrama Forest</p>
+<h1>Secuencia del paso, del refuerzo y del entrenamiento</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 1280 984" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="secuencia-simulador-title secuencia-simulador-desc">
+<title id="secuencia-simulador-title">Secuencia del paso, del refuerzo y del entrenamiento</title>
+<desc id="secuencia-simulador-desc">Secuencia entre navegador, API, PostgreSQL, Redis y el worker de Celery: POST /api/simulador/paso, POST /api/simulador/refuerzo y POST /api/simulador/entrenamiento con su sondeo de resultado.</desc>
+<defs>
+<marker id="secuencia-simulador-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5B7065"/></marker>
+<marker id="secuencia-simulador-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#04202C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#F7F8F7"/>
+<rect x="24" y="128" width="1232" height="164" rx="4" fill="rgba(4,32,44,0.02)" stroke="rgba(4,32,44,0.22)" stroke-width="1"/>
+<rect x="24" y="128" width="147" height="16" rx="2" fill="#F7F8F7" stroke="rgba(4,32,44,0.22)" stroke-width="1"/>
+<text x="32" y="139.5" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.12em">A · UN PASO DEL AGENTE</text>
+<rect x="24" y="308" width="1232" height="164" rx="4" fill="rgba(4,32,44,0.02)" stroke="rgba(4,32,44,0.22)" stroke-width="1"/>
+<rect x="24" y="308" width="164" height="16" rx="2" fill="#F7F8F7" stroke="rgba(4,32,44,0.22)" stroke-width="1"/>
+<text x="32" y="319.5" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.12em">B · REFUERZO DEL MARCADOR</text>
+<rect x="24" y="488" width="1232" height="404" rx="4" fill="rgba(4,32,44,0.02)" stroke="rgba(4,32,44,0.22)" stroke-width="1"/>
+<rect x="24" y="488" width="182" height="16" rx="2" fill="#F7F8F7" stroke="rgba(4,32,44,0.22)" stroke-width="1"/>
+<text x="32" y="499.5" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.12em">C · ENTRENAMIENTO CON CELERY</text>
+<line x1="150" y1="104" x2="150" y2="900" stroke="rgba(4,32,44,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="420" y1="104" x2="420" y2="900" stroke="rgba(4,32,44,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="690" y1="104" x2="690" y2="900" stroke="rgba(4,32,44,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="930" y1="104" x2="930" y2="900" stroke="rgba(4,32,44,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="1150" y1="104" x2="1150" y2="900" stroke="rgba(4,32,44,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
+<path d="M 150,178 L 420,178" fill="none" stroke="#04202C" stroke-width="1.6" marker-end="url(#secuencia-simulador-arrow-accent)"/>
+<path d="M 420,212 L 446,212 Q 454,212 454,220 L 454,222 Q 454,230 446,230 L 420,230" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#secuencia-simulador-arrow)"/>
+<path d="M 420,258 L 150,258" fill="none" stroke="#5B7065" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#secuencia-simulador-arrow)"/>
+<path d="M 150,358 L 420,358" fill="none" stroke="#04202C" stroke-width="1.6" marker-end="url(#secuencia-simulador-arrow-accent)"/>
+<path d="M 420,392 L 446,392 Q 454,392 454,400 L 454,402 Q 454,410 446,410 L 420,410" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#secuencia-simulador-arrow)"/>
+<path d="M 420,438 L 150,438" fill="none" stroke="#5B7065" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#secuencia-simulador-arrow)"/>
+<path d="M 150,538 L 420,538" fill="none" stroke="#04202C" stroke-width="1.6" marker-end="url(#secuencia-simulador-arrow-accent)"/>
+<path d="M 420,578 L 690,578" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#secuencia-simulador-arrow)"/>
+<path d="M 420,618 L 930,618" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#secuencia-simulador-arrow)"/>
+<path d="M 420,658 L 150,658" fill="none" stroke="#5B7065" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#secuencia-simulador-arrow)"/>
+<path d="M 1150,698 L 930,698" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#secuencia-simulador-arrow)"/>
+<path d="M 1150,732 L 1176,732 Q 1184,732 1184,740 L 1184,742 Q 1184,750 1176,750 L 1150,750" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#secuencia-simulador-arrow)"/>
+<path d="M 1150,778 L 690,778" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#secuencia-simulador-arrow)"/>
+<path d="M 150,818 L 420,818" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#secuencia-simulador-arrow)"/>
+<path d="M 420,858 L 150,858" fill="none" stroke="#5B7065" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#secuencia-simulador-arrow)"/>
+<rect x="210" y="159" width="150" height="12" rx="2" fill="#F7F8F7"/>
+<text x="285" y="168" fill="#04202C" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.02em">POST /api/simulador/paso</text>
+<rect x="190" y="239" width="190" height="12" rx="2" fill="#F7F8F7"/>
+<text x="285" y="248" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.02em">200 · pasos, pizarra y opciones</text>
+<rect x="198.5" y="339" width="173" height="12" rx="2" fill="#F7F8F7"/>
+<text x="285" y="348" fill="#04202C" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.02em">POST /api/simulador/refuerzo</text>
+<rect x="193" y="419" width="184" height="12" rx="2" fill="#F7F8F7"/>
+<text x="285" y="428" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.02em">200 · memoria nueva y opciones</text>
+<rect x="184" y="519" width="202" height="12" rx="2" fill="#F7F8F7"/>
+<text x="285" y="528" fill="#04202C" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.02em">POST /api/simulador/entrenamiento</text>
+<rect x="497.5" y="559" width="115" height="12" rx="2" fill="#F7F8F7"/>
+<text x="555" y="568" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.02em">INSERT · pendiente</text>
+<rect x="729.5" y="599" width="161" height="12" rx="2" fill="#F7F8F7"/>
+<text x="810" y="608" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.02em">apply_async · task_id = id</text>
+<rect x="230" y="639" width="110" height="12" rx="2" fill="#F7F8F7"/>
+<text x="285" y="648" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.02em">202 · id y estado</text>
+<rect x="988" y="679" width="104" height="12" rx="2" fill="#F7F8F7"/>
+<text x="1040" y="688" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.02em">consume la tarea</text>
+<rect x="726.5" y="759" width="167" height="12" rx="2" fill="#F7F8F7"/>
+<text x="810" y="768" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.02em">UPDATE · completada y curva</text>
+<rect x="172.5" y="799" width="225" height="12" rx="2" fill="#F7F8F7"/>
+<text x="285" y="808" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.02em">GET /api/simulador/entrenamiento/{id}</text>
+<rect x="195.5" y="839" width="179" height="12" rx="2" fill="#F7F8F7"/>
+<text x="285" y="848" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.02em">200 · curva y valores finales</text>
+<rect x="62" y="40" width="176" height="64" rx="6" fill="#F7F8F7"/>
+<rect x="62" y="40" width="176" height="64" rx="6" fill="rgba(4,32,44,0.03)" stroke="rgba(4,32,44,0.35)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="150" y="66.8375" fill="#04202C" font-size="13" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Navegador</text>
+<text x="150" y="85.2375" fill="#5B7065" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">memoria del robot</text>
+<rect x="332" y="40" width="176" height="64" rx="6" fill="#F7F8F7"/>
+<rect x="332" y="40" width="176" height="64" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<text x="420" y="66.8375" fill="#04202C" font-size="13" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">API</text>
+<text x="420" y="85.2375" fill="#5B7065" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">FastAPI · :8000</text>
+<rect x="602" y="40" width="176" height="64" rx="6" fill="#F7F8F7"/>
+<rect x="602" y="40" width="176" height="64" rx="6" fill="rgba(4,32,44,0.05)" stroke="#5B7065" stroke-width="1"/>
+<text x="690" y="66.8375" fill="#04202C" font-size="13" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">PostgreSQL</text>
+<text x="690" y="85.2375" fill="#5B7065" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">Supabase · Acompana_*</text>
+<rect x="842" y="40" width="176" height="64" rx="6" fill="#F7F8F7"/>
+<rect x="842" y="40" width="176" height="64" rx="6" fill="rgba(4,32,44,0.05)" stroke="#5B7065" stroke-width="1"/>
+<text x="930" y="66.8375" fill="#04202C" font-size="13" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Redis 7</text>
+<text x="930" y="85.2375" fill="#5B7065" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">broker y resultados</text>
+<rect x="1062" y="40" width="176" height="64" rx="6" fill="#F7F8F7"/>
+<rect x="1062" y="40" width="176" height="64" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<text x="1150" y="66.8375" fill="#04202C" font-size="13" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Worker</text>
+<text x="1150" y="85.2375" fill="#5B7065" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">Celery · concurrencia 2</text>
+<text x="466" y="225" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="500">valida y simula (sin guardar nada)</text>
+<text x="466" y="405" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="500">verifica la decisión y aplica Q ← Q + α·(r − Q)</text>
+<text x="1138" y="745" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="500" text-anchor="end">entrena con la persona simulada</text>
+<line x1="32" y1="924" x2="1248" y2="924" stroke="rgba(4,32,44,0.1)" stroke-width="0.8"/>
+<text x="32" y="952" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.14em">LEYENDA</text>
+<line x1="128" y1="949" x2="156" y2="949" stroke="#04202C" stroke-width="1.6" marker-end="url(#secuencia-simulador-arrow-accent)"/>
+<text x="168" y="953" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Petición</text>
+<line x1="258" y1="949" x2="286" y2="949" stroke="#5B7065" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#secuencia-simulador-arrow)"/>
+<text x="298" y="953" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Respuesta</text>
+<line x1="398" y1="949" x2="426" y2="949" stroke="#5B7065" stroke-width="1.2" marker-end="url(#secuencia-simulador-arrow)"/>
+<text x="438" y="953" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Llamada interna</text>
+<rect x="568" y="941" width="28" height="16" rx="4" fill="rgba(4,32,44,0.05)" stroke="#5B7065" stroke-width="1"/>
+<text x="608" y="953" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Almacén</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

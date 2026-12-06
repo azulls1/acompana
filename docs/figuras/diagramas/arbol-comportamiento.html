@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Árbol de comportamiento de la toma de medicamento</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&amp;family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --color-paper: #F7F8F7; --color-ink: #04202C; --color-muted: #5B7065; --color-accent: #304040;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-title: 'Sora', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink);
+  min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 1rem; }
+.frame { max-width: 1280px; width: 100%; }
+.diagram-container { width: 100%; overflow-x: auto; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+h1 { font-family: var(--font-title); font-size: clamp(1.4rem, 2vw + 0.75rem, 1.9rem); font-weight: 600;
+  letter-spacing: -0.02em; line-height: 1.15; color: var(--color-ink); margin-bottom: 1.5rem; }
+svg { width: 100%; min-width: 1280px; display: block; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Árbol de comportamiento · diagrama Forest</p>
+<h1>Árbol de comportamiento de la toma de medicamento</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 1280 888" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="arbol-comportamiento-title arbol-comportamiento-desc">
+<title id="arbol-comportamiento-title">Árbol de comportamiento de la toma de medicamento</title>
+<desc id="arbol-comportamiento-desc">Árbol de comportamiento con un selector raíz y cinco ramas por prioridad: reflejo de paro, aviso por malestar, entrega de la dosis con sus tres opciones, recarga de batería y reposo.</desc>
+<defs>
+<marker id="arbol-comportamiento-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5B7065"/></marker>
+<marker id="arbol-comportamiento-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#04202C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#F7F8F7"/>
+<path d="M 212,444 L 229,444 Q 237,444 237,436 L 237,104 Q 237,96 245,96 L 262,96" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-comportamiento-arrow)"/>
+<path d="M 237,232 L 262,232" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-comportamiento-arrow)"/>
+<path d="M 237,418 L 262,418" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-comportamiento-arrow)"/>
+<path d="M 237,684 L 262,684" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-comportamiento-arrow)"/>
+<path d="M 212,444 L 229,444 Q 237,444 237,452 L 237,782 Q 237,790 245,790 L 262,790" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-comportamiento-arrow)"/>
+<path d="M 458,96 L 482,96 Q 490,96 490,88 L 490,74 Q 490,66 498,66 L 522,66" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-comportamiento-arrow)"/>
+<path d="M 458,96 L 482,96 Q 490,96 490,104 L 490,118 Q 490,126 498,126 L 522,126" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-comportamiento-arrow)"/>
+<path d="M 458,232 L 482,232 Q 490,232 490,224 L 490,210 Q 490,202 498,202 L 522,202" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-comportamiento-arrow)"/>
+<path d="M 458,232 L 482,232 Q 490,232 490,240 L 490,254 Q 490,262 498,262 L 522,262" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-comportamiento-arrow)"/>
+<path d="M 458,418 L 482,418 Q 490,418 490,410 L 490,346 Q 490,338 498,338 L 522,338" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-comportamiento-arrow)"/>
+<path d="M 490,398 L 522,398" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-comportamiento-arrow)"/>
+<path d="M 458,418 L 482,418 Q 490,418 490,426 L 490,510 Q 490,518 498,518 L 522,518" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-comportamiento-arrow)"/>
+<path d="M 458,684 L 482,684 Q 490,684 490,676 L 490,662 Q 490,654 498,654 L 522,654" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-comportamiento-arrow)"/>
+<path d="M 458,684 L 482,684 Q 490,684 490,692 L 490,706 Q 490,714 498,714 L 522,714" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-comportamiento-arrow)"/>
+<path d="M 748,518 L 766,518 Q 774,518 774,510 L 774,466 Q 774,458 782,458 L 800,458" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-comportamiento-arrow)"/>
+<path d="M 748,518 L 766,518 Q 774,518 774,526 L 774,570 Q 774,578 782,578 L 800,578" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-comportamiento-arrow)"/>
+<path d="M 748,518 L 800,518" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-comportamiento-arrow)"/>
+<rect x="32" y="392" width="180" height="104" rx="6" fill="#F7F8F7"/>
+<rect x="32" y="392" width="180" height="104" rx="6" fill="#EAF0EC" stroke="#04202C" stroke-width="1.6"/>
+<rect x="44" y="399" width="51" height="12" rx="2" fill="#04202C"/>
+<text x="69.5" y="408" fill="#FFFFFF" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">SELECTOR</text>
+<text x="122" y="434.25" fill="#04202C" font-size="14" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Atender</text>
+<text x="122" y="451.75" fill="#04202C" font-size="14" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">la toma</text>
+<text x="122" y="469.95" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">prueba las ramas</text>
+<text x="122" y="483" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">de arriba abajo</text>
+<rect x="262" y="70" width="196" height="52" rx="6" fill="#F7F8F7"/>
+<rect x="262" y="70" width="196" height="52" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="274" y="77" width="56" height="12" rx="2" fill="transparent" stroke="#5B7065" stroke-width="0.8"/>
+<text x="302" y="86" fill="#5B7065" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">SECUENCIA</text>
+<text x="360" y="109.9" fill="#04202C" font-size="12" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">1 · Reflejo de paro</text>
+<rect x="262" y="206" width="196" height="52" rx="6" fill="#F7F8F7"/>
+<rect x="262" y="206" width="196" height="52" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="274" y="213" width="56" height="12" rx="2" fill="transparent" stroke="#5B7065" stroke-width="0.8"/>
+<text x="302" y="222" fill="#5B7065" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">SECUENCIA</text>
+<text x="360" y="245.9" fill="#04202C" font-size="12" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">2 · Aviso por malestar</text>
+<rect x="262" y="392" width="196" height="52" rx="6" fill="#F7F8F7"/>
+<rect x="262" y="392" width="196" height="52" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="274" y="399" width="56" height="12" rx="2" fill="transparent" stroke="#5B7065" stroke-width="0.8"/>
+<text x="302" y="408" fill="#5B7065" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">SECUENCIA</text>
+<text x="360" y="431.9" fill="#04202C" font-size="12" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">3 · Entregar la dosis</text>
+<rect x="262" y="658" width="196" height="52" rx="6" fill="#F7F8F7"/>
+<rect x="262" y="658" width="196" height="52" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="274" y="665" width="56" height="12" rx="2" fill="transparent" stroke="#5B7065" stroke-width="0.8"/>
+<text x="302" y="674" fill="#5B7065" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">SECUENCIA</text>
+<text x="360" y="697.9" fill="#04202C" font-size="12" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">4 · Recargar</text>
+<rect x="262" y="764" width="196" height="52" rx="6" fill="#F7F8F7"/>
+<rect x="262" y="764" width="196" height="52" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="266" y="772" width="3.5" height="36" rx="1.75" fill="#047857"/>
+<text x="360" y="784.875" fill="#04202C" font-size="12" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">5 · Reposo</text>
+<text x="360" y="802.475" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">sin dosis ni recarga</text>
+<rect x="522" y="40" width="226" height="52" rx="26" fill="#F7F8F7"/>
+<rect x="522" y="40" width="226" height="52" rx="26" fill="rgba(4,32,44,0.02)" stroke="rgba(4,32,44,0.30)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="635" y="69.9" fill="#04202C" font-size="12" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">¿Contacto u obstáculo?</text>
+<rect x="522" y="100" width="226" height="52" rx="6" fill="#F7F8F7"/>
+<rect x="522" y="100" width="226" height="52" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="526" y="108" width="3.5" height="36" rx="1.75" fill="#B45309"/>
+<text x="635" y="120.875" fill="#04202C" font-size="12" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Paro inmediato</text>
+<text x="635" y="138.475" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">sin consultar al planificador</text>
+<rect x="522" y="176" width="226" height="52" rx="26" fill="#F7F8F7"/>
+<rect x="522" y="176" width="226" height="52" rx="26" fill="rgba(4,32,44,0.02)" stroke="rgba(4,32,44,0.30)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="635" y="196.875" fill="#04202C" font-size="12" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">¿Malestar intenso?</text>
+<text x="635" y="214.475" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">negativa e intensidad ≥ 0.8</text>
+<rect x="522" y="236" width="226" height="52" rx="6" fill="#F7F8F7"/>
+<rect x="522" y="236" width="226" height="52" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="526" y="244" width="3.5" height="36" rx="1.75" fill="#BE185D"/>
+<text x="635" y="256.875" fill="#04202C" font-size="12" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Avisar a la familia</text>
+<text x="635" y="274.475" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">salta el orden de opciones</text>
+<rect x="522" y="312" width="226" height="52" rx="26" fill="#F7F8F7"/>
+<rect x="522" y="312" width="226" height="52" rx="26" fill="rgba(4,32,44,0.02)" stroke="rgba(4,32,44,0.30)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="635" y="341.9" fill="#04202C" font-size="12" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">¿Hora de la dosis?</text>
+<rect x="522" y="372" width="226" height="52" rx="6" fill="#F7F8F7"/>
+<rect x="522" y="372" width="226" height="52" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="526" y="380" width="3.5" height="36" rx="1.75" fill="#BE185D"/>
+<text x="635" y="392.875" fill="#04202C" font-size="12" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Ordenar opciones</text>
+<text x="635" y="410.475" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">marcador somático: Q</text>
+<rect x="522" y="492" width="226" height="52" rx="6" fill="#F7F8F7"/>
+<rect x="522" y="492" width="226" height="52" rx="6" fill="#EAF0EC" stroke="#04202C" stroke-width="1.6"/>
+<rect x="534" y="499" width="51" height="12" rx="2" fill="transparent" stroke="#04202C" stroke-width="0.8"/>
+<text x="559.5" y="508" fill="#04202C" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">SELECTOR</text>
+<text x="635" y="522.875" fill="#04202C" font-size="12" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Primera opción</text>
+<text x="635" y="540.475" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">no descartada</text>
+<rect x="800" y="432" width="304" height="52" rx="6" fill="#F7F8F7"/>
+<rect x="800" y="432" width="304" height="52" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="804" y="440" width="3.5" height="36" rx="1.75" fill="#B45309"/>
+<text x="952" y="446.35" fill="#04202C" font-size="12" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Insistir con calma</text>
+<text x="952" y="463.95" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">acercar el pastillero · RRT*</text>
+<text x="952" y="477" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">veto si el envase no se reconoce</text>
+<rect x="800" y="492" width="304" height="52" rx="6" fill="#F7F8F7"/>
+<rect x="800" y="492" width="304" height="52" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="804" y="500" width="3.5" height="36" rx="1.75" fill="#B45309"/>
+<text x="952" y="512.875" fill="#04202C" font-size="12" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Esperar diez minutos</text>
+<text x="952" y="530.475" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">temporizador y nueva valoración</text>
+<rect x="800" y="552" width="304" height="52" rx="6" fill="#F7F8F7"/>
+<rect x="800" y="552" width="304" height="52" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="804" y="560" width="3.5" height="36" rx="1.75" fill="#B45309"/>
+<text x="952" y="572.875" fill="#04202C" font-size="12" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Avisar a la familia</text>
+<text x="952" y="590.475" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">abrir el canal con la familia</text>
+<rect x="522" y="628" width="226" height="52" rx="26" fill="#F7F8F7"/>
+<rect x="522" y="628" width="226" height="52" rx="26" fill="rgba(4,32,44,0.02)" stroke="rgba(4,32,44,0.30)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="635" y="657.9" fill="#04202C" font-size="12" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">¿Batería ≤ 20 %?</text>
+<rect x="522" y="688" width="226" height="52" rx="6" fill="#F7F8F7"/>
+<rect x="522" y="688" width="226" height="52" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="526" y="696" width="3.5" height="36" rx="1.75" fill="#047857"/>
+<text x="635" y="708.875" fill="#04202C" font-size="12" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Ir a la base</text>
+<text x="635" y="726.475" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">con dosis pendiente, en cola</text>
+<text x="800" y="60" fill="#04202C" font-size="13" font-family="'DM Sans', system-ui, sans-serif" font-weight="400" font-style="italic">Cada rama prueba su condición y, si se cumple,</text>
+<text x="800" y="78.85" fill="#04202C" font-size="13" font-family="'DM Sans', system-ui, sans-serif" font-weight="400" font-style="italic">ejecuta su acción; si no, el selector pasa a la siguiente.</text>
+<text x="800" y="97.7" fill="#04202C" font-size="13" font-family="'DM Sans', system-ui, sans-serif" font-weight="400" font-style="italic">El orden de arriba abajo es la prioridad.</text>
+<line x1="32" y1="828" x2="1248" y2="828" stroke="rgba(4,32,44,0.1)" stroke-width="0.8"/>
+<text x="32" y="856" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.14em">LEYENDA</text>
+<rect x="128" y="845" width="28" height="16" rx="4" fill="#EAF0EC" stroke="#04202C" stroke-width="1.6"/>
+<text x="168" y="857" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Selector</text>
+<rect x="248" y="845" width="28" height="16" rx="8" fill="rgba(4,32,44,0.02)" stroke="rgba(4,32,44,0.30)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="288" y="857" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Condición</text>
+<rect x="378" y="845" width="28" height="16" rx="4" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/><rect x="382" y="848" width="3" height="10" rx="1.5" fill="#B45309"/>
+<text x="418" y="857" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Acción (color de su función)</text>
+<line x1="628" y1="853" x2="656" y2="853" stroke="#5B7065" stroke-width="1.2" marker-end="url(#arbol-comportamiento-arrow)"/>
+<text x="668" y="857" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Orden de evaluación</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

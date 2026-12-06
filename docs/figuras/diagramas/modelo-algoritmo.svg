@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1280 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="modelo-algoritmo-title modelo-algoritmo-desc" id="modelo-algoritmo-root">
+<title id="modelo-algoritmo-title">Del modelo natural al algoritmo del robot</title>
+<desc id="modelo-algoritmo-desc">Correspondencia, etapa por etapa, entre el modelo natural y el algoritmo del robot en percepción, motora, memoria y emoción, con el reflejo de paro de la función motora.</desc>
+<defs>
+<style>@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap');</style>
+<marker id="modelo-algoritmo-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5B7065"/></marker>
+<marker id="modelo-algoritmo-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#04202C"/></marker>
+<marker id="modelo-algoritmo-arrow-0E7490" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#0E7490"/></marker>
+<marker id="modelo-algoritmo-arrow-6D28D9" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6D28D9"/></marker>
+<marker id="modelo-algoritmo-arrow-B45309" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#B45309"/></marker>
+<marker id="modelo-algoritmo-arrow-BE185D" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#BE185D"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#F7F8F7"/>
+<path d="M 341,98 L 341,126" fill="none" stroke="#0E7490" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow-0E7490)"/>
+<path d="M 426,75 L 450,75" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 426,149 L 450,149" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 535,98 L 535,126" fill="none" stroke="#0E7490" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow-0E7490)"/>
+<path d="M 620,75 L 644,75" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 620,149 L 644,149" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 729,98 L 729,126" fill="none" stroke="#0E7490" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow-0E7490)"/>
+<path d="M 814,75 L 838,75" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 814,149 L 838,149" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 923,98 L 923,126" fill="none" stroke="#0E7490" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow-0E7490)"/>
+<path d="M 1008,75 L 1032,75" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 1008,149 L 1032,149" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 1117,98 L 1117,126" fill="none" stroke="#0E7490" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow-0E7490)"/>
+<path d="M 341,250 L 341,278" fill="none" stroke="#B45309" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow-B45309)"/>
+<path d="M 426,227 L 450,227" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 426,301 L 450,301" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 535,250 L 535,278" fill="none" stroke="#B45309" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow-B45309)"/>
+<path d="M 620,227 L 644,227" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 620,301 L 644,301" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 729,250 L 729,278" fill="none" stroke="#B45309" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow-B45309)"/>
+<path d="M 814,227 L 838,227" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 814,301 L 838,301" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 923,250 L 923,278" fill="none" stroke="#B45309" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow-B45309)"/>
+<path d="M 1008,227 L 1032,227" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 1008,301 L 1032,301" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 1117,250 L 1117,278" fill="none" stroke="#B45309" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow-B45309)"/>
+<path d="M 341,438 L 341,466" fill="none" stroke="#6D28D9" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow-6D28D9)"/>
+<path d="M 426,415 L 450,415" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 426,489 L 450,489" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 535,438 L 535,466" fill="none" stroke="#6D28D9" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow-6D28D9)"/>
+<path d="M 620,415 L 644,415" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 620,489 L 644,489" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 729,438 L 729,466" fill="none" stroke="#6D28D9" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow-6D28D9)"/>
+<path d="M 814,415 L 838,415" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 814,489 L 838,489" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 923,438 L 923,466" fill="none" stroke="#6D28D9" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow-6D28D9)"/>
+<path d="M 1008,415 L 1032,415" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 1008,489 L 1032,489" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 1117,438 L 1117,466" fill="none" stroke="#6D28D9" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow-6D28D9)"/>
+<path d="M 341,590 L 341,618" fill="none" stroke="#BE185D" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow-BE185D)"/>
+<path d="M 426,567 L 450,567" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 426,641 L 450,641" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 535,590 L 535,618" fill="none" stroke="#BE185D" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow-BE185D)"/>
+<path d="M 620,567 L 644,567" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 620,641 L 644,641" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 729,590 L 729,618" fill="none" stroke="#BE185D" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow-BE185D)"/>
+<path d="M 814,567 L 838,567" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 814,641 L 838,641" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 923,590 L 923,618" fill="none" stroke="#BE185D" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow-BE185D)"/>
+<path d="M 1008,567 L 1032,567" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 1008,641 L 1032,641" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<path d="M 1117,590 L 1117,618" fill="none" stroke="#BE185D" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow-BE185D)"/>
+<rect x="32" y="40" width="196" height="136" rx="6" fill="#F7F8F7"/>
+<rect x="32" y="40" width="196" height="136" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="36" y="48" width="3.5" height="120" rx="1.75" fill="#0E7490"/>
+<text x="50" y="96.6" fill="#04202C" font-size="15" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="start">Percepción</text>
+<text x="50" y="115.6" fill="#5B7065" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="start">Marr (1982)</text>
+<text x="50" y="129.375" fill="#5B7065" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="start">Ellis y Young (1992)</text>
+<rect x="256" y="52" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="256" y="52" width="170" height="46" rx="6" fill="rgba(4,32,44,0.03)" stroke="rgba(4,32,44,0.35)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="341" y="78.575" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Imagen en la retina</text>
+<rect x="256" y="126" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="256" y="126" width="170" height="46" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="260" y="134" width="3.5" height="30" rx="1.75" fill="#0E7490"/>
+<text x="341" y="152.575" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Cámara RGB-D</text>
+<rect x="450" y="52" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="450" y="52" width="170" height="46" rx="6" fill="rgba(4,32,44,0.03)" stroke="rgba(4,32,44,0.35)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="535" y="71.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Bosquejo inicial:</text>
+<text x="535" y="85.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">bordes y brillo</text>
+<rect x="450" y="126" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="450" y="126" width="170" height="46" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="454" y="134" width="3.5" height="30" rx="1.75" fill="#0E7490"/>
+<text x="535" y="145.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">CNN: bordes</text>
+<text x="535" y="159.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">y texturas</text>
+<rect x="644" y="52" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="644" y="52" width="170" height="46" rx="6" fill="rgba(4,32,44,0.03)" stroke="rgba(4,32,44,0.35)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="729" y="71.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Esquema 2½D:</text>
+<text x="729" y="85.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">lo visible</text>
+<rect x="644" y="126" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="644" y="126" width="170" height="46" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="648" y="134" width="3.5" height="30" rx="1.75" fill="#0E7490"/>
+<text x="729" y="145.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Profundidad y</text>
+<text x="729" y="159.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">segmentación</text>
+<rect x="838" y="52" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="838" y="52" width="170" height="46" rx="6" fill="rgba(4,32,44,0.03)" stroke="rgba(4,32,44,0.35)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="923" y="71.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Modelo 3D:</text>
+<text x="923" y="85.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">forma del objeto</text>
+<rect x="838" y="126" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="838" y="126" width="170" height="46" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="842" y="134" width="3.5" height="30" rx="1.75" fill="#0E7490"/>
+<text x="923" y="145.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Pose 6D del envase</text>
+<text x="923" y="159.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">y malla del rostro</text>
+<rect x="1032" y="52" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="1032" y="52" width="170" height="46" rx="6" fill="rgba(4,32,44,0.03)" stroke="rgba(4,32,44,0.35)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="1117" y="71.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Reconocimiento y</text>
+<text x="1117" y="85.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">memoria semántica</text>
+<rect x="1032" y="126" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="1032" y="126" width="170" height="46" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="1036" y="134" width="3.5" height="30" rx="1.75" fill="#0E7490"/>
+<text x="1117" y="145.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Rasgos → identidad,</text>
+<text x="1117" y="159.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">medicamento y OCR</text>
+<rect x="32" y="192" width="196" height="172" rx="6" fill="#F7F8F7"/>
+<rect x="32" y="192" width="196" height="172" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="36" y="200" width="3.5" height="156" rx="1.75" fill="#B45309"/>
+<text x="50" y="266.6" fill="#04202C" font-size="15" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="start">Motora</text>
+<text x="50" y="285.6" fill="#5B7065" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="start">Control motor jerárquico</text>
+<text x="50" y="299.375" fill="#5B7065" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="start">con reflejo medular</text>
+<rect x="256" y="204" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="256" y="204" width="170" height="46" rx="6" fill="rgba(4,32,44,0.03)" stroke="rgba(4,32,44,0.35)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="341" y="223.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Estímulo</text>
+<text x="341" y="237.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">(interno o externo)</text>
+<rect x="256" y="278" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="256" y="278" width="170" height="46" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="260" y="286" width="3.5" height="30" rx="1.75" fill="#B45309"/>
+<text x="341" y="297.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Meta: entregar</text>
+<text x="341" y="311.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">la dosis</text>
+<rect x="450" y="204" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="450" y="204" width="170" height="46" rx="6" fill="rgba(4,32,44,0.03)" stroke="rgba(4,32,44,0.35)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="535" y="223.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Selección</text>
+<text x="535" y="237.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">de la acción</text>
+<rect x="450" y="278" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="450" y="278" width="170" height="46" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="454" y="286" width="3.5" height="30" rx="1.75" fill="#B45309"/>
+<text x="535" y="297.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Árbol de</text>
+<text x="535" y="311.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">comportamiento</text>
+<rect x="644" y="204" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="644" y="204" width="170" height="46" rx="6" fill="rgba(4,32,44,0.03)" stroke="rgba(4,32,44,0.35)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="729" y="223.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Planificación</text>
+<text x="729" y="237.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">(AMS y premotora)</text>
+<rect x="644" y="278" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="644" y="278" width="170" height="46" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="648" y="286" width="3.5" height="30" rx="1.75" fill="#B45309"/>
+<text x="729" y="297.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Trayectoria</text>
+<text x="729" y="311.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">sin choques (RRT*)</text>
+<rect x="838" y="204" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="838" y="204" width="170" height="46" rx="6" fill="rgba(4,32,44,0.03)" stroke="rgba(4,32,44,0.35)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="923" y="223.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Programación</text>
+<text x="923" y="237.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">(corteza motora)</text>
+<rect x="838" y="278" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="838" y="278" width="170" height="46" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="842" y="286" width="3.5" height="30" rx="1.75" fill="#B45309"/>
+<text x="923" y="297.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Cinemática inversa:</text>
+<text x="923" y="311.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">consignas</text>
+<rect x="1032" y="204" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="1032" y="204" width="170" height="46" rx="6" fill="rgba(4,32,44,0.03)" stroke="rgba(4,32,44,0.35)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="1117" y="223.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Ejecución</text>
+<text x="1117" y="237.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">(médula y músculo)</text>
+<rect x="1032" y="278" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="1032" y="278" width="170" height="46" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="1036" y="286" width="3.5" height="30" rx="1.75" fill="#B45309"/>
+<text x="1117" y="297.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Control de</text>
+<text x="1117" y="311.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">impedancia</text>
+<rect x="256" y="336" width="946" height="28" rx="6" fill="#F7F8F7"/>
+<rect x="256" y="336" width="946" height="28" rx="6" fill="rgba(4,32,44,0.02)" stroke="rgba(4,32,44,0.30)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="729" y="353.575" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Reflejo: sensor de fuerza o proximidad → paro inmediato</text>
+<rect x="32" y="380" width="196" height="136" rx="6" fill="#F7F8F7"/>
+<rect x="32" y="380" width="196" height="136" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="36" y="388" width="3.5" height="120" rx="1.75" fill="#6D28D9"/>
+<text x="50" y="429.712" fill="#04202C" font-size="15" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="start">Memoria</text>
+<text x="50" y="448.712" fill="#5B7065" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="start">Atkinson y Shiffrin (1968)</text>
+<text x="50" y="462.487" fill="#5B7065" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="start">Baddeley y Hitch (1974)</text>
+<text x="50" y="476.262" fill="#5B7065" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="start">Baddeley (2000)</text>
+<rect x="256" y="392" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="256" y="392" width="170" height="46" rx="6" fill="rgba(4,32,44,0.03)" stroke="rgba(4,32,44,0.35)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="341" y="411.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Memoria sensorial</text>
+<text x="341" y="425.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">(icónica y ecoica)</text>
+<rect x="256" y="466" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="256" y="466" width="170" height="46" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="260" y="474" width="3.5" height="30" rx="1.75" fill="#6D28D9"/>
+<text x="341" y="485.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Búfer circular de</text>
+<text x="341" y="499.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">video y audio</text>
+<rect x="450" y="392" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="450" y="392" width="170" height="46" rx="6" fill="rgba(4,32,44,0.03)" stroke="rgba(4,32,44,0.35)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="535" y="411.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Ejecutivo central</text>
+<text x="535" y="425.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">(atención)</text>
+<rect x="450" y="466" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="450" y="466" width="170" height="46" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="454" y="474" width="3.5" height="30" rx="1.75" fill="#6D28D9"/>
+<text x="535" y="485.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Gestor de atención</text>
+<text x="535" y="499.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">(~7 elementos)</text>
+<rect x="644" y="392" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="644" y="392" width="170" height="46" rx="6" fill="rgba(4,32,44,0.03)" stroke="rgba(4,32,44,0.35)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="729" y="411.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Lazo, agenda y</text>
+<text x="729" y="425.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">retén episódico</text>
+<rect x="644" y="466" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="644" y="466" width="170" height="46" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="648" y="474" width="3.5" height="30" rx="1.75" fill="#6D28D9"/>
+<text x="729" y="485.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Contexto: diálogo,</text>
+<text x="729" y="499.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">mapa y suceso</text>
+<rect x="838" y="392" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="838" y="392" width="170" height="46" rx="6" fill="rgba(4,32,44,0.03)" stroke="rgba(4,32,44,0.35)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="923" y="418.575" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Consolidación</text>
+<rect x="838" y="466" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="838" y="466" width="170" height="46" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="842" y="474" width="3.5" height="30" rx="1.75" fill="#6D28D9"/>
+<text x="923" y="485.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Escritura con</text>
+<text x="923" y="499.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">marca de tiempo</text>
+<rect x="1032" y="392" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="1032" y="392" width="170" height="46" rx="6" fill="rgba(4,32,44,0.03)" stroke="rgba(4,32,44,0.35)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="1117" y="411.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Largo plazo: semántica,</text>
+<text x="1117" y="425.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">episódica y procedimental</text>
+<rect x="1032" y="466" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="1032" y="466" width="170" height="46" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="1036" y="474" width="3.5" height="30" rx="1.75" fill="#6D28D9"/>
+<text x="1117" y="485.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Grafo, bitácora</text>
+<text x="1117" y="499.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">y políticas</text>
+<rect x="32" y="532" width="196" height="136" rx="6" fill="#F7F8F7"/>
+<rect x="32" y="532" width="196" height="136" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="36" y="540" width="3.5" height="120" rx="1.75" fill="#BE185D"/>
+<text x="50" y="588.6" fill="#04202C" font-size="15" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="start">Emoción</text>
+<text x="50" y="607.6" fill="#5B7065" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="start">Damasio (1994)</text>
+<text x="50" y="621.375" fill="#5B7065" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="start">Bechara et al. (2000)</text>
+<rect x="256" y="544" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="256" y="544" width="170" height="46" rx="6" fill="rgba(4,32,44,0.03)" stroke="rgba(4,32,44,0.35)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="341" y="563.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Situación</text>
+<text x="341" y="577.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">vivida</text>
+<rect x="256" y="618" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="256" y="618" width="170" height="46" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="260" y="626" width="3.5" height="30" rx="1.75" fill="#BE185D"/>
+<text x="341" y="637.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Rostro, voz</text>
+<text x="341" y="651.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">y contexto</text>
+<rect x="450" y="544" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="450" y="544" width="170" height="46" rx="6" fill="rgba(4,32,44,0.03)" stroke="rgba(4,32,44,0.35)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="535" y="563.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Estado corporal</text>
+<text x="535" y="577.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">(amígdala)</text>
+<rect x="450" y="618" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="450" y="618" width="170" height="46" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="454" y="626" width="3.5" height="30" rx="1.75" fill="#BE185D"/>
+<text x="535" y="637.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Polaridad, intensidad</text>
+<text x="535" y="651.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">y emoción básica</text>
+<rect x="644" y="544" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="644" y="544" width="170" height="46" rx="6" fill="rgba(4,32,44,0.03)" stroke="rgba(4,32,44,0.35)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="729" y="563.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Marcador somático</text>
+<text x="729" y="577.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">(corteza ventromedial)</text>
+<rect x="644" y="618" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="644" y="618" width="170" height="46" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="648" y="626" width="3.5" height="30" rx="1.75" fill="#BE185D"/>
+<text x="729" y="637.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Valor aprendido</text>
+<text x="729" y="651.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">por situación</text>
+<rect x="838" y="544" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="838" y="544" width="170" height="46" rx="6" fill="rgba(4,32,44,0.03)" stroke="rgba(4,32,44,0.35)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="923" y="563.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Sesgo de opciones</text>
+<text x="923" y="577.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">antes de razonar</text>
+<rect x="838" y="618" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="838" y="618" width="170" height="46" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="842" y="626" width="3.5" height="30" rx="1.75" fill="#BE185D"/>
+<text x="923" y="637.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Ordena: insistir,</text>
+<text x="923" y="651.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">esperar o avisar</text>
+<rect x="1032" y="544" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="1032" y="544" width="170" height="46" rx="6" fill="rgba(4,32,44,0.03)" stroke="rgba(4,32,44,0.35)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="1117" y="563.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Decisión y</text>
+<text x="1117" y="577.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">sentimiento</text>
+<rect x="1032" y="618" width="170" height="46" rx="6" fill="#F7F8F7"/>
+<rect x="1032" y="618" width="170" height="46" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="1036" y="626" width="3.5" height="30" rx="1.75" fill="#BE185D"/>
+<text x="1117" y="637.7" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Acción y etiqueta</text>
+<text x="1117" y="651.45" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">emocional propia</text>
+<line x1="32" y1="688" x2="1248" y2="688" stroke="rgba(4,32,44,0.1)" stroke-width="0.8"/>
+<text x="32" y="716" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.14em">LEYENDA</text>
+<rect x="128" y="705" width="28" height="16" rx="4" fill="rgba(4,32,44,0.03)" stroke="rgba(4,32,44,0.35)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="168" y="717" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Etapa del modelo natural</text>
+<rect x="338" y="705" width="28" height="16" rx="4" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/><rect x="342" y="708" width="3" height="10" rx="1.5" fill="#0E7490"/>
+<text x="378" y="717" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Paso del algoritmo del robot</text>
+<line x1="602" y1="705" x2="602" y2="721" stroke="#0E7490" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow-0E7490)"/>
+<text x="628" y="717" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Se implementa como</text>
+<line x1="778" y1="713" x2="806" y2="713" stroke="#5B7065" stroke-width="1.2" marker-end="url(#modelo-algoritmo-arrow)"/>
+<text x="818" y="717" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Siguiente etapa</text>
+</svg>

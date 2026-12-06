@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1280 740" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="modelo-objetos-title modelo-objetos-desc" id="modelo-objetos-root">
+<title id="modelo-objetos-title">Modelo de alto nivel: cinco objetos</title>
+<desc id="modelo-objetos-desc">Modelo de objetos con Persona, Medicamento, Toma, Situación y Acción, sus atributos, las operaciones de la situación y las seis relaciones con su multiplicidad.</desc>
+<defs>
+<style>@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap');</style>
+<marker id="modelo-objetos-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5B7065"/></marker>
+<marker id="modelo-objetos-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#04202C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#F7F8F7"/>
+<path d="M 300,300 L 432,300" fill="none" stroke="#5B7065" stroke-width="1.2"/>
+<path d="M 568,122 L 568,252" fill="none" stroke="#5B7065" stroke-width="1.2"/>
+<path d="M 704,292 L 872,292" fill="none" stroke="#5B7065" stroke-width="1.2"/>
+<path d="M 704,328 L 872,328" fill="none" stroke="#5B7065" stroke-width="1.2" stroke-dasharray="5,4"/>
+<path d="M 568,341 L 568,520" fill="none" stroke="#5B7065" stroke-width="1.2"/>
+<path d="M 732,590 L 1032,590 Q 1040,590 1040,582 L 1040,341" fill="none" stroke="#5B7065" stroke-width="1.2"/>
+<rect x="343.5" y="281" width="45" height="12" rx="2" fill="#F7F8F7"/>
+<text x="366" y="290" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">recibe</text>
+<rect x="612" y="194" width="83" height="12" rx="2" fill="#F7F8F7"/>
+<text x="653.5" y="203" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">se entrega en</text>
+<rect x="757.5" y="272" width="61" height="12" rx="2" fill="#F7F8F7"/>
+<text x="788" y="281" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ocurre en</text>
+<rect x="725" y="337" width="126" height="12" rx="2" fill="#F7F8F7"/>
+<text x="788" y="346" fill="#04202C" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">su resultado refuerza</text>
+<rect x="636" y="430" width="137" height="12" rx="2" fill="#F7F8F7"/>
+<text x="704.5" y="439" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">produce el resultado de</text>
+<rect x="863.5" y="598" width="45" height="12" rx="2" fill="#F7F8F7"/>
+<text x="886" y="607" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">valora</text>
+<rect x="303" y="281" width="18" height="12" rx="2" fill="#F7F8F7"/>
+<text x="312" y="290" fill="#04202C" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+<rect x="409" y="281" width="18" height="12" rx="2" fill="#F7F8F7"/>
+<text x="418" y="290" fill="#04202C" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">N</text>
+<rect x="579" y="132" width="18" height="12" rx="2" fill="#F7F8F7"/>
+<text x="588" y="141" fill="#04202C" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+<rect x="579" y="232" width="18" height="12" rx="2" fill="#F7F8F7"/>
+<text x="588" y="241" fill="#04202C" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">N</text>
+<rect x="709" y="272" width="18" height="12" rx="2" fill="#F7F8F7"/>
+<text x="718" y="281" fill="#04202C" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">N</text>
+<rect x="849" y="272" width="18" height="12" rx="2" fill="#F7F8F7"/>
+<text x="858" y="281" fill="#04202C" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+<rect x="709" y="337" width="18" height="12" rx="2" fill="#F7F8F7"/>
+<text x="718" y="346" fill="#04202C" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">N</text>
+<rect x="849" y="337" width="18" height="12" rx="2" fill="#F7F8F7"/>
+<text x="858" y="346" fill="#04202C" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+<rect x="579" y="352" width="18" height="12" rx="2" fill="#F7F8F7"/>
+<text x="588" y="361" fill="#04202C" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+<rect x="579" y="500" width="18" height="12" rx="2" fill="#F7F8F7"/>
+<text x="588" y="509" fill="#04202C" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">N</text>
+<rect x="1049" y="352" width="18" height="12" rx="2" fill="#F7F8F7"/>
+<text x="1058" y="361" fill="#04202C" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">1</text>
+<rect x="737" y="570" width="18" height="12" rx="2" fill="#F7F8F7"/>
+<text x="746" y="579" fill="#04202C" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">3</text>
+<rect x="432" y="48" width="272" height="74" rx="6" fill="#F7F8F7"/>
+<rect x="432" y="48" width="272" height="74" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<text x="568" y="68" fill="#04202C" font-size="13.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Medicamento</text>
+<line x1="432" y1="78" x2="704" y2="78" stroke="rgba(4,32,44,0.35)" stroke-width="0.8"/>
+<text x="442" y="95" fill="#4A5D53" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">+ nombre: texto</text>
+<text x="442" y="110" fill="#4A5D53" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">+ envase_reconocido: bool</text>
+<rect x="48" y="252" width="252" height="89" rx="6" fill="#F7F8F7"/>
+<rect x="48" y="252" width="252" height="89" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<text x="174" y="272" fill="#04202C" font-size="13.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Persona</text>
+<line x1="48" y1="282" x2="300" y2="282" stroke="rgba(4,32,44,0.35)" stroke-width="0.8"/>
+<text x="58" y="299" fill="#4A5D53" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">+ polaridad: negativa|neutra|positiva</text>
+<text x="58" y="314" fill="#4A5D53" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">+ intensidad: 0 a 1</text>
+<text x="58" y="329" fill="#4A5D53" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">+ perfil de respuesta</text>
+<rect x="432" y="252" width="272" height="89" rx="6" fill="#F7F8F7"/>
+<rect x="432" y="252" width="272" height="89" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<text x="568" y="272" fill="#04202C" font-size="13.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Toma</text>
+<line x1="432" y1="282" x2="704" y2="282" stroke="rgba(4,32,44,0.35)" stroke-width="0.8"/>
+<text x="442" y="299" fill="#4A5D53" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">+ franja: mañana|tarde|noche</text>
+<text x="442" y="314" fill="#4A5D53" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">+ hora_dosis: bool</text>
+<text x="442" y="329" fill="#4A5D53" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">+ resultado: aceptó|se negó|se alteró</text>
+<rect x="872" y="212" width="336" height="129" rx="6" fill="#F7F8F7"/>
+<rect x="872" y="212" width="336" height="129" rx="6" fill="#EAF0EC" stroke="#04202C" stroke-width="1.6"/>
+<text x="1040" y="232" fill="#04202C" font-size="13.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Situación</text>
+<line x1="872" y1="242" x2="1208" y2="242" stroke="#04202C" stroke-width="0.8"/>
+<text x="882" y="259" fill="#4A5D53" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">+ clave: medicamento|franja|estado</text>
+<text x="882" y="274" fill="#4A5D53" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">+ Q: insistir, esperar, avisar</text>
+<text x="882" y="289" fill="#4A5D53" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">+ visitas: entero</text>
+<line x1="872" y1="301" x2="1208" y2="301" stroke="#04202C" stroke-width="0.8"/>
+<text x="882" y="318" fill="#4A5D53" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">+ opciones(): ordena por Q</text>
+<text x="882" y="333" fill="#4A5D53" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">+ aplicar_refuerzo(acción, resultado)</text>
+<rect x="432" y="520" width="300" height="104" rx="6" fill="#F7F8F7"/>
+<rect x="432" y="520" width="300" height="104" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<text x="582" y="540" fill="#04202C" font-size="13.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Acción</text>
+<line x1="432" y1="550" x2="732" y2="550" stroke="rgba(4,32,44,0.35)" stroke-width="0.8"/>
+<text x="442" y="567" fill="#4A5D53" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">+ clave: insistir|esperar|avisar|…</text>
+<text x="442" y="582" fill="#4A5D53" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">+ vía: planificada|atajo|reflejo</text>
+<text x="442" y="597" fill="#4A5D53" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">+ valor Q: decimal</text>
+<text x="442" y="612" fill="#4A5D53" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace">+ descartada: bool</text>
+<text x="48" y="560" fill="#04202C" font-size="13" font-family="'DM Sans', system-ui, sans-serif" font-weight="400" font-style="italic">La clave de la situación junta medicamento,</text>
+<text x="48" y="578.85" fill="#04202C" font-size="13" font-family="'DM Sans', system-ui, sans-serif" font-weight="400" font-style="italic">franja y estado de ánimo: es lo que el</text>
+<text x="48" y="597.7" fill="#04202C" font-size="13" font-family="'DM Sans', system-ui, sans-serif" font-weight="400" font-style="italic">marcador somático reconoce y aprende.</text>
+<line x1="32" y1="668" x2="1248" y2="668" stroke="rgba(4,32,44,0.1)" stroke-width="0.8"/>
+<text x="32" y="696" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.14em">LEYENDA</text>
+<line x1="128" y1="693" x2="156" y2="693" stroke="#5B7065" stroke-width="1.2"/>
+<text x="168" y="697" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Asociación (1, N, 3 = multiplicidad)</text>
+<line x1="458" y1="693" x2="486" y2="693" stroke="#5B7065" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="498" y="697" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Refuerzo: el resultado vuelve a la situación</text>
+<rect x="818" y="685" width="28" height="16" rx="4" fill="#EAF0EC" stroke="#04202C" stroke-width="1.6"/>
+<text x="858" y="697" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Clase con operaciones</text>
+</svg>

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "arquitectura-cognitiva",
+    "nombre": "arquitectura-cognitiva",
+    "titulo": "Arquitectura cognitiva unificada de Acompaña",
+    "pie": "Las cuatro funciones escriben y leen en una memoria de trabajo común (la pizarra). La emoción ordena las opciones, la selección elige la que cumple la meta del momento y la función motora la ejecuta; su resultado vuelve como refuerzo y como suceso. Dos atajos saltan la cola: el reflejo de paro y el aviso por malestar intenso.",
+    "descripcion": "Percepción y memoria escriben en la pizarra de memoria de trabajo; la emoción (marcador somático) ordena insistir, esperar o avisar; la selección elige según las metas (dosis y batería) y la función motora actúa. El resultado vuelve a la emoción y a la memoria episódica; el reflejo de paro y el aviso por malestar son atajos.",
+    "html": "arquitectura-cognitiva.html",
+    "svg": "arquitectura-cognitiva.svg",
+    "png": "arquitectura-cognitiva.png"
+  },
+  {
+    "id": "marcador-somatico",
+    "nombre": "marcador-somatico",
+    "titulo": "Ciclo del marcador somático y del refuerzo",
+    "pie": "Cada situación (medicamento, franja y estado de ánimo) tiene un valor Q por opción. Los valores ordenan insistir, esperar o avisar; la acción elegida produce un resultado y este actualiza el valor con α = 0.3. Un malestar intenso salta el orden y va directo a avisar.",
+    "descripcion": "Máquina de estados del marcador somático: situación, valores Q, orden de las opciones, acción, resultado y actualización Q ← Q + α·(r − Q) con α = 0.3; un malestar intenso salta el orden y avisa a la familia.",
+    "html": "marcador-somatico.html",
+    "svg": "marcador-somatico.svg",
+    "png": "marcador-somatico.png"
+  },
+  {
+    "id": "secuencia-simulador",
+    "nombre": "secuencia-simulador",
+    "titulo": "Secuencia del paso, del refuerzo y del entrenamiento",
+    "pie": "El paso y el refuerzo se resuelven en la API sin guardar nada: la memoria del robot viaja en la petición y vuelve actualizada. El entrenamiento sí es asíncrono: la API registra la tarea y la encola en Redis, el worker de Celery la ejecuta y el navegador consulta el resultado.",
+    "descripcion": "Secuencia entre navegador, API, PostgreSQL, Redis y el worker de Celery: POST /api/simulador/paso, POST /api/simulador/refuerzo y POST /api/simulador/entrenamiento con su sondeo de resultado.",
+    "html": "secuencia-simulador.html",
+    "svg": "secuencia-simulador.svg",
+    "png": "secuencia-simulador.png"
+  },
+  {
+    "id": "arquitectura-portal",
+    "nombre": "arquitectura-portal",
+    "titulo": "Arquitectura del portal Acompaña en Docker Swarm",
+    "pie": "El navegador entra por Traefik con TLS; Traefik envía la raíz a nginx (Angular) y /api a FastAPI. La API encola en Redis el entrenamiento y el ZIP; el worker de Celery los ejecuta. Ambos escriben en las tablas Acompana_* de PostgreSQL (Supabase maestría).",
+    "descripcion": "Despliegue en un nodo de Docker Swarm: Traefik, web nginx con Angular, API FastAPI, worker Celery y Redis en el stack acompana, y PostgreSQL de Supabase maestría fuera del stack.",
+    "html": "arquitectura-portal.html",
+    "svg": "arquitectura-portal.svg",
+    "png": "arquitectura-portal.png"
+  },
+  {
+    "id": "modelo-objetos",
+    "nombre": "modelo-objetos",
+    "titulo": "Modelo de alto nivel: cinco objetos",
+    "pie": "Una persona recibe tomas de un medicamento; cada toma ocurre en una situación, que el marcador somático valora con tres acciones posibles. El resultado de la acción produce el desenlace de la toma y, a su vez, refuerza el valor de la situación.",
+    "descripcion": "Modelo de objetos con Persona, Medicamento, Toma, Situación y Acción, sus atributos, las operaciones de la situación y las seis relaciones con su multiplicidad.",
+    "html": "modelo-objetos.html",
+    "svg": "modelo-objetos.svg",
+    "png": "modelo-objetos.png"
+  },
+  {
+    "id": "carriles-funcion",
+    "nombre": "carriles-funcion",
+    "titulo": "Una toma de medicamento, carril por función",
+    "pie": "Cada carril es una función cognitiva con su modelo y su responsable en el equipo; las flechas que cruzan carriles son los relevos de una toma. El reparto de funciones es una propuesta que el equipo todavía revisa.",
+    "descripcion": "Carriles de percepción (Mauricio), motora (César), memoria (Diego) y emoción (Adonai) con los seis relevos de una toma: agenda, reconocimiento, orden de opciones, entrega de la dosis, refuerzo y registro del suceso.",
+    "html": "carriles-funcion.html",
+    "svg": "carriles-funcion.svg",
+    "png": "carriles-funcion.png"
+  },
+  {
+    "id": "modelo-algoritmo",
+    "nombre": "modelo-algoritmo",
+    "titulo": "Del modelo natural al algoritmo del robot",
+    "pie": "En cada función, las cinco etapas del modelo natural (arriba) se implementan como cinco pasos del robot (abajo), en el mismo orden; la función motora añade el reflejo, que resuelve el paro sin pasar por el planificador.",
+    "descripcion": "Correspondencia, etapa por etapa, entre el modelo natural y el algoritmo del robot en percepción, motora, memoria y emoción, con el reflejo de paro de la función motora.",
+    "html": "modelo-algoritmo.html",
+    "svg": "modelo-algoritmo.svg",
+    "png": "modelo-algoritmo.png"
+  },
+  {
+    "id": "arbol-comportamiento",
+    "nombre": "arbol-comportamiento",
+    "titulo": "Árbol de comportamiento de la toma de medicamento",
+    "pie": "De arriba abajo, la primera rama que se cumple manda: el reflejo de paro, el aviso por malestar intenso, la entrega de la dosis, la recarga de batería y, si nada aplica, el reposo. Dentro de la entrega, el marcador ordena las opciones.",
+    "descripcion": "Árbol de comportamiento con un selector raíz y cinco ramas por prioridad: reflejo de paro, aviso por malestar, entrega de la dosis con sus tres opciones, recarga de batería y reposo.",
+    "html": "arbol-comportamiento.html",
+    "svg": "arbol-comportamiento.svg",
+    "png": "arbol-comportamiento.png"
+  },
+  {
+    "id": "linea-tiempo-toma",
+    "nombre": "linea-tiempo-toma",
+    "titulo": "Una toma, del recordatorio al registro en la memoria episódica",
+    "pie": "Los nueve pasos de una toma en orden; el documento no fija duraciones, por eso el eje marca solo la secuencia. El resultado de la persona actualiza el marcador somático y, al cerrar la toma, el suceso queda registrado con marca de tiempo.",
+    "descripcion": "Línea de tiempo de una toma en nueve pasos: recordatorio de la agenda, reconocimiento, pizarra, orden de opciones, elección, entrega de la dosis, respuesta de la persona, refuerzo y registro en la memoria episódica.",
+    "html": "linea-tiempo-toma.html",
+    "svg": "linea-tiempo-toma.svg",
+    "png": "linea-tiempo-toma.png"
+  }
+]

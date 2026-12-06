@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una toma de medicamento, carril por función</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&amp;family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --color-paper: #F7F8F7; --color-ink: #04202C; --color-muted: #5B7065; --color-accent: #304040;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-title: 'Sora', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink);
+  min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 1rem; }
+.frame { max-width: 1280px; width: 100%; }
+.diagram-container { width: 100%; overflow-x: auto; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+h1 { font-family: var(--font-title); font-size: clamp(1.4rem, 2vw + 0.75rem, 1.9rem); font-weight: 600;
+  letter-spacing: -0.02em; line-height: 1.15; color: var(--color-ink); margin-bottom: 1.5rem; }
+svg { width: 100%; min-width: 1280px; display: block; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Carriles · diagrama Forest</p>
+<h1>Una toma de medicamento, carril por función</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 1280 724" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="carriles-funcion-title carriles-funcion-desc">
+<title id="carriles-funcion-title">Una toma de medicamento, carril por función</title>
+<desc id="carriles-funcion-desc">Carriles de percepción (Mauricio), motora (César), memoria (Diego) y emoción (Adonai) con los seis relevos de una toma: agenda, reconocimiento, orden de opciones, entrega de la dosis, refuerzo y registro del suceso.</desc>
+<defs>
+<marker id="carriles-funcion-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5B7065"/></marker>
+<marker id="carriles-funcion-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#04202C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#F7F8F7"/>
+<rect x="32" y="48" width="1216" height="136" fill="rgba(4,32,44,0.025)" stroke="rgba(4,32,44,0.12)" stroke-width="1"/>
+<line x1="228" y1="48" x2="228" y2="184" stroke="rgba(4,32,44,0.12)" stroke-width="1"/>
+<rect x="32" y="184" width="1216" height="136" fill="#FFFFFF" stroke="rgba(4,32,44,0.12)" stroke-width="1"/>
+<line x1="228" y1="184" x2="228" y2="320" stroke="rgba(4,32,44,0.12)" stroke-width="1"/>
+<rect x="32" y="320" width="1216" height="136" fill="rgba(4,32,44,0.025)" stroke="rgba(4,32,44,0.12)" stroke-width="1"/>
+<line x1="228" y1="320" x2="228" y2="456" stroke="rgba(4,32,44,0.12)" stroke-width="1"/>
+<rect x="32" y="456" width="1216" height="136" fill="#FFFFFF" stroke="rgba(4,32,44,0.12)" stroke-width="1"/>
+<line x1="228" y1="456" x2="228" y2="592" stroke="rgba(4,32,44,0.12)" stroke-width="1"/>
+<path d="M 388,388 L 392,388 Q 400,388 400,380 L 400,124 Q 400,116 408,116 L 412,116" fill="none" stroke="#04202C" stroke-width="1.6" marker-end="url(#carriles-funcion-arrow-accent)"/>
+<path d="M 556,132 L 560,132 Q 568,132 568,140 L 568,516 Q 568,524 576,524 L 580,524" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#carriles-funcion-arrow)"/>
+<path d="M 724,524 L 728,524 Q 736,524 736,516 L 736,260 Q 736,252 744,252 L 748,252" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#carriles-funcion-arrow)"/>
+<path d="M 892,252 L 896,252 Q 904,252 904,260 L 904,516 Q 904,524 912,524 L 916,524" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#carriles-funcion-arrow)"/>
+<path d="M 1060,524 L 1064,524 Q 1072,524 1072,516 L 1072,396 Q 1072,388 1080,388 L 1084,388" fill="none" stroke="#5B7065" stroke-width="1.2" marker-end="url(#carriles-funcion-arrow)"/>
+<path d="M 556,100 L 812,100 Q 820,100 820,108 L 820,210" fill="none" stroke="#04202C" stroke-width="1.6" marker-end="url(#carriles-funcion-arrow-accent)"/>
+<rect x="605" y="78" width="94" height="12" rx="2" fill="#F7F8F7"/>
+<text x="652" y="87" fill="#04202C" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">REFLEJO DE PARO</text>
+<rect x="44" y="56" width="176" height="120" rx="6" fill="#F7F8F7"/>
+<rect x="44" y="56" width="176" height="120" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="48" y="64" width="3.5" height="104" rx="1.75" fill="#0E7490"/>
+<text x="62" y="84" fill="#04202C" font-size="15" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">Percepción</text>
+<text x="62" y="102" fill="#5B7065" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">Marr · Ellis y Young</text>
+<text x="62" y="138" fill="#5B7065" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.12em">RESPONSABLE</text>
+<text x="62" y="152" fill="#04202C" font-size="11.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="500">Mauricio Alberto</text>
+<text x="62" y="165" fill="#04202C" font-size="11.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="500">Álvarez Aspeitia</text>
+<rect x="44" y="192" width="176" height="120" rx="6" fill="#F7F8F7"/>
+<rect x="44" y="192" width="176" height="120" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="48" y="200" width="3.5" height="104" rx="1.75" fill="#B45309"/>
+<text x="62" y="220" fill="#04202C" font-size="15" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">Motora</text>
+<text x="62" y="238" fill="#5B7065" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">Control jerárquico</text>
+<text x="62" y="274" fill="#5B7065" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.12em">RESPONSABLE</text>
+<text x="62" y="288" fill="#04202C" font-size="11.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="500">César Iván</text>
+<text x="62" y="301" fill="#04202C" font-size="11.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="500">Martínez Pérez</text>
+<rect x="44" y="328" width="176" height="120" rx="6" fill="#F7F8F7"/>
+<rect x="44" y="328" width="176" height="120" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="48" y="336" width="3.5" height="104" rx="1.75" fill="#6D28D9"/>
+<text x="62" y="356" fill="#04202C" font-size="15" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">Memoria</text>
+<text x="62" y="374" fill="#5B7065" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">Atkinson-Shiffrin</text>
+<text x="62" y="387" fill="#5B7065" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">Baddeley y Hitch</text>
+<text x="62" y="410" fill="#5B7065" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.12em">RESPONSABLE</text>
+<text x="62" y="424" fill="#04202C" font-size="11.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="500">Diego Alfonso</text>
+<text x="62" y="437" fill="#04202C" font-size="11.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="500">Nájera Ortiz</text>
+<rect x="44" y="464" width="176" height="120" rx="6" fill="#F7F8F7"/>
+<rect x="44" y="464" width="176" height="120" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="48" y="472" width="3.5" height="104" rx="1.75" fill="#BE185D"/>
+<text x="62" y="492" fill="#04202C" font-size="15" font-family="'DM Sans', system-ui, sans-serif" font-weight="600">Emoción</text>
+<text x="62" y="510" fill="#5B7065" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, monospace">Marcador somático</text>
+<text x="62" y="546" fill="#5B7065" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.12em">RESPONSABLE</text>
+<text x="62" y="560" fill="#04202C" font-size="11.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="500">Adonai Samael</text>
+<text x="62" y="573" fill="#04202C" font-size="11.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="500">Hernández Mata</text>
+<rect x="244" y="346" width="144" height="84" rx="6" fill="#F7F8F7"/>
+<rect x="244" y="346" width="144" height="84" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="248" y="354" width="3.5" height="68" rx="1.75" fill="#6D28D9"/>
+<rect x="256" y="353" width="41" height="12" rx="2" fill="transparent" stroke="#5B7065" stroke-width="0.8"/>
+<text x="276.5" y="362" fill="#5B7065" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">PASO 1</text>
+<text x="316" y="385.525" fill="#04202C" font-size="11.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Agenda</text>
+<text x="316" y="399.9" fill="#04202C" font-size="11.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">de la toma</text>
+<text x="316" y="417.35" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">hora de la dosis</text>
+<rect x="412" y="74" width="144" height="84" rx="6" fill="#F7F8F7"/>
+<rect x="412" y="74" width="144" height="84" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="416" y="82" width="3.5" height="68" rx="1.75" fill="#0E7490"/>
+<rect x="424" y="81" width="41" height="12" rx="2" fill="transparent" stroke="#5B7065" stroke-width="0.8"/>
+<text x="444.5" y="90" fill="#5B7065" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">PASO 2</text>
+<text x="484" y="113.525" fill="#04202C" font-size="11.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Reconoce a la</text>
+<text x="484" y="127.9" fill="#04202C" font-size="11.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">persona y el envase</text>
+<text x="484" y="145.35" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">detecta la emoción</text>
+<rect x="580" y="482" width="144" height="84" rx="6" fill="#F7F8F7"/>
+<rect x="580" y="482" width="144" height="84" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="584" y="490" width="3.5" height="68" rx="1.75" fill="#BE185D"/>
+<rect x="592" y="489" width="41" height="12" rx="2" fill="transparent" stroke="#5B7065" stroke-width="0.8"/>
+<text x="612.5" y="498" fill="#5B7065" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">PASO 3</text>
+<text x="652" y="521.525" fill="#04202C" font-size="11.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Ordena las</text>
+<text x="652" y="535.9" fill="#04202C" font-size="11.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">opciones</text>
+<text x="652" y="553.35" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">valores Q</text>
+<rect x="748" y="210" width="144" height="84" rx="6" fill="#F7F8F7"/>
+<rect x="748" y="210" width="144" height="84" rx="6" fill="#EAF0EC" stroke="#04202C" stroke-width="1.6"/>
+<rect x="752" y="218" width="3.5" height="68" rx="1.75" fill="#B45309"/>
+<rect x="760" y="217" width="41" height="12" rx="2" fill="transparent" stroke="#04202C" stroke-width="0.8"/>
+<text x="780.5" y="226" fill="#04202C" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">PASO 4</text>
+<text x="820" y="249.525" fill="#04202C" font-size="11.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Elige y acerca</text>
+<text x="820" y="263.9" fill="#04202C" font-size="11.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">la dosis</text>
+<text x="820" y="281.35" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">árbol → RRT*</text>
+<rect x="916" y="482" width="144" height="84" rx="6" fill="#F7F8F7"/>
+<rect x="916" y="482" width="144" height="84" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="920" y="490" width="3.5" height="68" rx="1.75" fill="#BE185D"/>
+<rect x="928" y="489" width="41" height="12" rx="2" fill="transparent" stroke="#5B7065" stroke-width="0.8"/>
+<text x="948.5" y="498" fill="#5B7065" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">PASO 5</text>
+<text x="988" y="521.525" fill="#04202C" font-size="11.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Refuerza el</text>
+<text x="988" y="535.9" fill="#04202C" font-size="11.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">marcador</text>
+<text x="988" y="553.35" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">Q ← Q + α·(r − Q)</text>
+<rect x="1084" y="346" width="144" height="84" rx="6" fill="#F7F8F7"/>
+<rect x="1084" y="346" width="144" height="84" rx="6" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/>
+<rect x="1088" y="354" width="3.5" height="68" rx="1.75" fill="#6D28D9"/>
+<rect x="1096" y="353" width="41" height="12" rx="2" fill="transparent" stroke="#5B7065" stroke-width="0.8"/>
+<text x="1116.5" y="362" fill="#5B7065" font-size="7" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.08em">PASO 6</text>
+<text x="1156" y="385.525" fill="#04202C" font-size="11.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Guarda el</text>
+<text x="1156" y="399.9" fill="#04202C" font-size="11.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">suceso</text>
+<text x="1156" y="417.35" fill="#5B7065" font-size="9" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">bitácora episódica</text>
+<text x="244" y="632" fill="#04202C" font-size="13" font-family="'DM Sans', system-ui, sans-serif" font-weight="400" font-style="italic">Cada carril es una función con su responsable; el reparto es una propuesta que el equipo todavía revisa.</text>
+<line x1="32" y1="664" x2="1248" y2="664" stroke="rgba(4,32,44,0.1)" stroke-width="0.8"/>
+<text x="32" y="692" fill="#5B7065" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.14em">LEYENDA</text>
+<rect x="128" y="681" width="28" height="16" rx="4" fill="#FFFFFF" stroke="#04202C" stroke-width="1"/><rect x="132" y="684" width="3" height="10" rx="1.5" fill="#0E7490"/>
+<text x="168" y="693" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Paso de una función</text>
+<rect x="308" y="681" width="28" height="16" rx="4" fill="#EAF0EC" stroke="#04202C" stroke-width="1.6"/>
+<text x="348" y="693" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Punto de unión con la motora</text>
+<line x1="558" y1="689" x2="586" y2="689" stroke="#5B7065" stroke-width="1.2" marker-end="url(#carriles-funcion-arrow)"/>
+<text x="598" y="693" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Relevo entre funciones</text>
+<line x1="758" y1="689" x2="786" y2="689" stroke="#04202C" stroke-width="1.6" marker-end="url(#carriles-funcion-arrow-accent)"/>
+<text x="798" y="693" fill="#04202C" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Atajo y cierre de la toma</text>
+</svg>
+</div>
+</div>
+</body>
+</html>
