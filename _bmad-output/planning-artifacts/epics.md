@@ -31,8 +31,7 @@ SC-001…SC-011 de `spec.md`; regla de las dos capas y principios I–IX de la c
 
 ### Additional Requirements
 
-Datos en Supabase maestría con prefijo `Acompana_`; dominio previsto `acompana.iagentek.com.mx` (sin DNS: el despliegue está
-pendiente y lo hará otra persona); repositorio `github.com/azulls1/acompana`; sin llaves ni servicios de pago.
+Datos en Supabase maestría con prefijo `Acompana_`; dominio previsto `acompana.iagentek.com.mx` (en vivo desde el 6-dic-2026); repositorio `github.com/azulls1/acompana`; sin llaves ni servicios de pago.
 
 ### UX Design Requirements
 
@@ -174,14 +173,14 @@ As a visitante, I want entrenar al marcador con una persona receptiva, reacia o 
 
 ### Story 8.4: Accesibilidad y responsive
 
-**Given** las 11 rutas **When** se revisan con teclado, a 360 px y con movimiento reducido **Then** no hay errores críticos, desbordamiento horizontal ni animaciones.
+**Given** las 11 rutas (14 con las cuatro funciones y la 404) **When** se revisan con teclado, a 360, 640, 768 y 1440 px y con movimiento reducido **Then** no hay errores críticos, desbordamiento horizontal ni animaciones.
 
 ### Story 8.5: Memoria del simulador frente al límite de cuerpo
 
 **Given** una memoria llena (50 sucesos y decenas de situaciones) **When** se envía a `/api/simulador/paso` **Then** el cuerpo cabe en el límite configurado del router de escritura **And** hay una prueba de contrato que mide ese tamaño.
 
-### Story 8.6: Despliegue en el VPS (pendiente)
+### Story 8.6: Despliegue en el VPS (hecho el 6-dic-2026)
 
-As a persona con acceso al VPS, I want desplegar con un comando cuando exista el DNS, So that el portal quede publicado con TLS.
+As a persona con acceso al VPS, I want desplegar con un comando, So that el portal quede publicado con TLS (hecho el 6-dic-2026).
 
-**Given** el DNS de `acompana.iagentek.com.mx` **When** se ejecuta `deploy/deploy.sh` **Then** los 4 servicios quedan 1/1 con la imagen del commit **And** una consulta con la llave `anon` a las tablas `Acompana_*` no devuelve filas.
+**Given** el dominio `acompana.iagentek.com.mx` **When** se ejecuta `deploy/deploy.sh` **Then** los 4 servicios quedan 1/1 con la imagen del commit **And** una consulta con la llave `anon` a las tablas `Acompana_*` no devuelve filas.

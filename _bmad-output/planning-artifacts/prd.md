@@ -112,7 +112,7 @@ Catálogo con SHA-256, paquete de entrega, ZIP con manifiesto; solo la versión 
 - No modela una casa, medicamentos reales, dosis ni interacciones; «Medicamento A» y «B» son ejemplos.
 - No guarda datos de personas ni cuentas; el simulador no guarda nada en el servidor.
 - No publica la versión de revisión del equipo ni entrega la actividad en la plataforma.
-- No incluye el despliegue: lo hará otra persona cuando exista el DNS.
+- El despliegue se hizo el 6-dic-2026 con `deploy/deploy.sh` (principio IX).
 
 ## 6. MVP Scope
 
@@ -121,7 +121,7 @@ Catálogo con SHA-256, paquete de entrega, ZIP con manifiesto; solo la versión 
 
 ### 6.2 Out of Scope for MVP
 Modelo de alto nivel, simulador, entrenamiento y descargas (épicas 4–7): se agregan como incrementos. El despliegue y la calidad
-transversal (épica 8) acompañan cada incremento; el despliegue en el VPS queda pendiente.
+transversal (épica 8) acompañan cada incremento; el despliegue en el VPS se hizo el 6-dic-2026.
 
 ## 7. Success Metrics
 
@@ -145,7 +145,7 @@ transversal (épica 8) acompañan cada incremento; el despliegue en el VPS queda
 - Accesibilidad: WCAG 2.1 AA, 360 px, movimiento reducido (FR-027, SC-009).
 - Idioma: español de México (FR-024).
 - Sin llaves ni servicios de pago (FR-029).
-- Despliegue reproducible por sha de commit (SC-008, pendiente).
+- Despliegue reproducible por sha de commit (SC-008, cumplido el 6-dic-2026).
 
 ## 9. Aesthetic and Tone
 
@@ -154,7 +154,7 @@ cinco figuras del documento se muestran tal cual, sin recolorear. Tono sobrio y 
 
 ## 10. Open Questions
 
-- **DNS y despliegue**: `acompana.iagentek.com.mx` aún no existe; lo desplegará otra persona (principio IX).
+- **DNS y despliegue**: resuelto el 6-dic-2026; `acompana.iagentek.com.mx` está en vivo (principio IX). Abierto: la consulta REST con la llave `anon` (SC-007).
 - **Reparto de funciones**: es una propuesta; si el equipo cambia a los responsables, se edita `contenido.py` y se regenera todo.
 - **Cuerpo de la API**: el límite de Traefik se subió a 65 536 bytes para que quepa la memoria del simulador (research R10, tarea T061, resuelto).
 - **Sin documento**: `cumplimiento.py` no falla en un clon sin `../entregable/` (research R11, tarea T062, resuelto).

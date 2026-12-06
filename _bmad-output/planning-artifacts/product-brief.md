@@ -33,7 +33,7 @@ entrenamiento del marcador somático con una persona simulada.
 | | Capa A · La propuesta académica | Capa B · Portal Acompaña |
 |---|---|---|
 | Qué es | Problema, tabla de funciones, cuatro funciones con modelo, algoritmo, tecnologías y figura, diagrama unificado, conclusión y referencias | Este software |
-| Estado | Entregada en el .docx/.pdf; el reparto de funciones entre los integrantes es una propuesta en revisión del equipo | En desarrollo; despliegue pendiente (sin DNS) |
+| Estado | Entregada en el .docx/.pdf; el reparto de funciones entre los integrantes es una propuesta en revisión del equipo | En vivo en `acompana.iagentek.com.mx` desde el 6-dic-2026 |
 | Método | Los 7 pasos del enunciado; modelos de Marr, Atkinson y Shiffrin, Baddeley, Kandel y Damasio | Desarrollo guiado por especificaciones (Spec Kit) + método BMad de planeación ágil |
 | Dónde vive | `fuente/contenido.py` → `Acompana_contenido` | `specs/`, `_bmad-output/`, código |
 
@@ -86,7 +86,7 @@ paso a paso; y el entrenamiento enseña, con tres perfiles de persona, que el ma
 - Cumplimiento: 14 de 14 comprobaciones en verde (P1–P7, S1–S4, F1–F3).
 - Simulador determinista: «Toma sin novedad» da insistir 0,30 > esperar 0,20 > avisar 0,05; «insistir → aceptó» da Q = 0,51.
 - Todas las pruebas del backend en verde, `ng build` sin errores y accesibilidad AA; `anon` de Supabase sin acceso a las tablas.
-- Despliegue con `deploy/deploy.sh` en `acompana.iagentek.com.mx`: **pendiente** del DNS y de otra persona.
+- Despliegue con `deploy/deploy.sh` en `acompana.iagentek.com.mx`: hecho el 6-dic-2026 (en vivo, con TLS).
 
 ## Scope
 
@@ -94,7 +94,7 @@ paso a paso; y el entrenamiento enseña, con tres perfiles de persona, que el ma
 cola de trabajos, catálogo y ZIP de entregables con manifiesto, servidor local sin base y scripts de despliegue.
 
 **Fuera**: cuentas y edición en línea del contenido; modelos de visión, voz o lenguaje reales; publicar la versión de revisión
-del equipo; entregar desde el portal; el despliegue mismo (otra persona, con DNS).
+del equipo; entregar desde el portal; el contenido del documento de la profesora.
 
 ## Vision
 

@@ -106,7 +106,7 @@ simulador) / `modelo.py` (constantes y ejemplos) / `cumplimiento.py` → `consul
 ### AD-9 — Despliegue por sha y por otra persona [ADOPTED]
 - **Binds:** SC-008
 - **Rule:** imágenes `:{sha corto}` (sufijo `-dirty` si hay cambios sin confirmar); solo `deploy/deploy.sh` despliega y verifica;
-  el stack nunca usa `:latest`. El despliegue está **pendiente**: lo hará otra persona cuando exista el DNS.
+  el stack nunca usa `:latest`. Desplegado el 6-dic-2026 por esa vía (TAG `70633de25718`).
 
 ### AD-10 — Redis con nombre de servicio completo [ADOPTED]
 - **Binds:** FR-020, FR-023, FR-028
@@ -187,7 +187,7 @@ dev/                       # repo github.com/azulls1/acompana, dentro de «Activ
 
 ```mermaid
 flowchart LR
-  subgraph stack["Stack Swarm acompana (pendiente de desplegar)"]
+  subgraph stack["Stack Swarm acompana (desplegado el 6-dic-2026)"]
     web --- api --- worker --- redis[acompana_redis]
   end
   api -. supabase_maestria_internal .- SUPA[(supabase-maestria_db)]
