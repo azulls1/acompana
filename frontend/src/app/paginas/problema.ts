@@ -14,7 +14,7 @@ import { Datos } from '../core/datos';
     <app-estado [cargando]="c.isLoading()" [error]="c.error()" [vacio]="!c.hasValue()" (reintentar)="c.reload()">
       @if (c.value(); as d) {
         <section class="panel grid max-w-4xl gap-4 border-l-4 border-l-forest animate-fadeInUp">
-          @for (p of d.problema; track $index) { <p class="text-[15px] leading-relaxed text-evergreen">{{ p }}</p> }
+          @for (p of d.problema; track $index) { <p class="text-lectura leading-relaxed text-evergreen">{{ p }}</p> }
         </section>
 
         <h2 class="seccion mt-8">Tabla 1 · funciones, bioinspiración, modelo y responsable</h2>

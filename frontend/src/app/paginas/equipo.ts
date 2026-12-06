@@ -23,11 +23,11 @@ import { FUNCION_UI } from '../core/etapas';
           @for (i of d.integrantes; track i.nombre) {
             <article class="panel flex flex-col gap-3" [class.border-forest]="i.titular" [class.border-2]="i.titular">
               <div class="flex items-start gap-3">
-                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-white" [class]="ui[i.funcion].solido"><app-icono [nombre]="ui[i.funcion].icono" clase="h-6 w-6" /></span>
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-sobre-acento" [class]="ui[i.funcion].solido"><app-icono [nombre]="ui[i.funcion].icono" clase="h-6 w-6" /></span>
                 <div class="min-w-0">
                   <h2 class="font-display text-base font-semibold leading-snug text-forest">{{ i.nombre }}</h2>
                   <p class="text-xs" [class]="ui[i.funcion].texto"><span class="font-mono uppercase tracking-wider">{{ i.funcion_nombre }}</span></p>
-                  @if (i.titular) { <span class="mt-1 inline-block rounded-full bg-forest px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white">Titular del portal</span> }
+                  @if (i.titular) { <span class="mt-1 inline-block rounded-full bg-forest px-2 py-0.5 font-mono text-micro uppercase tracking-wider text-sobre-acento">Titular del portal</span> }
                 </div>
               </div>
               <p class="text-sm text-evergreen">{{ i.titulo }}</p>

@@ -33,7 +33,7 @@ const ETIQUETA: Record<string, string> = { insistir: 'Insistir', esperar: 'Esper
           <tbody>
             @for (f of filas(); track f.clave) {
               <tr>
-                <th scope="row" class="whitespace-nowrap text-left text-[13px] font-medium text-forest">{{ f.legible }}</th>
+                <th scope="row" class="whitespace-nowrap text-left text-detalle font-medium text-forest">{{ f.legible }}</th>
                 @for (a of acciones; track a) {
                   <td class="text-right font-mono text-xs tabular-nums" [class]="f.mejor === a ? 'font-semibold text-forest' : 'text-tenue'">{{ signo(f.valores[a]) }}{{ f.mejor === a ? ' ★' : '' }}</td>
                 }
@@ -43,16 +43,16 @@ const ETIQUETA: Record<string, string> = { insistir: 'Insistir', esperar: 'Esper
           </tbody>
         </table>
       </div>
-      <p class="mt-1 text-[11px] text-tenue">★ opción que hoy ordena primero el marcador en esa situación.</p>
+      <p class="mt-1 text-etiqueta text-tenue">★ opción que hoy ordena primero el marcador en esa situación.</p>
 
-      <h3 class="mb-2 mt-5 font-mono text-[10px] uppercase tracking-[0.14em] text-pine">Últimos sucesos</h3>
+      <h3 class="mb-2 mt-5 font-mono text-micro uppercase tracking-rotulo text-pine">Últimos sucesos</h3>
       <ol class="grid gap-1.5">
         @for (e of sucesos(); track e.n) {
-          <li class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 rounded-lg bg-acento-suave/60 px-3 py-2 text-[13px] animate-fadeIn">
-            <span class="font-mono text-[11px] text-pine">#{{ e.n }}</span>
+          <li class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 rounded-lg bg-acento-suave/60 px-3 py-2 text-detalle animate-fadeIn">
+            <span class="font-mono text-etiqueta text-pine">#{{ e.n }}</span>
             <span class="text-forest">{{ etiqueta(e.accion) }} · la persona {{ resultado(e.resultado) }}</span>
             <span class="text-xs text-tenue">{{ legible(e.situacion) }}</span>
-            <span class="ml-auto font-mono text-[11px] tabular-nums text-evergreen">r {{ signo(e.recompensa) }} · Q {{ signo(e.antes) }} → {{ signo(e.despues) }}</span>
+            <span class="ml-auto font-mono text-etiqueta tabular-nums text-evergreen">r {{ signo(e.recompensa) }} · Q {{ signo(e.antes) }} → {{ signo(e.despues) }}</span>
           </li>
         }
       </ol>

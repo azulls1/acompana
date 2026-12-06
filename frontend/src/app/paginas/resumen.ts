@@ -15,28 +15,28 @@ import { FUNCION_UI } from '../core/etapas';
       @if (c.value(); as d) {
         <section class="card-hero !p-6 !text-left sm:!p-10 animate-fadeInUp">
           <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-            <div class="orbe absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#5B7065]/25 blur-3xl"></div>
-            <div class="orbe orbe--lento absolute -bottom-28 left-16 h-64 w-64 rounded-full bg-[#9EADA3]/15 blur-3xl"></div>
+            <div class="orbe absolute -right-24 -top-24 h-72 w-72 rounded-full bg-pine/25 blur-3xl"></div>
+            <div class="orbe orbe--lento absolute -bottom-28 left-16 h-64 w-64 rounded-full bg-moss/15 blur-3xl"></div>
           </div>
           <div class="relative grid gap-8 lg:grid-cols-[1fr_19rem] lg:items-end">
             <div>
-              <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-3 py-1 font-mono text-[11px] text-white/85">
-                <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400"></span> Actividad 2 grupal · {{ d.encabezado.equipo }}</span>
-              <h1 class="mt-4 font-display text-3xl font-semibold leading-tight text-white sm:text-4xl">Acompaña<span class="block text-xl font-medium text-white/80 sm:text-2xl">Robot bioinspirado para la toma segura de medicamentos en casa</span></h1>
-              <p class="mt-4 max-w-2xl text-[15px] leading-relaxed text-white/75">{{ d.problema[0] }}</p>
+              <span class="inline-flex items-center gap-2 rounded-full border border-sobre-acento/10 bg-sobre-acento/10 px-3 py-1 font-mono text-etiqueta text-sobre-acento/85">
+                <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-bien-claro"></span> Actividad 2 grupal · {{ d.encabezado.equipo }}</span>
+              <h1 class="mt-4 font-display text-3xl font-semibold leading-tight text-sobre-acento sm:text-4xl">Acompaña<span class="block text-xl font-medium text-sobre-acento/80 sm:text-2xl">Robot bioinspirado para la toma segura de medicamentos en casa</span></h1>
+              <p class="mt-4 max-w-2xl text-lectura leading-relaxed text-sobre-acento/75">{{ d.problema[0] }}</p>
               <div class="mt-6 flex flex-wrap gap-3">
-                <a routerLink="/simulador" class="foco inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-forest shadow-lg transition hover:-translate-y-0.5">
+                <a routerLink="/simulador" class="foco inline-flex items-center gap-2 rounded-lg bg-panel px-5 py-2.5 text-sm font-semibold text-forest shadow-lg transition hover:-translate-y-0.5">
                   <app-icono nombre="simulacion" clase="h-4 w-4" /> Probar el simulador</a>
-                <a routerLink="/funcion/percepcion" class="foco inline-flex items-center gap-2 rounded-lg border border-white/25 px-5 py-2.5 text-sm text-white transition hover:bg-white/10">
+                <a routerLink="/funcion/percepcion" class="foco inline-flex items-center gap-2 rounded-lg border border-sobre-acento/25 px-5 py-2.5 text-sm text-sobre-acento transition hover:bg-sobre-acento/10">
                   <app-icono nombre="capas" clase="h-4 w-4" /> Ver las cuatro funciones</a>
               </div>
             </div>
-            <div class="rounded-xl border border-white/10 bg-white/5 p-4">
-              <p class="mb-3 font-mono text-[10px] uppercase tracking-[0.14em] text-white/50">La actividad</p>
-              <ul class="grid gap-2 text-sm text-white/90">
+            <div class="rounded-xl border border-sobre-acento/10 bg-sobre-acento/5 p-4">
+              <p class="mb-3 font-mono text-micro uppercase tracking-rotulo text-sobre-acento/70">La actividad</p>
+              <ul class="grid gap-2 text-sm text-sobre-acento/90">
                 <li>{{ d.encabezado.asignatura }}</li>
-                <li class="text-white/70">{{ d.encabezado.universidad }} · {{ d.encabezado.profesora }}</li>
-                <li class="font-mono text-[11px] text-white/55">{{ d.encabezado.fecha }}</li>
+                <li class="text-sobre-acento/70">{{ d.encabezado.universidad }} · {{ d.encabezado.profesora }}</li>
+                <li class="font-mono text-etiqueta text-sobre-acento/70">{{ d.encabezado.fecha }}</li>
               </ul>
             </div>
           </div>
@@ -56,10 +56,10 @@ import { FUNCION_UI } from '../core/etapas';
             @let i = integrante(k);
             <a [routerLink]="['/funcion', k]" class="panel group flex flex-col gap-3 transition hover:-translate-y-0.5">
               <div class="flex items-start gap-3">
-                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white transition group-hover:scale-105" [class]="ui[k].solido"><app-icono [nombre]="ui[k].icono" clase="h-5 w-5" /></span>
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-sobre-acento transition group-hover:scale-105" [class]="ui[k].solido"><app-icono [nombre]="ui[k].icono" clase="h-5 w-5" /></span>
                 <div class="min-w-0">
-                  <p class="font-mono text-[10px] uppercase tracking-wider" [class]="ui[k].texto">{{ f.nombre }}</p>
-                  <h3 class="font-display text-[15px] font-semibold leading-snug text-forest">{{ f.titulo }}</h3>
+                  <p class="font-mono text-micro uppercase tracking-wider" [class]="ui[k].texto">{{ f.nombre }}</p>
+                  <h3 class="font-display text-lectura font-semibold leading-snug text-forest">{{ f.titulo }}</h3>
                 </div>
               </div>
               <p class="text-sm text-tenue"><span class="font-medium text-evergreen">Modelo:</span> {{ i?.modelo }}</p>
@@ -72,7 +72,7 @@ import { FUNCION_UI } from '../core/etapas';
 
         <section class="panel mt-6 border-l-4 border-l-forest" appRevelar>
           <h2 class="seccion">Conclusión</h2>
-          <p class="text-[15px] leading-relaxed text-evergreen">{{ d.conclusion }}</p>
+          <p class="text-lectura leading-relaxed text-evergreen">{{ d.conclusion }}</p>
         </section>
       }
     </app-estado>

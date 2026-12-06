@@ -15,23 +15,23 @@ const ACCIONES: Accion[] = ['insistir', 'esperar', 'avisar'];
   selector: 'app-entrenamiento',
   imports: [GraficaEntrenamiento, Icono],
   template: `
-    <p class="mb-4 flex items-start gap-2 rounded-lg bg-aviso-suave p-3 text-[13px] text-evergreen">
+    <p class="mb-4 flex items-start gap-2 rounded-lg bg-aviso-suave p-3 text-detalle text-evergreen">
       <app-icono nombre="alerta" clase="mt-0.5 h-4 w-4 shrink-0 text-aviso" />
       <span>El perfil de la persona es un <strong>parámetro ilustrativo del simulador</strong>: no proviene de datos de personas reales. Sirve para ver cómo el robot descubre, por ensayo y error, qué trato funciona con cada perfil.</span>
     </p>
 
     <form class="grid gap-5 lg:grid-cols-[1fr_17rem]" (submit)="$event.preventDefault(); entrenar()">
       <fieldset class="min-w-0">
-        <legend class="mb-2 font-mono text-[10px] uppercase tracking-[0.14em] text-pine">Perfil de la persona simulada</legend>
+        <legend class="mb-2 font-mono text-micro uppercase tracking-rotulo text-pine">Perfil de la persona simulada</legend>
         <div class="grid gap-2 sm:grid-cols-3">
           @for (k of perfiles; track k) {
             @let p = modelo()?.perfiles?.[k];
-            <label class="flex cursor-pointer flex-col gap-1 rounded-xl border p-3 transition has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-forest"
-                   [class]="perfil() === k ? 'border-forest bg-acento-suave' : 'border-fog bg-white hover:border-forest'">
+            <label class="flex cursor-pointer flex-col gap-1 rounded-xl border p-3 transition has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-forest"
+                   [class]="perfil() === k ? 'border-forest bg-acento-suave' : 'border-fog bg-panel hover:border-forest'">
               <input type="radio" name="perfil" class="sr-only" [value]="k" [checked]="perfil() === k" (change)="perfil.set(k)" />
               <span class="font-display text-sm font-semibold text-forest">{{ p?.nombre ?? k }}</span>
               <span class="text-xs leading-snug text-tenue">{{ p?.descripcion }}</span>
-              @if (p) { <span class="mt-1 text-[11px] text-evergreen">Opción óptima: <strong>{{ etiqueta(p.accion_optima) }}</strong></span> }
+              @if (p) { <span class="mt-1 text-etiqueta text-evergreen">Opción óptima: <strong>{{ etiqueta(p.accion_optima) }}</strong></span> }
             </label>
           }
         </div>
@@ -45,12 +45,12 @@ const ACCIONES: Accion[] = ['insistir', 'esperar', 'avisar'];
         <div>
           <label for="epsilon" class="mb-1 flex items-baseline justify-between text-sm font-medium text-forest"><span>Exploración (ε)</span><span class="font-mono text-xs font-normal tabular-nums">{{ dec(epsilon()) }}</span></label>
           <input id="epsilon" type="range" class="deslizador" min="0" max="0.5" step="0.05" [value]="epsilon()" (input)="epsilon.set(+$any($event.target).value)" />
-          <p class="text-[11px] text-tenue">Fracción de veces que prueba una opción al azar.</p>
+          <p class="text-etiqueta text-tenue">Fracción de veces que prueba una opción al azar.</p>
         </div>
         <div>
           <label for="semilla" class="mb-1 block text-sm font-medium text-forest">Semilla</label>
           <input id="semilla" type="number" class="campo" min="0" max="2147483647" step="1" [value]="semilla()" (change)="fijarSemilla($any($event.target).value)" />
-          <p class="text-[11px] text-tenue">La misma semilla da la misma curva.</p>
+          <p class="text-etiqueta text-tenue">La misma semilla da la misma curva.</p>
         </div>
         <button type="submit" class="boton" [disabled]="trabajando()">
           <app-icono nombre="simulacion" clase="h-4 w-4" /> {{ trabajando() ? 'Entrenando…' : 'Entrenar al robot' }}</button>
@@ -66,29 +66,29 @@ const ACCIONES: Accion[] = ['insistir', 'esperar', 'avisar'];
         <div class="animate-fadeInUp">
           <div class="grid gap-3 md:grid-cols-4">
             <div class="rounded-xl border p-3" [class]="r.aprendio ? 'border-bien/40 bg-bien-suave' : 'border-aviso/40 bg-aviso-suave'">
-              <p class="font-mono text-[10px] uppercase tracking-wider text-pine">¿Aprendió?</p>
+              <p class="font-mono text-micro uppercase tracking-wider text-pine">¿Aprendió?</p>
               <p class="mt-1 font-display text-lg font-semibold" [class]="r.aprendio ? 'text-bien' : 'text-aviso'">{{ r.aprendio ? 'Sí, aprendió' : 'Todavía no' }}</p>
-              <p class="text-[11px] text-tenue">{{ r.aprendio ? 'Lo que más elige en el último tercio es la opción óptima.' : 'Al final prefiere «' + etiqueta(r.preferida) + '»; prueba con más episodios.' }}</p>
+              <p class="text-etiqueta text-tenue">{{ r.aprendio ? 'Lo que más elige en el último tercio es la opción óptima.' : 'Al final prefiere «' + etiqueta(r.preferida) + '»; prueba con más episodios.' }}</p>
             </div>
             <div class="rounded-xl border border-fog p-3">
-              <p class="font-mono text-[10px] uppercase tracking-wider text-pine">Opción óptima del perfil</p>
+              <p class="font-mono text-micro uppercase tracking-wider text-pine">Opción óptima del perfil</p>
               <p class="mt-1 font-display text-lg font-semibold text-forest">{{ etiqueta(r.accion_optima) }}</p>
-              <p class="text-[11px] text-tenue">Recompensa esperada {{ signo(r.esperado[r.accion_optima]) }}</p>
+              <p class="text-etiqueta text-tenue">Recompensa esperada {{ signo(r.esperado[r.accion_optima]) }}</p>
             </div>
             <div class="rounded-xl border border-fog p-3 md:col-span-2">
-              <p class="font-mono text-[10px] uppercase tracking-wider text-pine">Orden final del marcador</p>
+              <p class="font-mono text-micro uppercase tracking-wider text-pine">Orden final del marcador</p>
               <ol class="mt-1 flex flex-wrap items-center gap-1.5 text-sm text-forest">
                 @for (a of r.orden_final; track a; let i = $index) {
                   <li class="flex items-center gap-1.5">
                     @if (i) { <app-icono nombre="flecha" clase="h-3.5 w-3.5 text-pine" /> }
-                    <span class="rounded-md px-2 py-0.5" [class]="i === 0 ? 'bg-forest text-white' : 'bg-acento-suave'">{{ etiqueta(a) }} <span class="font-mono text-[11px]">{{ signo(r.valores_finales[a]) }}</span></span>
+                    <span class="rounded-md px-2 py-0.5" [class]="i === 0 ? 'bg-forest text-sobre-acento' : 'bg-acento-suave'">{{ etiqueta(a) }} <span class="font-mono text-etiqueta">{{ signo(r.valores_finales[a]) }}</span></span>
                   </li>
                 }
               </ol>
-              <p class="mt-1 text-[11px] text-tenue">Elegidas: {{ elegidas() }}</p>
+              <p class="mt-1 text-etiqueta text-tenue">Elegidas: {{ elegidas() }}</p>
             </div>
           </div>
-          <p class="mb-2 mt-4 font-mono text-[10px] text-pine">{{ situacion() }} · perfil {{ nombrePerfil(r.perfil) }} · {{ r.episodios }} episodios · ε {{ dec(r.epsilon) }} · semilla {{ r.semilla }}</p>
+          <p class="mb-2 mt-4 font-mono text-micro text-pine">{{ situacion() }} · perfil {{ nombrePerfil(r.perfil) }} · {{ r.episodios }} episodios · ε {{ dec(r.epsilon) }} · semilla {{ r.semilla }}</p>
           <app-grafica-entrenamiento [resultado]="r" />
         </div>
       }

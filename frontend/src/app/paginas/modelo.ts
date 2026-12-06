@@ -29,11 +29,11 @@ const NOMBRE_RESULTADO: Record<Resultado, string> = { acepto: 'La persona acept√
           @for (o of d.objetos; track o.nombre; let i = $index) {
             <article class="panel flex flex-col gap-2">
               <div class="flex items-center gap-2">
-                <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-forest font-display text-xs font-semibold text-white">{{ i + 1 }}</span>
+                <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-forest font-display text-xs font-semibold text-sobre-acento">{{ i + 1 }}</span>
                 <h3 class="font-display text-base font-semibold text-forest">{{ o.nombre }}</h3>
               </div>
               <p class="text-sm text-evergreen">{{ o.descripcion }}</p>
-              <ul class="mt-1 grid gap-1 text-[13px] text-tenue">
+              <ul class="mt-1 grid gap-1 text-detalle text-tenue">
                 @for (v of o.variables; track v) { <li class="flex gap-2"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-pine"></span><span>{{ v }}</span></li> }
               </ul>
             </article>
@@ -45,12 +45,12 @@ const NOMBRE_RESULTADO: Record<Resultado, string> = { acepto: 'La persona acept√
           <app-esquema-objetos [relaciones]="d.relaciones" />
           <ul class="mt-4 grid gap-1.5 md:grid-cols-2" aria-label="Lista de relaciones">
             @for (r of d.relaciones; track $index) {
-              <li class="flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-lg bg-acento-suave/60 px-3 py-2 text-[13px]">
+              <li class="flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-lg bg-acento-suave/60 px-3 py-2 text-detalle">
                 <strong class="text-forest">{{ r.de }}</strong>
                 <app-icono nombre="flecha" clase="h-3.5 w-3.5 text-pine" />
                 <strong class="text-forest">{{ r.a }}</strong>
                 <span class="text-tenue">{{ r.texto }}</span>
-                <span class="ml-auto rounded bg-white px-1.5 py-0.5 font-mono text-[10px] text-pine">{{ r.cardinalidad }}</span>
+                <span class="ml-auto rounded bg-panel px-1.5 py-0.5 font-mono text-micro text-pine">{{ r.cardinalidad }}</span>
               </li>
             }
           </ul>
@@ -106,8 +106,8 @@ const NOMBRE_RESULTADO: Record<Resultado, string> = { acepto: 'La persona acept√
 
         <section class="card-hero !p-6 !text-left sm:!p-8 mt-8" appRevelar>
           <div class="relative flex flex-wrap items-center justify-between gap-4">
-            <p class="max-w-xl font-display text-lg font-semibold text-white">Estos par√°metros son los que mueven el simulador.</p>
-            <a routerLink="/simulador" class="foco inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-forest shadow-lg transition hover:-translate-y-0.5">
+            <p class="max-w-xl font-display text-lg font-semibold text-sobre-acento">Estos par√°metros son los que mueven el simulador.</p>
+            <a routerLink="/simulador" class="foco inline-flex items-center gap-2 rounded-lg bg-panel px-5 py-2.5 text-sm font-semibold text-forest shadow-lg transition hover:-translate-y-0.5">
               <app-icono nombre="simulacion" clase="h-4 w-4" /> Abrir el simulador</a>
           </div>
         </section>

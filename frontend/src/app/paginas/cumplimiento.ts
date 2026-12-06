@@ -18,8 +18,8 @@ import { Datos } from '../core/datos';
       @if (r.value(); as rs) {
         <section class="panel mb-6 flex flex-wrap items-center gap-6">
           <svg viewBox="0 0 120 120" class="h-28 w-28 -rotate-90" role="img" [attr.aria-label]="cumplidos() + ' de ' + rs.length + ' requisitos cumplen'">
-            <circle cx="60" cy="60" r="52" fill="none" stroke="#DFE4E0" stroke-width="10" />
-            <circle cx="60" cy="60" r="52" fill="none" stroke="#059669" stroke-width="10" stroke-linecap="round" pathLength="100"
+            <circle cx="60" cy="60" r="52" fill="none" stroke="var(--color-borde)" stroke-width="10" />
+            <circle cx="60" cy="60" r="52" fill="none" stroke="var(--color-bien)" stroke-width="10" stroke-linecap="round" pathLength="100"
                     [attr.stroke-dasharray]="(cumplidos() / rs.length) * 100 + ' 100'" class="anillo-llena" />
           </svg>
           <div class="min-w-0 flex-1">
@@ -48,7 +48,7 @@ import { Datos } from '../core/datos';
                     <app-icono [nombre]="q.cumplido ? 'check' : 'x'" clase="h-4 w-4" [grosor]="2.25" /></span>
                   <span class="min-w-0 flex-1">
                     <span class="flex flex-wrap items-baseline gap-2">
-                      <span class="font-mono text-[11px] text-pine">{{ q.id }}</span>
+                      <span class="font-mono text-etiqueta text-pine">{{ q.id }}</span>
                       <span class="font-medium text-forest">{{ q.texto }}</span>
                       <span class="text-xs font-medium" [class]="q.cumplido ? 'text-bien' : 'text-mal'">{{ q.cumplido ? 'Cumple' : 'No cumple' }}</span>
                     </span>

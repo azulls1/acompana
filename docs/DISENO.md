@@ -5,8 +5,8 @@ Cognitiva* (UNIR México, maestría): el diseño de un prototipo de IA bioinspir
 mayor que vive sola a tomar sus medicamentos. Equipo 2073 F: Mauricio Alberto Álvarez Aspeitia · César Iván Martínez Pérez ·
 Diego Alfonso Nájera Ortiz · Adonai Samael Hernández Mata · Profesora: Adriana Cervantes Castillo.
 
-- Dominio previsto: **https://acompana.iagentek.com.mx** (VPS iaGentek, Docker Swarm + Traefik). **El DNS aún no existe: el
-  portal no está desplegado** y el despliegue lo hará otra persona.
+- En vivo: **https://acompana.iagentek.com.mx** (VPS iaGentek, Docker Swarm + Traefik), desplegado el 6-dic-2026 con
+  `deploy/deploy.sh`; 194 pruebas del backend en verde y las 14 comprobaciones de cumplimiento al día.
 - Repositorio: **github.com/azulls1/acompana** (rama `main`)
 - Base de datos: **Supabase maestría** (`supabase-maestria_db`, esquema `public`, tablas `Acompana_*`, rol `acompana_app`)
 - Fuente de textos: `../fuente/contenido.py` (el mismo archivo que genera el .docx y el .pdf entregados con
@@ -32,9 +32,9 @@ los integrantes es una propuesta en revisión del equipo.
 | Frontend | Angular 22 (standalone, signals, `httpResource`, View Transitions) + Tailwind CSS 4 + Forest Design System |
 | API | Python 3.11 · FastAPI · psycopg 3 (pool) · pypdf (lectura del PDF entregado) |
 | Simulador | `backend/app/simulador.py`: función pura y determinista, solo biblioteca estándar, sin llaves ni servicios de pago |
-| Trabajos asíncronos | Celery 5.6 con Redis 7 (sin persistencia) como broker y backend de resultados |
+| Trabajos asíncronos | Celery 5.6 con Redis 7 como broker y backend de resultados (AOF cada segundo y política `noeviction`: no pierde ni expulsa tareas) |
 | Datos | PostgreSQL 15 de Supabase maestría (secreto Swarm `acompana_db_dsn_v1`) |
-| Despliegue | Docker Swarm (stack `acompana`), Traefik v3 con Let's Encrypt, red `iagenteknet` — pendiente |
+| Despliegue | Docker Swarm (stack `acompana`), Traefik v3.7 con Let's Encrypt, red `iagenteknet` (etiqueta `traefik.swarm.network`) — en vivo |
 
 Servicios del stack: `web` (nginx sin privilegios :8080), `api` (uvicorn :8000, 2 procesos), `worker` (celery, concurrencia 2),
 `redis` (direccionado como `acompana_redis`). Traefik: `Host(dominio)` → web (prioridad 10); `… && PathPrefix(/api)` → api
@@ -170,12 +170,250 @@ completo en `specs/001-acompana/contracts/api.md`.
 | `/cumplimiento` | Cumplimiento | 14 comprobaciones con evidencia |
 | `/descargas` | Descargas | paquete de entrega, catálogo con SHA-256, generación de ZIP |
 
-## 10. Identidad visual (Forest DS)
+## 10. Sistema de diseño (Forest DS)
 
-Modo claro. Fondo `#F7F8F7`, primario forest `#04202C`, evergreen `#304040`, pine/moss `#5B7065`, sage `#9EADA3`, fog `#DFE4E0`,
-blanco. Éxito `#059669`, aviso `#D97706`, error `#DC2626`. Tipografías: **Sora** (títulos), **DM Sans** (texto), **JetBrains Mono**
-(datos y etiquetas). Las cinco figuras del documento se muestran tal cual. Toda animación se desactiva con
-`prefers-reduced-motion: reduce`.
+Identidad Forest de iAgentek, **solo modo claro**. El **maestro** de todas las fichas es `frontend/src/styles.css`; el kit
+`frontend/src/forest/` aporta componentes, página y utilidades y consume esas fichas. Ningún otro archivo escribe a mano un color,
+tamaño, radio, sombra o capa: lo impide el guardián `frontend/herramientas/revisa-estilo-global.mjs` (topes en
+`frontend/.estilo-global.json`, todos en 0) y lo comprueba `backend/tests/test_diseno.py`, que cruza este documento con el maestro
+(valores y razones de contraste). La paleta de fábrica de Tailwind está apagada (`--color-*: initial`): `bg-emerald-400` ya no
+compila; solo existen las fichas de abajo. Dentro de SVG y de código TypeScript se usa `var(--color-…)`.
+
+### 10.1 Roles de color
+
+| Ficha | Valor | Rol |
+|---|---|---|
+| `--color-fondo` | `#F7F8F7` | Fondo de la página (`body`, `bg-fondo`) |
+| `--color-panel` | `#FFFFFF` | Superficie de tarjetas, campos y esquemas (`.panel`, `bg-panel`) |
+| `--color-borde` | `#DFE4E0` | Filetes y bordes de tablas y campos (decorativo) |
+| `--color-texto` | `#04202C` | Texto principal y trazos de tinta |
+| `--color-tenue` | `#5B7065` | Texto secundario, rótulos de sección y marcadores de posición |
+| `--color-acento` | `#04202C` | Relleno de acción primaria (botón, número activo) |
+| `--color-acento-suave` | `#EFF2F0` | Fondo de chips, filas resaltadas y estado «hover» |
+| `--color-sobre-acento` | `#FFFFFF` | Texto e iconos sobre relleno oscuro o de color |
+| `--color-foco` | `#04202C` | Anillo de foco de 3 px |
+| `--color-sombra` | `#000000` | Velo translúcido bajo texto sobre fondo oscuro (`bg-sombra/25`) |
+| `--color-forest` | `#04202C` | Nombre del kit Forest para la tinta (`text-forest`, `bg-forest`) |
+| `--color-bark` | `#1A3036` | Tinta más clara: estado «hover» del botón |
+| `--color-evergreen` | `#304040` | Texto de lectura sobre `panel` y `fondo` |
+| `--color-pine` | `#5B7065` | Nombre del kit para el texto secundario (`text-pine`) |
+| `--color-moss` | `#9EADA3` | Relleno decorativo (barras inactivas, orbes); nunca texto sobre claro |
+| `--color-fog` | `#C9D1C8` | Bordes y conectores inactivos (decorativo) |
+| `--color-apagado` | `#7D8F84` | Trazos no textuales de bajo énfasis (flechas de apoyo) |
+| `--color-bien` | `#047857` | Éxito: texto, icono y relleno |
+| `--color-bien-suave` | `#ECFDF5` | Fondo de un mensaje de éxito |
+| `--color-mal` | `#B91C1C` | Error y valores negativos: texto, icono y relleno |
+| `--color-mal-suave` | `#FEF2F2` | Fondo de un error |
+| `--color-aviso` | `#B45309` | Advertencia y valores de alerta: texto, icono y relleno |
+| `--color-aviso-suave` | `#FFFBEB` | Fondo de una advertencia |
+| `--color-bien-claro` | `#34D399` | Indicador de éxito sobre fondo oscuro |
+| `--color-bien-texto-claro` | `#6EE7B7` | Texto de éxito sobre fondo oscuro |
+| `--color-mal-texto-claro` | `#FCA5A5` | Texto de error sobre fondo oscuro |
+| `--color-aviso-claro` | `#FBBF24` | Indicador de reflejo sobre fondo oscuro |
+| `--color-emo-claro` | `#F472B6` | Indicador de atajo emocional sobre fondo oscuro |
+| `--color-percep` | `#0E7490` | Etapa Percepción |
+| `--color-percep-suave` | `#ECFEFF` | Fondo de la etapa Percepción |
+| `--color-memo` | `#6D28D9` | Etapa Memoria de trabajo |
+| `--color-memo-suave` | `#F5F3FF` | Fondo de la etapa Memoria |
+| `--color-emo` | `#BE185D` | Etapa Emoción (marcador somático) y acción «avisar» |
+| `--color-emo-suave` | `#FDF2F8` | Fondo de la etapa Emoción |
+| `--color-selec` | `#3730A3` | Etapa Selección de la acción |
+| `--color-selec-suave` | `#EEF2FF` | Fondo de la etapa Selección |
+| `--color-moto` | `#B45309` | Etapa Función motora y acción «esperar» |
+| `--color-moto-suave` | `#FFFBEB` | Fondo de la etapa Motora |
+| `--color-homeo` | `#047857` | Homeostasis (batería) y acción «insistir» |
+| `--color-homeo-suave` | `#ECFDF5` | Fondo de la homeostasis |
+
+### 10.2 Contraste calculado (WCAG 2.x)
+
+Razón de luminancia relativa entre el primer plano y el fondo en que de verdad se usa; los primeros planos con `/NN` son
+translúcidos y se mezclan antes con su fondo. Mínimo 4,5 para texto y 3 para elementos no textuales. Lo recalcula
+`test_diseno.py` en cada corrida: si una ficha cambia y la razón baja del mínimo, la prueba falla.
+
+| Primer plano | Fondo | Razón | Mínimo | Dónde |
+|---|---|---|---|---|
+| `texto` | `fondo` | 15.80 | 4.5 | Cuerpo de texto |
+| `texto` | `panel` | 16.83 | 4.5 | Texto en tarjetas |
+| `evergreen` | `panel` | 10.86 | 4.5 | Texto de lectura |
+| `tenue` | `fondo` | 4.99 | 4.5 | Texto secundario y rótulos de sección |
+| `tenue` | `panel` | 5.32 | 4.5 | Texto secundario en tarjetas |
+| `tenue` | `acento-suave` | 4.72 | 4.5 | Texto secundario en chips |
+| `sobre-acento` | `texto` | 16.83 | 4.5 | Botón primario y barra de marca |
+| `sobre-acento` | `bark` | 13.82 | 4.5 | Botón primario en hover |
+| `sobre-acento/70` | `texto` | 8.73 | 4.5 | Texto atenuado sobre la tarjeta oscura (mínimo permitido: 70 %) |
+| `sobre-acento/70` | `evergreen` | 6.29 | 4.5 | Ídem, en la parte clara del degradado |
+| `bien` | `panel` | 5.48 | 4.5 | Éxito sobre tarjeta |
+| `bien` | `bien-suave` | 5.21 | 4.5 | Éxito sobre su fondo |
+| `mal` | `panel` | 6.47 | 4.5 | Error sobre tarjeta |
+| `mal` | `mal-suave` | 5.91 | 4.5 | Error sobre su fondo |
+| `aviso` | `panel` | 5.02 | 4.5 | Advertencia sobre tarjeta |
+| `aviso` | `aviso-suave` | 4.84 | 4.5 | Advertencia sobre su fondo |
+| `percep` | `percep-suave` | 5.15 | 4.5 | Etapa Percepción: texto sobre su fondo |
+| `memo` | `memo-suave` | 6.48 | 4.5 | Etapa Memoria |
+| `emo` | `emo-suave` | 5.53 | 4.5 | Etapa Emoción |
+| `selec` | `selec-suave` | 8.88 | 4.5 | Etapa Selección |
+| `moto` | `moto-suave` | 4.84 | 4.5 | Etapa Función motora |
+| `homeo` | `homeo-suave` | 5.21 | 4.5 | Homeostasis |
+| `percep` | `panel` | 5.36 | 4.5 | Etapa Percepción: texto sobre tarjeta |
+| `memo` | `panel` | 7.10 | 4.5 | Etapa Memoria |
+| `emo` | `panel` | 6.04 | 4.5 | Etapa Emoción |
+| `selec` | `panel` | 9.93 | 4.5 | Etapa Selección |
+| `moto` | `panel` | 5.02 | 4.5 | Etapa Función motora |
+| `homeo` | `panel` | 5.48 | 4.5 | Homeostasis |
+| `sobre-acento` | `percep` | 5.36 | 4.5 | Número de la etapa activa |
+| `sobre-acento` | `memo` | 7.10 | 4.5 | Ídem |
+| `sobre-acento` | `emo` | 6.04 | 4.5 | Ídem y cabecera del marcador somático |
+| `sobre-acento` | `selec` | 9.93 | 4.5 | Ídem |
+| `sobre-acento` | `moto` | 5.02 | 4.5 | Ídem |
+| `bien-texto-claro` | `texto` | 11.04 | 4.5 | Texto de éxito sobre la tarjeta oscura |
+| `mal-texto-claro` | `texto` | 8.86 | 4.5 | Texto de error sobre la tarjeta oscura |
+| `fog` | `texto` | 10.77 | 4.5 | Descripción de la tarjeta oscura |
+| `foco` | `panel` | 16.83 | 3.0 | Anillo de foco sobre tarjetas (no textual) |
+| `foco` | `fondo` | 15.80 | 3.0 | Anillo de foco sobre el fondo (no textual) |
+| `sobre-acento` | `texto` | 16.83 | 3.0 | Anillo de foco sobre la tarjeta oscura (no textual) |
+| `apagado` | `panel` | 3.42 | 3.0 | Flechas de apoyo (no textual) |
+| `bien-claro` | `texto` | 8.75 | 3.0 | Indicadores sobre la tarjeta oscura (no textual) |
+| `aviso-claro` | `texto` | 10.08 | 3.0 | Ídem |
+| `emo-claro` | `texto` | 6.35 | 3.0 | Ídem |
+
+Ajustes hechos para llegar a AA (6-dic-2026): `bien` pasó de `#059669` a `#047857`, `aviso` de `#D97706` a `#B45309` y `mal` de
+`#DC2626` a `#B91C1C`; el texto de sección y los marcadores de posición pasaron de `moss` (2,2:1) a `tenue`; el texto atenuado
+sobre la tarjeta oscura no baja de 70 % de opacidad. `moss`, `fog`, `borde` y `apagado` no se usan para texto sobre fondo claro.
+
+### 10.3 Colores semánticos de las etapas cognitivas
+
+Un color por etapa, el mismo en el canal cognitivo, la pizarra, las gráficas y los diagramas (`core/etapas.ts`).
+
+| Etapa | Ficha | Fondo suave | Acción asociada |
+|---|---|---|---|
+| Percepción | `percep` | `percep-suave` | — |
+| Memoria de trabajo (pizarra) | `memo` | `memo-suave` | — |
+| Emoción (marcador somático) | `emo` | `emo-suave` | `avisar` |
+| Selección de la acción | `selec` | `selec-suave` | — |
+| Función motora | `moto` | `moto-suave` | `esperar` |
+| Homeostasis (batería) | `homeo` | `homeo-suave` | `insistir` |
+
+El color nunca es el único portador de significado: cada etapa lleva además su nombre, su número y un icono, y cada acción su
+texto («Insistir con calma», «Esperar diez minutos», «Avisar a la familia»). Las gráficas del entrenamiento ofrecen la tabla de
+datos equivalente.
+
+### 10.4 Tipografía
+
+| Ficha | Valor | Uso |
+|---|---|---|
+| `--font-sans` | `"DM Sans", system-ui, -apple-system, sans-serif` | Texto corrido (15 px en `body`) |
+| `--font-display` | `"Sora", sans-serif` | Títulos (`h1`–`h3`, `.titulo`) |
+| `--font-mono` | `"JetBrains Mono", ui-monospace, monospace` | Datos, cifras, rótulos y código |
+| `--text-minimo` | `0.5rem` | 8 px: «powered by» |
+| `--text-micro` | `0.625rem` | 10 px: rótulos en mayúsculas dentro de tarjetas |
+| `--text-etiqueta` | `0.6875rem` | 11 px: etiquetas, rótulos de sección |
+| `--text-nota` | `0.78125rem` | 12,5 px: pasos de los flujos |
+| `--text-detalle` | `0.8125rem` | 13 px: detalle de listas |
+| `--text-lectura` | `0.9375rem` | 15 px: tamaño base y entradas de encabezado |
+| `--tracking-rotulo` | `0.14em` | Rótulos de grupo |
+| `--tracking-seccion` | `0.12em` | Rótulos de sección |
+
+Escala estándar de Tailwind 4 sin cambios para el resto: `text-xs` (12 px), `text-sm` (14), `text-base` (16), `text-lg` (18),
+`text-xl` (20), `text-2xl` (24), `text-3xl` (30), `text-4xl` (36). Interlineado `leading-snug`, `leading-relaxed` y los
+propios de la escala. Los rótulos en mayúsculas son siempre mono y con espaciado de letras.
+
+### 10.5 Espaciado, radios y sombras
+
+| Ficha | Valor | Uso |
+|---|---|---|
+| `--spacing` | `0.25rem` | Base de 4 px: `p-1` = 4 px, `p-4` = 16 px, `gap-6` = 24 px |
+| `--radius-sm` | `4px` | Chips pequeños |
+| `--radius-md` | `8px` | Botones de paginación, campos pequeños |
+| `--radius-lg` | `12px` | Botones y campos (`rounded-lg`) |
+| `--radius-xl` | `16px` | Tarjetas y esquemas (`rounded-xl`) |
+| `--radius-full` | `9999px` | Píldoras y puntos |
+| `--shadow-tarjeta` | `0 1px 2px rgb(0 0 0 / 0.03), 0 4px 12px -2px rgb(0 0 0 / 0.04)` | `.panel` en reposo |
+| `--shadow-tarjeta-hover` | `0 1px 2px rgb(0 0 0 / 0.03), 0 8px 20px -4px rgb(4 32 44 / 0.1)` | `.panel` al pasar el puntero |
+| `--shadow-boton` | `0 4px 16px rgb(4 32 44 / 0.25)` | `.boton` al pasar el puntero |
+| `--shadow-icono` | `0 8px 24px -8px rgb(4 32 44 / 0.5)` | Icono de encabezado |
+| `--shadow-marcador` | `0 12px 32px -12px rgb(190 24 93 / 0.35)` | Tarjeta del marcador somático |
+
+### 10.6 Capas y movimiento
+
+| Ficha | Valor | Uso |
+|---|---|---|
+| `--capa-elevado` | `10` | Marca central del marcador somático |
+| `--capa-encabezado` | `30` | Barra lateral fija |
+| `--capa-salto` | `50` | Enlace «Saltar al contenido» al recibir foco |
+| `--duration-fast` | `150ms` | Botones y campos |
+| `--duration-normal` | `200ms` | Enlaces de la barra lateral |
+| `--duration-slow` | `300ms` | Entrada de página y de elementos escalonados |
+| `--stagger-delay` | `60ms` | Retardo entre elementos escalonados |
+| `--ease-apple` | `cubic-bezier(0.25, 0.1, 0.25, 1)` | Curva general |
+| `--ease-spring` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | Entrada de nodos y puntos |
+
+Toda animación (transición entre páginas, aparición al desplazar, trazos que se dibujan, pulso de nodos, conteo de KPI y avance
+del recorrido) se desactiva con `prefers-reduced-motion: reduce` y el contenido nunca depende de ella.
+
+### 10.7 Fichas semánticas que consume el kit
+
+Referencian el color de arriba y no lo repiten (se declaran en `:root`).
+
+| Ficha | Valor |
+|---|---|
+| `--color-bg-page` | `var(--color-fondo)` |
+| `--color-bg-surface` | `var(--color-panel)` |
+| `--color-bg-hover` | `var(--color-acento-suave)` |
+| `--color-bg-muted` | `var(--color-fondo)` |
+| `--color-border` | `var(--color-borde)` |
+| `--color-border-subtle` | `var(--color-acento-suave)` |
+| `--color-text-primary` | `var(--color-texto)` |
+| `--color-text-secondary` | `var(--color-evergreen)` |
+| `--color-text-muted` | `var(--color-tenue)` |
+| `--color-text-placeholder` | `var(--color-tenue)` |
+| `--color-text-accent` | `var(--color-tenue)` |
+| `--color-focus-ring` | `var(--color-foco)` |
+
+### 10.8 Estados
+
+| Estado | Dónde | Qué ve la persona |
+|---|---|---|
+| Carga inicial | `componentes/estado.ts` | Tres esqueletos con `aria-busy` y «Cargando…» para lectores de pantalla |
+| Vacío | `componentes/estado.ts` | Mensaje y el botón **Volver a cargar** (siempre hay una salida) |
+| Error | `componentes/estado.ts` | Aviso con `role="alert"`, causa en español y botón **Reintentar** |
+| Lectura transitoria (429 o 503) | `core/reintentos.ts` | Hasta 2 reintentos automáticos de las lecturas, con espera de 0,6 s y 1,2 s (o `Retry-After`, tope 5 s); luego, el estado de error con reintento manual. Las escrituras nunca se reintentan solas |
+| Simulador: carga inicial | `paginas/simulador.ts` | Esqueleto solo mientras no hay ningún resultado |
+| Simulador: actualización | `paginas/simulador.ts` | El último resultado **se queda** y junto a los controles aparece «Actualizando el resultado…» |
+| Simulador: error de actualización | `paginas/simulador.ts` | Aviso junto a los controles y sobre el último resultado, con reintento; el refuerzo queda en pausa |
+| Ruta inexistente (404) | `paginas/no-encontrada.ts` | La dirección pedida y salidas a Resumen, Simulador y Descargas (ya no redirige en silencio) |
+| Error del servidor (50x) | `frontend/50x.html` | Página estática autocontenida que sirve nginx cuando falla |
+| Foco | `styles.css` | Anillo de 3 px (blanco sobre fondo oscuro), con 2 px de separación |
+| Desactivado | `.boton:disabled` | 50 % de opacidad y cursor no permitido |
+
+La 404 y el 50x también llevan `X-Robots-Tag: noindex`.
+
+### 10.9 Accesibilidad: WCAG 2.2 AA
+
+Evidencia reproducible. Todo lo automático corre en `bash scripts/verificar.sh`; el recorrido con navegador, en `--e2e`.
+
+| Criterio | Cómo se cumple | Evidencia |
+|---|---|---|
+| 1.1.1 Contenido no textual | Figuras con `alt`; esquemas con `role="img"`, `<title>` y `<desc>`; la gráfica de entrenamiento ofrece su tabla de datos | `componentes/*`, recorrido e2e |
+| 1.3.1 Información y relaciones | Encabezados jerárquicos, `<th scope>`, regiones con `aria-labelledby`, listas semánticas | Revisión de plantillas |
+| 1.4.1 Uso del color | Etapas, acciones y estados llevan texto o icono además del color (10.3) | Revisión de plantillas |
+| 1.4.3 Contraste (mínimo) | Todas las parejas en uso, ≥ 4,5:1 (10.2) | `backend/tests/test_diseno.py` |
+| 1.4.4 Cambio de tamaño del texto | Tamaños en `rem`; sin altura fija en el texto | Guardián de estilo |
+| 1.4.10 Reflujo | Usable desde 360 px, sin desplazamiento horizontal de la página | Recorrido e2e a 360 px |
+| 1.4.11 Contraste no textual | Foco, flechas e indicadores ≥ 3:1 (10.2) | `test_diseno.py` |
+| 1.4.12 Espaciado del texto | Sin alturas fijas en contenedores de texto | Revisión de plantillas |
+| 2.1.1 Teclado | Todo es alcanzable con Tab; el menú, los segmentos y los deslizadores son controles nativos | Recorrido e2e |
+| 2.2.2 Pausar, detener, ocultar | Los esquemas animados tienen botón «Pausar animación» | `esquema-unificado.ts` |
+| 2.3.3 / movimiento | `prefers-reduced-motion: reduce` apaga las animaciones | `styles.css` |
+| 2.4.1 Saltar bloques | Enlace «Saltar al contenido» | `app.html` |
+| 2.4.2 Título de la página | Un título por ruta, incluida la 404 | `app.routes.ts` |
+| 2.4.7 Foco visible y 2.4.11 Foco no oculto | Anillo de 3 px con separación; la barra lateral fija no tapa el foco | `styles.css`, recorrido e2e |
+| 2.5.8 Tamaño del objetivo (mínimo) | Botones y segmentos de al menos 24 × 24 px (paginación 32 px) | Revisión de plantillas |
+| 3.1.1 Idioma | `lang="es-MX"` | `index.html` |
+| 3.3.1 / 4.1.3 Mensajes de estado | Errores con `role="alert"`; avances con `aria-live="polite"` | `componentes/estado.ts`, `simulador.ts` |
+| 4.1.2 Nombre, función, valor | `aria-current`, `aria-pressed`, `aria-expanded` en los controles que lo requieren | Revisión de plantillas |
+
+Alcance honesto: el contraste está calculado para las parejas de color que usa el portal (incluido el kit en lo que el portal
+consume). No se ha hecho una auditoría con lector de pantalla real; queda como mejora.
 
 ## 11. Cómo se construyó (metodología)
 
@@ -183,13 +421,14 @@ blanco. Éxito `#059669`, aviso `#D97706`, error `#DC2626`. Tipografías: **Sora
   `specs/001-acompana/` y `.specify/memory/constitution.md`.
 - **Método BMad de planeación ágil**: product brief, PRD, arquitectura, épicas e historias y `sprint-status.yaml` en
   `_bmad-output/`.
-- **Pruebas antes de confirmar**: `backend/tests` (sin base de datos) y `ng build`.
+- **Pruebas antes de confirmar**: `bash scripts/verificar.sh` (pytest, `ng build`, guardián de estilo, `bash -n` y menciones prohibidas), el mismo que el CI. Restauración de las herramientas y ganchos de git en `docs/METODO.md`.
 
 ## 12. Desarrollo y despliegue
 
+- Todo junto: `bash scripts/verificar.sh` (con `--e2e`, recorrido con navegador sin ventana).
 - Pruebas: `cd backend && .venv/bin/python -m pytest -q` (sin base de datos).
 - Portal en local sin Postgres ni Redis: `backend/.venv/bin/python scripts/servidor_local.py` y
   `cd frontend && npx ng serve --proxy-config proxy.local.json`.
-- Despliegue: `deploy/deploy.sh` (datos del servidor en `deploy/.env.deploy`, fuera del repositorio). **Pendiente**: lo hará otra
-  persona cuando exista el DNS.
+- Despliegue: `bash deploy/deploy.sh` (datos del servidor en `deploy/.env.deploy`, fuera del repositorio). Desplegado el
+  6-dic-2026; después de cada despliegue se comprueba `/api/health` (200), la 404 nueva y la cabecera `X-Robots-Tag`.
 - Detalle en `specs/001-acompana/quickstart.md`.

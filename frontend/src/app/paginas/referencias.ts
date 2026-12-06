@@ -16,7 +16,7 @@ import { Datos } from '../core/datos';
         <section class="panel max-w-4xl animate-fadeInUp">
           <ul class="grid gap-3">
             @for (r of d.referencias; track $index) {
-              <li class="sangria-francesa text-[15px] leading-relaxed text-evergreen">{{ r }}</li>
+              <li class="sangria-francesa text-lectura leading-relaxed text-evergreen">{{ r }}</li>
             }
           </ul>
         </section>

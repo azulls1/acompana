@@ -18,7 +18,7 @@ const SI_NO = [{ valor: true, texto: 'Sí' }, { valor: false, texto: 'No' }];
   template: `
     <div class="@container grid gap-5">
       <div>
-        <label for="preajuste" class="mb-1 block font-mono text-[10px] uppercase tracking-[0.14em] text-pine">Preajuste</label>
+        <label for="preajuste" class="mb-1 block font-mono text-micro uppercase tracking-rotulo text-pine">Preajuste</label>
         <select id="preajuste" class="campo" [value]="preajusteId()" (change)="elegirPreajuste($any($event.target).value)">
           <option value="personalizado" [selected]="preajusteId() === 'personalizado'">Personalizado</option>
           @for (p of modelo()?.escenarios ?? []; track p.id) { <option [value]="p.id" [selected]="preajusteId() === p.id">{{ p.nombre }}</option> }
@@ -54,7 +54,7 @@ const SI_NO = [{ valor: true, texto: 'Sí' }, { valor: false, texto: 'No' }];
           </label>
           <input id="intensidad" type="range" class="deslizador" min="0" max="1" step="0.05" [value]="e().intensidad"
                  [attr.aria-valuetext]="dec(e().intensidad) + ', intensidad ' + lectura()" (input)="cambiar('intensidad', +$any($event.target).value)" />
-          <p class="text-[11px] text-tenue">{{ e().polaridad === 'neutra' ? 'Con ánimo neutro la intensidad no cambia la situación.' : 'Malestar intenso desde ' + dec(umbral()) + ' con ánimo negativo.' }}</p>
+          <p class="text-etiqueta text-tenue">{{ e().polaridad === 'neutra' ? 'Con ánimo neutro la intensidad no cambia la situación.' : 'Malestar intenso desde ' + dec(umbral()) + ' con ánimo negativo.' }}</p>
         </div>
         <div>
           <label for="bateria" class="mb-1 flex items-baseline justify-between text-sm font-medium text-forest">

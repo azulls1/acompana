@@ -24,11 +24,11 @@ const quitarSaltos = (t: string) => t.replace(/\s*\n\s*/g, ' ');
         </app-encabezado>
 
         <section class="panel mb-6 flex flex-wrap items-center gap-4 animate-fadeInUp">
-          <span class="flex h-11 w-11 items-center justify-center rounded-xl text-white" [class]="v.ui.solido"><app-icono nombre="persona" clase="h-5 w-5" /></span>
+          <span class="flex h-11 w-11 items-center justify-center rounded-xl text-sobre-acento" [class]="v.ui.solido"><app-icono nombre="persona" clase="h-5 w-5" /></span>
           <div class="min-w-0 flex-1">
-            <p class="font-mono text-[10px] uppercase tracking-wider text-pine">Integrante responsable</p>
+            <p class="font-mono text-micro uppercase tracking-wider text-pine">Integrante responsable</p>
             <p class="font-display font-semibold text-forest">{{ v.integrante?.nombre }}
-              @if (v.integrante?.titular) { <span class="ml-1 rounded-full bg-forest px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white">titular</span> }</p>
+              @if (v.integrante?.titular) { <span class="ml-1 rounded-full bg-forest px-2 py-0.5 font-mono text-micro uppercase tracking-wider text-sobre-acento">titular</span> }</p>
           </div>
           <a routerLink="/equipo" class="foco text-xs text-pine underline-offset-2 hover:text-forest hover:underline">El reparto es una propuesta en revisión</a>
         </section>
@@ -36,44 +36,44 @@ const quitarSaltos = (t: string) => t.replace(/\s*\n\s*/g, ' ');
         <div class="grid gap-4 lg:grid-cols-2">
           <section class="panel border-t-4" [class]="v.ui.arriba" appRevelar>
             <h2 class="seccion">Modelo natural</h2>
-            <p class="text-[15px] leading-relaxed text-evergreen">{{ v.f.modelo }}</p>
+            <p class="text-lectura leading-relaxed text-evergreen">{{ v.f.modelo }}</p>
           </section>
           <section class="panel border-t-4 border-t-forest" appRevelar>
             <h2 class="seccion">Transferencia al algoritmo</h2>
-            <p class="text-[15px] leading-relaxed text-evergreen">{{ v.f.algoritmo }}</p>
+            <p class="text-lectura leading-relaxed text-evergreen">{{ v.f.algoritmo }}</p>
           </section>
         </div>
 
         <section class="panel mt-4" appRevelar>
           <h2 class="seccion">Tecnologías de IA</h2>
-          <p class="text-[15px] leading-relaxed text-evergreen">{{ v.f.tecnologias }}</p>
+          <p class="text-lectura leading-relaxed text-evergreen">{{ v.f.tecnologias }}</p>
         </section>
 
         <section class="panel mt-6" appRevelar aria-labelledby="h-flujo">
           <h2 id="h-flujo" class="seccion">Diagrama de flujo · del modelo natural al algoritmo</h2>
           <app-flujo [natural]="v.f.natural" [artificial]="v.f.artificial" [reflejo]="v.f.reflejo ?? ''"
-                     [solido]="v.ui.solido" [texto]="v.ui.texto" [borde]="v.ui.borde" [hex]="v.ui.hex" />
+                     [solido]="v.ui.solido" [texto]="v.ui.texto" [borde]="v.ui.borde" [tinta]="v.ui.tinta" />
         </section>
 
         <figure class="panel mt-6" appRevelar>
-          <img [src]="v.f.figura" [alt]="v.alt" loading="lazy" class="mx-auto h-auto max-h-[44rem] w-full rounded-lg border border-fog/60 bg-white object-contain" />
+          <img [src]="v.f.figura" [alt]="v.alt" loading="lazy" class="mx-auto h-auto max-h-[44rem] w-full rounded-lg border border-fog/60 bg-panel object-contain" />
           <figcaption class="mt-3 text-center text-xs text-tenue"><span class="font-medium text-forest">Figura {{ v.n + 1 }}.</span> {{ v.f.titulo }}</figcaption>
         </figure>
 
         @if (v.clave === 'emocion') {
           <section class="mt-6" appRevelar aria-labelledby="h-marcador">
             <h2 id="h-marcador" class="seccion">El marcador somático, pieza por pieza</h2>
-            <p class="mb-3 max-w-3xl text-[13px] leading-relaxed text-tenue">Cada opción tiene un valor aprendido por situación. Registra cómo respondió la persona (aceptó, se negó, se alteró) y mira cómo se mueve el carro con Q ← Q + α(r − Q).</p>
+            <p class="mb-3 max-w-3xl text-detalle leading-relaxed text-tenue">Cada opción tiene un valor aprendido por situación. Registra cómo respondió la persona (aceptó, se negó, se alteró) y mira cómo se mueve el carro con Q ← Q + α(r − Q).</p>
             <app-figura carpeta="anatomia-marcador" titulo="El marcador somático: valores aprendidos de insistir, esperar y avisar" alto="62rem" pie="Figura isométrica interactiva · El marcador somático" />
           </section>
 
           <section class="card-hero !p-6 !text-left sm:!p-8 mt-6" appRevelar>
             <div class="relative flex flex-wrap items-center justify-between gap-4">
               <div class="max-w-xl">
-                <p class="font-display text-xl font-semibold text-white">Mira el marcador somático en acción</p>
-                <p class="mt-1 text-sm text-white/70">Cambia el estado de ánimo, la hora o el envase y observa cómo se reordenan las opciones; registra cómo respondió la persona y el robot aprende.</p>
+                <p class="font-display text-xl font-semibold text-sobre-acento">Mira el marcador somático en acción</p>
+                <p class="mt-1 text-sm text-sobre-acento/70">Cambia el estado de ánimo, la hora o el envase y observa cómo se reordenan las opciones; registra cómo respondió la persona y el robot aprende.</p>
               </div>
-              <a routerLink="/simulador" class="foco inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-forest shadow-lg transition hover:-translate-y-0.5">
+              <a routerLink="/simulador" class="foco inline-flex items-center gap-2 rounded-lg bg-panel px-5 py-2.5 text-sm font-semibold text-forest shadow-lg transition hover:-translate-y-0.5">
                 <app-icono nombre="simulacion" clase="h-4 w-4" /> Abrir el simulador</a>
             </div>
           </section>

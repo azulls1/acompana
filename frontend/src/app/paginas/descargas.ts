@@ -30,40 +30,40 @@ const ICONO_TIPO: Record<string, NombreIcono> = { Documento: 'libro', PDF: 'arch
           <h2 class="seccion mt-8">Paquete de entrega</h2>
           <section class="card-hero !p-6 !text-left sm:!p-8 animate-fadeInUp">
             <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-              <div class="orbe absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#5B7065]/25 blur-3xl"></div>
-              <div class="orbe orbe--lento absolute -bottom-24 left-10 h-56 w-56 rounded-full bg-[#9EADA3]/15 blur-3xl"></div>
+              <div class="orbe absolute -right-20 -top-20 h-64 w-64 rounded-full bg-pine/25 blur-3xl"></div>
+              <div class="orbe orbe--lento absolute -bottom-24 left-10 h-56 w-56 rounded-full bg-moss/15 blur-3xl"></div>
             </div>
             <div class="relative grid gap-6 lg:grid-cols-[1fr_22rem]">
               <div>
-                <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-3 py-1 text-[11px] text-white/85">
-                  <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400"></span> Listo para entregar</span>
-                <p class="mt-4 break-words font-display text-xl font-semibold text-white sm:text-2xl">{{ z.ruta }}</p>
-                <p class="mt-2 max-w-xl text-sm text-white/70">El documento en .docx y .pdf, con un LEEME que ubica cada paso del enunciado en el documento y en este portal.</p>
+                <span class="inline-flex items-center gap-2 rounded-full border border-sobre-acento/10 bg-sobre-acento/10 px-3 py-1 text-etiqueta text-sobre-acento/85">
+                  <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-bien-claro"></span> Listo para entregar</span>
+                <p class="mt-4 break-words font-display text-xl font-semibold text-sobre-acento sm:text-2xl">{{ z.ruta }}</p>
+                <p class="mt-2 max-w-xl text-sm text-sobre-acento/70">El documento en .docx y .pdf, con un LEEME que ubica cada paso del enunciado en el documento y en este portal.</p>
                 <div class="mt-5 flex flex-wrap gap-3">
-                  <a [href]="url(z)" download class="foco inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-forest shadow-lg transition hover:-translate-y-0.5">
+                  <a [href]="url(z)" download class="foco inline-flex items-center gap-2 rounded-lg bg-panel px-5 py-2.5 text-sm font-semibold text-forest shadow-lg transition hover:-translate-y-0.5">
                     <app-icono nombre="descarga" clase="h-4 w-4" [grosor]="2" /> Descargar paquete ({{ kb(z.bytes) }})</a>
                   @if (z.leeme) {
                     <button type="button" (click)="verLeeme.set(!verLeeme())" [attr.aria-expanded]="verLeeme()" aria-controls="leeme"
-                            class="foco inline-flex items-center gap-2 rounded-lg border border-white/25 px-4 py-2.5 text-sm text-white transition hover:bg-white/10">
+                            class="foco inline-flex items-center gap-2 rounded-lg border border-sobre-acento/25 px-4 py-2.5 text-sm text-sobre-acento transition hover:bg-sobre-acento/10">
                       <app-icono nombre="libro" clase="h-4 w-4" /> {{ verLeeme() ? 'Ocultar' : 'Ver' }} LEEME</button>
                   }
                 </div>
-                <p class="mt-4 break-all font-mono text-[10px] text-white/60">SHA-256 {{ z.sha256 }}</p>
+                <p class="mt-4 break-all font-mono text-micro text-sobre-acento/70">SHA-256 {{ z.sha256 }}</p>
               </div>
-              <div class="rounded-xl border border-white/10 bg-white/5 p-4">
-                <p class="mb-2 font-mono text-[10px] uppercase tracking-[0.14em] text-white/50">Contenido · {{ z.contenido.length }} archivos</p>
-                <ul class="grid gap-1 font-mono text-[11px] text-white/85">
+              <div class="rounded-xl border border-sobre-acento/10 bg-sobre-acento/5 p-4">
+                <p class="mb-2 font-mono text-micro uppercase tracking-rotulo text-sobre-acento/70">Contenido · {{ z.contenido.length }} archivos</p>
+                <ul class="grid gap-1 font-mono text-etiqueta text-sobre-acento/85">
                   @for (a of z.contenido; track a.nombre; let k = $index) {
                     <li class="flex items-center justify-between gap-2 animate-fadeInUp" [style.animation-delay.ms]="200 + k * 90">
-                      <span class="flex min-w-0 items-center gap-1.5"><app-icono nombre="archivo" clase="h-3.5 w-3.5 shrink-0 text-emerald-300" /><span class="truncate">{{ a.nombre }}</span></span>
-                      <span class="shrink-0 text-white/50">{{ kb(a.bytes) }}</span>
+                      <span class="flex min-w-0 items-center gap-1.5"><app-icono nombre="archivo" clase="h-3.5 w-3.5 shrink-0 text-bien-texto-claro" /><span class="truncate">{{ a.nombre }}</span></span>
+                      <span class="shrink-0 text-sobre-acento/70">{{ kb(a.bytes) }}</span>
                     </li>
                   }
                 </ul>
               </div>
             </div>
             @if (verLeeme()) {
-              <pre id="leeme" class="relative mt-6 max-h-96 overflow-auto whitespace-pre-wrap rounded-xl bg-black/25 p-4 font-mono text-[11px] leading-relaxed text-white/85 animate-fadeIn">{{ z.leeme }}</pre>
+              <pre id="leeme" class="relative mt-6 max-h-96 overflow-auto whitespace-pre-wrap rounded-xl bg-sombra/25 p-4 font-mono text-etiqueta leading-relaxed text-sobre-acento/85 animate-fadeIn">{{ z.leeme }}</pre>
             }
           </section>
         }
@@ -72,13 +72,13 @@ const ICONO_TIPO: Record<string, NombreIcono> = { Documento: 'libro', PDF: 'arch
         <section class="grid gap-4 md:grid-cols-2">
           @for (a of documentos(); track a.ruta) {
             <article class="panel flex items-center gap-4">
-              <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-forest text-white"><app-icono [nombre]="icono(a.tipo)" clase="h-7 w-7" /></span>
+              <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-forest text-sobre-acento"><app-icono [nombre]="icono(a.tipo)" clase="h-7 w-7" /></span>
               <div class="min-w-0 flex-1">
                 <h3 class="font-display font-semibold text-forest">{{ a.nombre }}</h3>
-                <p class="truncate font-mono text-[11px] text-pine">{{ a.ruta }} · {{ kb(a.bytes) }}</p>
+                <p class="truncate font-mono text-etiqueta text-pine">{{ a.ruta }} · {{ kb(a.bytes) }}</p>
                 <p class="mt-1 text-xs text-tenue">{{ a.detalle }}</p>
                 <div class="mt-3 flex flex-wrap gap-2">
-                  <a [href]="url(a)" download class="foco inline-flex items-center gap-1 rounded-lg bg-forest px-3 py-1.5 text-xs font-medium text-white transition hover:-translate-y-px">
+                  <a [href]="url(a)" download class="foco inline-flex items-center gap-1 rounded-lg bg-forest px-3 py-1.5 text-xs font-medium text-sobre-acento transition hover:-translate-y-px">
                     <app-icono nombre="descarga" clase="h-3.5 w-3.5" /> Descargar</a>
                   @if (a.tipo === 'PDF') {
                     <a [href]="url(a, true)" target="_blank" rel="noopener" class="foco inline-flex items-center gap-1 rounded-lg border border-fog px-3 py-1.5 text-xs text-forest transition hover:border-forest">
@@ -92,23 +92,23 @@ const ICONO_TIPO: Record<string, NombreIcono> = { Documento: 'libro', PDF: 'arch
 
         <h2 class="seccion mt-8">Paquete nuevo con todo el catálogo</h2>
         <section class="card-hero !p-6 !text-left sm:!p-8">
-          <div class="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/5 blur-2xl orbe"></div>
+          <div class="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-sobre-acento/5 blur-2xl orbe"></div>
           <div class="relative grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
             <div>
-              <p class="font-display text-xl font-semibold text-white">Generar un ZIP con los {{ d.archivos.length }} archivos</p>
-              <p class="mt-1 max-w-xl text-sm text-white/70">Un worker de Celery empaqueta el catálogo de entrega más un manifiesto con el SHA-256 de cada archivo y calcula la huella del ZIP. Tarda unos segundos.</p>
+              <p class="font-display text-xl font-semibold text-sobre-acento">Generar un ZIP con los {{ d.archivos.length }} archivos</p>
+              <p class="mt-1 max-w-xl text-sm text-sobre-acento/70">Un worker de Celery empaqueta el catálogo de entrega más un manifiesto con el SHA-256 de cada archivo y calcula la huella del ZIP. Tarda unos segundos.</p>
               <div aria-live="polite">
                 @if (paquete(); as p) {
-                  <div class="mt-4 rounded-lg border border-white/15 bg-white/5 p-3 font-mono text-[11px] text-white/80">
+                  <div class="mt-4 rounded-lg border border-sobre-acento/15 bg-sobre-acento/5 p-3 font-mono text-etiqueta text-sobre-acento/80">
                     @if (p.estado === 'completada') {
-                      <p class="break-all text-emerald-300">✓ {{ p.archivo }}</p>
-                      @if (reutilizado()) { <p class="text-white/60">Ya estaba generado con los archivos vigentes; se reutiliza en lugar de crear uno idéntico.</p> }
+                      <p class="break-all text-bien-texto-claro">✓ {{ p.archivo }}</p>
+                      @if (reutilizado()) { <p class="text-sobre-acento/70">Ya estaba generado con los archivos vigentes; se reutiliza en lugar de crear uno idéntico.</p> }
                       <p>{{ p.n_archivos }} archivos · {{ kb(p.bytes ?? 0) }} comprimido</p>
                       <p class="break-all">SHA-256 {{ p.sha256 }}</p>
                     } @else if (p.estado === 'error') {
-                      <p class="text-red-300">✗ {{ p.error }}</p>
+                      <p class="text-mal-texto-claro">✗ {{ p.error }}</p>
                     } @else {
-                      <p class="flex items-center gap-2"><span class="h-3 w-3 animate-spin rounded-full border-2 border-white/30 border-t-white"></span> Empaquetando…</p>
+                      <p class="flex items-center gap-2"><span class="h-3 w-3 animate-spin rounded-full border-2 border-sobre-acento/30 border-t-sobre-acento"></span> Empaquetando…</p>
                     }
                   </div>
                 }
@@ -116,11 +116,11 @@ const ICONO_TIPO: Record<string, NombreIcono> = { Documento: 'libro', PDF: 'arch
             </div>
             <div class="flex flex-col gap-2">
               <button type="button" (click)="generar()" [disabled]="generando()"
-                      class="foco inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-medium text-forest transition hover:-translate-y-px disabled:opacity-60">
+                      class="foco inline-flex items-center justify-center gap-2 rounded-lg bg-panel px-5 py-2.5 text-sm font-medium text-forest transition hover:-translate-y-px disabled:opacity-60">
                 <app-icono nombre="paquete" clase="h-4 w-4" /> {{ generando() ? 'Generando…' : 'Generar paquete' }}</button>
               @if (paquete()?.estado === 'completada') {
                 <a [href]="'/api/entregables/paquete/' + paquete()!.id + '/descargar'" download
-                   class="foco inline-flex items-center justify-center gap-2 rounded-lg border border-white/25 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-white/10">
+                   class="foco inline-flex items-center justify-center gap-2 rounded-lg border border-sobre-acento/25 px-5 py-2.5 text-sm font-medium text-sobre-acento transition hover:bg-sobre-acento/10">
                   <app-icono nombre="descarga" clase="h-4 w-4" /> Descargar ZIP</a>
               }
             </div>
@@ -135,8 +135,8 @@ const ICONO_TIPO: Record<string, NombreIcono> = { Documento: 'libro', PDF: 'arch
                 <img [src]="url(f, true)" [alt]="'Miniatura: ' + f.nombre" loading="lazy" class="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105" />
               </span>
               <span class="mt-2 block px-1 text-xs font-medium text-forest">{{ f.nombre }}</span>
-              <span class="block px-1 pb-1 text-[11px] text-tenue">{{ f.detalle }}</span>
-              <span class="block break-all px-1 pb-1 font-mono text-[10px] text-pine">sha256 {{ f.sha256.slice(0, 16) }}…</span>
+              <span class="block px-1 pb-1 text-etiqueta text-tenue">{{ f.detalle }}</span>
+              <span class="block break-all px-1 pb-1 font-mono text-micro text-pine">sha256 {{ f.sha256.slice(0, 16) }}…</span>
             </a>
           }
         </section>
@@ -149,9 +149,9 @@ const ICONO_TIPO: Record<string, NombreIcono> = { Documento: 'libro', PDF: 'arch
             <tbody>
               @for (a of d.archivos; track a.ruta) {
                 <tr>
-                  <th scope="row" class="!px-4 text-left font-normal"><span class="block text-[13px] font-medium text-forest">{{ a.nombre }}</span><span class="block font-mono text-[10px] text-pine">{{ a.ruta }}</span></th>
+                  <th scope="row" class="!px-4 text-left font-normal"><span class="block text-detalle font-medium text-forest">{{ a.nombre }}</span><span class="block font-mono text-micro text-pine">{{ a.ruta }}</span></th>
                   <td class="whitespace-nowrap text-right font-mono text-xs">{{ kb(a.bytes) }}</td>
-                  <td class="break-all font-mono text-[10px] text-evergreen">{{ a.sha256 }}</td>
+                  <td class="break-all font-mono text-micro text-evergreen">{{ a.sha256 }}</td>
                 </tr>
               }
             </tbody>

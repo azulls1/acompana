@@ -25,22 +25,22 @@ function borde(c: Pos, hx: number, hy: number): Pos {
 @Component({
   selector: 'app-esquema-objetos',
   template: `
-    <div class="overflow-x-auto rounded-xl border border-fog bg-white">
+    <div class="overflow-x-auto rounded-xl border border-fog bg-panel">
       <svg viewBox="0 0 900 340" class="mx-auto block min-w-[760px] w-full" role="img" aria-labelledby="t-obj d-obj">
         <title id="t-obj">Esquema de los cinco objetos del modelo</title>
         <desc id="d-obj">{{ descripcion() }}</desc>
         <defs>
-          <marker id="o-flecha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5B7065" /></marker>
+          <marker id="o-flecha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--color-tenue)" /></marker>
         </defs>
         @for (a of aristas(); track a.clave) {
-          <path [attr.d]="a.d" fill="none" stroke="#5B7065" stroke-width="1.6" marker-end="url(#o-flecha)" />
-          <rect [attr.x]="a.lx - a.ancho / 2" [attr.y]="a.ly - 10" [attr.width]="a.ancho" height="20" rx="10" fill="#fff" stroke="#DFE4E0" />
-          <text [attr.x]="a.lx" [attr.y]="a.ly + 4" text-anchor="middle" font-size="10.5" fill="#304040">{{ a.texto }}</text>
+          <path [attr.d]="a.d" fill="none" stroke="var(--color-tenue)" stroke-width="1.6" marker-end="url(#o-flecha)" />
+          <rect [attr.x]="a.lx - a.ancho / 2" [attr.y]="a.ly - 10" [attr.width]="a.ancho" height="20" rx="10" fill="var(--color-panel)" stroke="var(--color-borde)" />
+          <text [attr.x]="a.lx" [attr.y]="a.ly + 4" text-anchor="middle" font-size="10.5" fill="var(--color-evergreen)">{{ a.texto }}</text>
         }
         @for (n of nodos; track n.nombre) {
           <g>
-            <rect [attr.x]="n.x - 75" [attr.y]="n.y - 25" width="150" height="50" rx="12" [attr.fill]="n.nombre === 'Situación' ? '#FDF2F8' : '#EFF2F0'" [attr.stroke]="n.nombre === 'Situación' ? '#BE185D' : '#04202C'" stroke-width="2" />
-            <text [attr.x]="n.x" [attr.y]="n.y + 5" text-anchor="middle" font-size="14" font-weight="700" font-family="Sora, sans-serif" fill="#04202C">{{ n.nombre }}</text>
+            <rect [attr.x]="n.x - 75" [attr.y]="n.y - 25" width="150" height="50" rx="12" [attr.fill]="n.nombre === 'Situación' ? 'var(--color-emo-suave)' : 'var(--color-acento-suave)'" [attr.stroke]="n.nombre === 'Situación' ? 'var(--color-emo)' : 'var(--color-texto)'" stroke-width="2" />
+            <text [attr.x]="n.x" [attr.y]="n.y + 5" text-anchor="middle" font-size="14" font-weight="700" font-family="Sora, sans-serif" fill="var(--color-texto)">{{ n.nombre }}</text>
           </g>
         }
       </svg>

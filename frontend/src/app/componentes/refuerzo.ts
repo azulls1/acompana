@@ -42,32 +42,32 @@ const orden = (ops: OpcionMarcador[]) => [...ops].filter((o) => !o.descartada).s
     <div aria-live="polite" class="mt-4">
       @if (error()) { <p class="rounded-lg bg-mal-suave p-3 text-sm text-mal" role="alert">{{ error() }}</p> }
       @if (ultimo(); as u) {
-        <div class="rounded-xl border border-fog bg-white p-4 animate-fadeInUp">
-          <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-pine">Último refuerzo · {{ situacion() }}</p>
+        <div class="rounded-xl border border-fog bg-panel p-4 animate-fadeInUp">
+          <p class="font-mono text-micro uppercase tracking-rotulo text-pine">Último refuerzo · {{ situacion() }}</p>
           <p class="mt-2 font-display text-lg font-semibold text-forest">Q ← Q + α·(r − Q)</p>
-          <p class="mt-1 break-words font-mono text-[11px] leading-relaxed text-tenue">{{ formula(u.detalle.formula) }}</p>
+          <p class="mt-1 break-words font-mono text-etiqueta leading-relaxed text-tenue">{{ formula(u.detalle.formula) }}</p>
           <div class="mt-3 grid gap-3 sm:grid-cols-3">
             <div class="rounded-lg bg-acento-suave p-3">
-              <p class="text-[11px] text-tenue">Valor de «{{ etiquetaAccion(u.detalle.accion) }}»</p>
+              <p class="text-etiqueta text-tenue">Valor de «{{ etiquetaAccion(u.detalle.accion) }}»</p>
               <p class="mt-0.5 flex items-center gap-2 font-mono text-base tabular-nums text-forest">{{ signo(u.detalle.antes) }}
                 <app-icono nombre="flecha" clase="h-4 w-4 text-pine" /> <strong>{{ signo(u.detalle.despues) }}</strong></p>
-              <p class="text-[11px]" [class]="u.detalle.delta >= 0 ? 'text-bien' : 'text-mal'">{{ u.detalle.delta >= 0 ? 'sube ' : 'baja ' }}{{ dec(abs(u.detalle.delta), 3) }}</p>
+              <p class="text-etiqueta" [class]="u.detalle.delta >= 0 ? 'text-bien' : 'text-mal'">{{ u.detalle.delta >= 0 ? 'sube ' : 'baja ' }}{{ dec(abs(u.detalle.delta), 3) }}</p>
             </div>
             <div class="rounded-lg bg-acento-suave p-3">
-              <p class="text-[11px] text-tenue">Recompensa (r)</p>
+              <p class="text-etiqueta text-tenue">Recompensa (r)</p>
               <p class="mt-0.5 font-mono text-base tabular-nums" [class]="u.detalle.recompensa >= 0 ? 'text-bien' : 'text-mal'">{{ signo(u.detalle.recompensa) }}</p>
-              <p class="text-[11px] text-tenue">La persona {{ nombreResultado(u.detalle.resultado) }}</p>
+              <p class="text-etiqueta text-tenue">La persona {{ nombreResultado(u.detalle.resultado) }}</p>
             </div>
             <div class="rounded-lg bg-acento-suave p-3">
-              <p class="text-[11px] text-tenue">Veces vivida</p>
+              <p class="text-etiqueta text-tenue">Veces vivida</p>
               <p class="mt-0.5 font-mono text-base tabular-nums text-forest">{{ u.detalle.visitas }}</p>
-              <p class="text-[11px] text-tenue">esta situación</p>
+              <p class="text-etiqueta text-tenue">esta situación</p>
             </div>
           </div>
-          <p class="mt-3 text-[13px] text-evergreen"><span class="text-tenue">Orden antes:</span> {{ u.antes.join(' › ') }}<br />
+          <p class="mt-3 text-detalle text-evergreen"><span class="text-tenue">Orden antes:</span> {{ u.antes.join(' › ') }}<br />
             <span class="text-tenue">Orden ahora:</span> <strong>{{ u.despues.join(' › ') }}</strong>
-            @if (cambioOrden()) { <span class="ml-1 rounded bg-aviso-suave px-1.5 py-0.5 text-[11px] font-medium text-aviso">el orden cambió</span> }
-            @else { <span class="ml-1 text-[11px] text-tenue">(el orden se mantiene)</span> }</p>
+            @if (cambioOrden()) { <span class="ml-1 rounded bg-aviso-suave px-1.5 py-0.5 text-etiqueta font-medium text-aviso">el orden cambió</span> }
+            @else { <span class="ml-1 text-etiqueta text-tenue">(el orden se mantiene)</span> }</p>
         </div>
       }
     </div>

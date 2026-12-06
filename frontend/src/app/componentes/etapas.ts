@@ -42,21 +42,21 @@ import { Icono } from './icono';
     <ol class="grid grid-cols-1 gap-1 lg:grid-cols-5 lg:gap-0" aria-label="Etapas del canal cognitivo">
       @for (e of etapas; track e.clave + encendida(e.clave); let i = $index) {
         <li class="relative lg:px-3">
-          <div class="h-full rounded-xl border p-3 transition-colors" [class]="encendida(e.clave) ? e.suave + ' ' + e.borde + ' nodo-enciende nodo-pulso' : 'border-dashed border-fog bg-white'"
+          <div class="h-full rounded-xl border p-3 transition-colors" [class]="encendida(e.clave) ? e.suave + ' ' + e.borde + ' nodo-enciende nodo-pulso' : 'border-dashed border-fog bg-panel'"
                [style.animation-delay.ms]="i * 110" [attr.aria-current]="actual() === i ? 'step' : null">
             <div class="flex items-center gap-2">
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg" [class]="encendida(e.clave) ? e.solido + ' text-white' : 'bg-acento-suave text-pine'">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg" [class]="encendida(e.clave) ? e.solido + ' text-sobre-acento' : 'bg-acento-suave text-pine'">
                 <app-icono [nombre]="e.icono" clase="h-4 w-4" />
               </span>
-              <span class="font-mono text-[10px] text-pine">{{ i + 1 }}</span>
+              <span class="font-mono text-micro text-pine">{{ i + 1 }}</span>
             </div>
             <p class="mt-2 font-display text-sm font-semibold leading-tight" [class]="encendida(e.clave) ? 'text-forest' : 'text-pine'">{{ e.nombre }}</p>
-            <p class="mt-0.5 text-[11px]" [class]="encendida(e.clave) ? e.texto + ' font-medium' : 'text-pine'">{{ esActiva(e.clave) ? 'Se ejecuta' : 'Se salta' }}</p>
+            <p class="mt-0.5 text-etiqueta" [class]="encendida(e.clave) ? e.texto + ' font-medium' : 'text-pine'">{{ esActiva(e.clave) ? 'Se ejecuta' : 'Se salta' }}</p>
           </div>
           @if (i < etapas.length - 1) {
             <svg viewBox="0 0 24 12" class="absolute -right-3 top-1/2 hidden h-3 w-6 -translate-y-1/2 lg:block" aria-hidden="true">
               <path d="M0 6H19M18 2l5 4-5 4" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    [attr.stroke]="conectorActivo(i) ? '#04202C' : '#C9D1C8'" [class]="conectorActivo(i) ? 'flujo-activo' : ''" />
+                    [attr.stroke]="conectorActivo(i) ? 'var(--color-texto)' : 'var(--color-fog)'" [class]="conectorActivo(i) ? 'flujo-activo' : ''" />
             </svg>
             <span class="mx-auto block h-3 w-0.5 lg:hidden" [class]="conectorActivo(i) ? 'bg-forest' : 'bg-fog'" aria-hidden="true"></span>
           }
@@ -68,44 +68,44 @@ import { Icono } from './icono';
     <div class="relative mt-1 hidden h-[76px] lg:block" aria-hidden="true">
       <svg class="absolute inset-0 h-full w-full" viewBox="0 0 100 76" preserveAspectRatio="none">
         <path d="M10 0V60H94V6" fill="none" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"
-              [attr.stroke]="paso().atajo === 'reflejo' ? '#B45309' : '#C9D1C8'" [class]="paso().atajo === 'reflejo' ? 'flujo-activo' : 'flujo-inactivo'" />
+              [attr.stroke]="paso().atajo === 'reflejo' ? 'var(--color-moto)' : 'var(--color-fog)'" [class]="paso().atajo === 'reflejo' ? 'flujo-activo' : 'flujo-inactivo'" />
         <path d="M50 0V28H86V6" fill="none" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"
-              [attr.stroke]="paso().atajo === 'malestar' ? '#BE185D' : '#C9D1C8'" [class]="paso().atajo === 'malestar' ? 'flujo-activo' : 'flujo-inactivo'" />
+              [attr.stroke]="paso().atajo === 'malestar' ? 'var(--color-emo)' : 'var(--color-fog)'" [class]="paso().atajo === 'malestar' ? 'flujo-activo' : 'flujo-inactivo'" />
       </svg>
-      <span class="absolute top-0 h-0 w-0 border-x-[5px] border-b-[8px] border-x-transparent" style="left: calc(94% - 5px)"
-            [style.border-bottom-color]="paso().atajo === 'reflejo' ? '#B45309' : '#C9D1C8'"></span>
-      <span class="absolute top-0 h-0 w-0 border-x-[5px] border-b-[8px] border-x-transparent" style="left: calc(86% - 5px)"
-            [style.border-bottom-color]="paso().atajo === 'malestar' ? '#BE185D' : '#C9D1C8'"></span>
-      <span class="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border px-3 py-0.5 text-[11px]" style="left: 30%; top: 60px"
-            [class]="paso().atajo === 'reflejo' ? 'border-moto bg-moto font-medium text-white' : 'border-fog bg-white text-pine'">Atajo del reflejo · sensor → motor</span>
-      <span class="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border px-3 py-0.5 text-[11px]" style="left: 68%; top: 28px"
-            [class]="paso().atajo === 'malestar' ? 'border-emo bg-emo font-medium text-white' : 'border-fog bg-white text-pine'">Malestar intenso · emoción → aviso</span>
+      <span class="absolute top-0 h-0 w-0 border-x-5 border-b-8 border-x-transparent" style="left: calc(94% - 5px)"
+            [class]="paso().atajo === 'reflejo' ? 'border-b-moto' : 'border-b-fog'"></span>
+      <span class="absolute top-0 h-0 w-0 border-x-5 border-b-8 border-x-transparent" style="left: calc(86% - 5px)"
+            [class]="paso().atajo === 'malestar' ? 'border-b-emo' : 'border-b-fog'"></span>
+      <span class="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border px-3 py-0.5 text-etiqueta" style="left: 30%; top: 60px"
+            [class]="paso().atajo === 'reflejo' ? 'border-moto bg-moto font-medium text-sobre-acento' : 'border-fog bg-panel text-pine'">Atajo del reflejo · sensor → motor</span>
+      <span class="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border px-3 py-0.5 text-etiqueta" style="left: 68%; top: 28px"
+            [class]="paso().atajo === 'malestar' ? 'border-emo bg-emo font-medium text-sobre-acento' : 'border-fog bg-panel text-pine'">Malestar intenso · emoción → aviso</span>
     </div>
     <ul class="mt-3 flex flex-wrap gap-2 lg:hidden" aria-label="Atajos del canal">
-      <li class="rounded-full border px-3 py-1 text-[11px]" [class]="paso().atajo === 'reflejo' ? 'border-moto bg-moto font-medium text-white' : 'border-fog bg-white text-pine'">Atajo del reflejo · percepción → motora</li>
-      <li class="rounded-full border px-3 py-1 text-[11px]" [class]="paso().atajo === 'malestar' ? 'border-emo bg-emo font-medium text-white' : 'border-fog bg-white text-pine'">Malestar intenso · emoción → aviso a la familia</li>
+      <li class="rounded-full border px-3 py-1 text-etiqueta" [class]="paso().atajo === 'reflejo' ? 'border-moto bg-moto font-medium text-sobre-acento' : 'border-fog bg-panel text-pine'">Atajo del reflejo · percepción → motora</li>
+      <li class="rounded-full border px-3 py-1 text-etiqueta" [class]="paso().atajo === 'malestar' ? 'border-emo bg-emo font-medium text-sobre-acento' : 'border-fog bg-panel text-pine'">Malestar intenso · emoción → aviso a la familia</li>
     </ul>
 
     <!-- Detalle por etapa -->
     <ol class="mt-5 grid gap-2" aria-label="Detalle de cada etapa en este recorrido">
       @for (e of etapas; track e.clave + encendida(e.clave); let i = $index) {
         @let p = detalle(e.clave);
-        <li class="rounded-xl border p-3 sm:p-4 transition-colors" [class]="encendida(e.clave) && p ? 'bg-white border-fog nodo-enciende' : 'border-dashed border-fog bg-acento-suave/50'"
+        <li class="rounded-xl border p-3 sm:p-4 transition-colors" [class]="encendida(e.clave) && p ? 'bg-panel border-fog nodo-enciende' : 'border-dashed border-fog bg-acento-suave/50'"
             [style.animation-delay.ms]="i * 110">
           <div class="flex items-start gap-3">
-            <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[11px]"
-                  [class]="encendida(e.clave) && p ? e.solido + ' text-white' : 'bg-fog/60 text-pine'">{{ i + 1 }}</span>
+            <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-etiqueta"
+                  [class]="encendida(e.clave) && p ? e.solido + ' text-sobre-acento' : 'bg-fog/60 text-pine'">{{ i + 1 }}</span>
             <div class="min-w-0 flex-1">
               @if (p) {
                 <p class="text-sm font-semibold" [class]="encendida(e.clave) ? 'text-forest' : 'text-pine'">{{ limpiar(p.titulo) }}</p>
                 @if (encendida(e.clave)) {
-                  <ul class="mt-1 grid gap-0.5 text-[13px] leading-relaxed text-evergreen">
+                  <ul class="mt-1 grid gap-0.5 text-detalle leading-relaxed text-evergreen">
                     @for (d of p.detalle; track $index) { <li class="flex gap-2"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-pine"></span><span>{{ limpiar(d) }}</span></li> }
                   </ul>
                 }
               } @else {
-                <p class="text-sm font-medium text-pine">{{ e.nombre }} <span class="ml-1 rounded bg-white px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider">se salta</span></p>
-                <p class="text-[13px] text-tenue">{{ motivoOmitida(e.clave) }}</p>
+                <p class="text-sm font-medium text-pine">{{ e.nombre }} <span class="ml-1 rounded bg-panel px-1.5 py-0.5 font-mono text-micro uppercase tracking-wider">se salta</span></p>
+                <p class="text-detalle text-tenue">{{ motivoOmitida(e.clave) }}</p>
               }
             </div>
           </div>
