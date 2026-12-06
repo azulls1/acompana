@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Arma la carpeta entregables/ (lo que se hornea en la imagen del backend) y su catálogo:
 - el .docx y el .pdf de entrega (../entregable/; NO la versión de revisión del equipo) y el paquete de entrega con un LEEME;
-- las cinco figuras del documento (../fuente/figuras/).
+- las cinco figuras del documento (../fuente/figuras/), los diagramas del portal y las figuras isométricas (docs/figuras/).
 Escribe db/catalogo_entregables.sql (upsert de Acompana_entregables) que deploy.sh aplica en Supabase maestría.
 
 Uso:  python3 scripts/preparar_entregables.py   (después de scripts/generar_semilla.py)
@@ -103,6 +103,12 @@ def main() -> None:
                      "Documento .docx + .pdf y un LEEME que ubica cada paso del enunciado"))
     for archivo, nombre, detalle in FIGURAS:
         agregar(ACTIVIDAD / "fuente" / "figuras" / archivo, f"figuras/{archivo}", nombre, "Figura", "Figuras", detalle)
+    # diagramas del portal y figuras isométricas interactivas (PNG a 2x de docs/figuras)
+    for f in sorted((RAIZ / "docs/figuras/diagramas").glob("*.png")):
+        agregar(f, f"figuras/{f.name}", f.stem.replace("-", " ").capitalize(), "Figura", "Figuras", "Diagrama · PNG 2x")
+    titulos = {"anatomia-robot": "El robot por dentro", "anatomia-marcador": "El marcador somático"}
+    for f in sorted((RAIZ / "docs/figuras").glob("anatomia*/*.png")):
+        agregar(f, f"figuras/{f.name}", titulos.get(f.stem, f.stem), "Figura", "Figuras", "Figura isométrica interactiva · PNG 2x")
 
     filas = []
     for orden, (ruta, nombre, tipo, criterio, detalle) in enumerate(catalogo):
