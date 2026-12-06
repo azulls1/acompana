@@ -2,13 +2,14 @@
 import logging
 import zipfile
 from contextlib import asynccontextmanager
-from typing import Literal
+from typing import Annotated, Literal
 
 import redis
 from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from . import consultas, cumplimiento, db, modelo, simulador
 from .config import config
@@ -27,6 +28,13 @@ app = FastAPI(title="Acompaña · Robot bioinspirado", version="1.0.0", lifespan
               docs_url=None, openapi_url=None, redoc_url=None)
 app.add_middleware(CORSMiddleware, allow_origins=config().cors, allow_methods=["GET", "POST"],
                    allow_headers=["content-type", "x-requested-with"])
+
+@app.exception_handler(RequestValidationError)
+async def entrada_invalida(_: Request, exc: RequestValidationError):
+    """422 sin devolver el valor recibido: un NaN o Infinity en `input` no se puede serializar y el 422 se volvía un 500."""
+    detalle = [{"loc": list(e["loc"]), "msg": e["msg"], "type": e["type"]} for e in exc.errors()]
+    return JSONResponse({"detail": detalle}, status_code=422)
+
 
 CABECERA_PORTAL = "portal-acompana"
 
@@ -95,11 +103,46 @@ class EscenarioIn(BaseModel):
         return simulador.Escenario(**self.model_dump())
 
 
+Valor = Annotated[float, Field(strict=True, allow_inf_nan=False, ge=-10, le=10)]  # los Q reales están en [-1,2; 1]
+Contador = Annotated[int, Field(strict=True, ge=0, le=10**9)]
+
+
+class ValoresIn(BaseModel):
+    """Los tres valores del marcador para una situación: ni uno menos, ni de más, ni infinitos."""
+    model_config = ConfigDict(extra="forbid")
+    insistir: Valor
+    esperar: Valor
+    avisar: Valor
+
+
+def _clave_valida(clave: str) -> str:
+    if clave not in simulador.CLAVES_SITUACION:
+        raise ValueError(f"situación desconocida: {clave[:60]!r}")
+    return clave
+
+
+class EpisodioIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    n: Annotated[int, Field(strict=True, ge=0, le=10**9)]
+    situacion: str
+    accion: Literal["insistir", "esperar", "avisar"]
+    resultado: Literal["acepto", "se_nego", "se_altero"]
+    recompensa: Valor
+    antes: Valor
+    despues: Valor
+
+    _situacion = field_validator("situacion")(_clave_valida)
+
+
 class MemoriaIn(BaseModel):
-    """La memoria del robot viaja con cada petición (el navegador la guarda): el servidor no guarda estado."""
-    valores: dict[str, dict[Literal["insistir", "esperar", "avisar"], float]] = Field(default_factory=dict, max_length=200)
-    visitas: dict[str, int] = Field(default_factory=dict, max_length=200)
-    episodios: list[dict] = Field(default_factory=list, max_length=simulador.EPISODIOS_MAX)
+    """La memoria del robot viaja con cada petición (el navegador la guarda): el servidor no guarda estado.
+    Se valida por completo aquí para que lo inválido sea un 422 y nunca llegue al motor (donde sería un 500)."""
+    model_config = ConfigDict(extra="forbid")
+    valores: dict[str, ValoresIn] = Field(default_factory=dict, max_length=200)
+    visitas: dict[str, Contador] = Field(default_factory=dict, max_length=200)
+    episodios: list[EpisodioIn] = Field(default_factory=list, max_length=simulador.EPISODIOS_MAX)
+
+    _claves = field_validator("valores", "visitas")(lambda d: {_clave_valida(k): v for k, v in d.items()})
 
     def a_dict(self) -> dict:
         return self.model_dump()
@@ -128,7 +171,9 @@ def simulador_paso(p: PeticionPaso):
 def simulador_refuerzo(p: PeticionRefuerzo):
     """El resultado de la toma vuelve como refuerzo al marcador somático y como suceso a la memoria episódica."""
     try:
-        memoria, detalle = simulador.aplicar_refuerzo(p.escenario.a_escenario(), p.memoria.a_dict(), p.accion, p.resultado)
+        escenario, memoria_in = p.escenario.a_escenario(), p.memoria.a_dict()
+        simulador.verificar_decision(escenario, memoria_in, p.accion)  # solo se refuerza lo que el motor decidió
+        memoria, detalle = simulador.aplicar_refuerzo(escenario, memoria_in, p.accion, p.resultado)
     except simulador.ErrorSimulador as e:
         raise HTTPException(422, str(e)) from e
     nuevo = simulador.simular(p.escenario.a_escenario(), memoria)

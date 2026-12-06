@@ -186,3 +186,44 @@ def test_determinista(memoria):
 def test_rechaza_valores_fuera_del_vocabulario(memoria, campo, valor):
     with pytest.raises(S.ErrorSimulador):
         S.simular(esc(**{campo: valor}), memoria)
+
+
+# ── 12. La pizarra respeta la memoria de trabajo (como máximo MEMORIA_TRABAJO entradas, las más relevantes) ─────
+def _ejemplos():
+    from app import modelo
+    return [(x["id"], S.Escenario(**x["escenario"])) for x in modelo.ESCENARIOS]
+
+
+def test_la_pizarra_nunca_pasa_de_la_memoria_de_trabajo(memoria):
+    for nombre, e in _ejemplos():
+        assert len(S.simular(e, memoria)["pizarra"]) <= S.MEMORIA_TRABAJO, nombre
+
+
+@pytest.mark.parametrize("contacto", ["ninguno", "obstaculo", "contacto"])
+@pytest.mark.parametrize("polaridad,intensidad", [("neutra", 0.3), ("negativa", 0.5), ("negativa", 0.95), ("positiva", 0.9)])
+@pytest.mark.parametrize("hora_dosis,bateria,envase", [(True, 90, True), (True, 10, False), (False, 12, True), (False, 70, True)])
+def test_la_pizarra_cabe_en_siete_en_cualquier_escenario(memoria, contacto, polaridad, intensidad, hora_dosis, bateria, envase):
+    e = esc(contacto=contacto, polaridad=polaridad, intensidad=intensidad, hora_dosis=hora_dosis, bateria=bateria, envase_reconocido=envase)
+    assert len(S.simular(e, memoria)["pizarra"]) <= S.MEMORIA_TRABAJO
+
+
+def test_la_pizarra_conserva_lo_que_decide_la_accion(memoria):
+    campos = {c["campo"] for c in S.simular(BASE, memoria)["pizarra"]}
+    assert {"opciones ordenadas", "emoción detectada", "agenda"} <= campos
+    assert "persona" not in campos  # lo que nunca cambia es lo primero que se olvida
+
+
+def test_el_envase_no_reconocido_y_la_bateria_baja_entran_en_la_pizarra(memoria):
+    campos = {c["campo"] for c in S.simular(esc(envase_reconocido=False, bateria=10), memoria)["pizarra"]}
+    assert {"envase", "batería"} <= campos
+
+
+def test_la_pizarra_mantiene_el_orden_de_escritura_y_no_inventa_campos(memoria):
+    completa = [c["campo"] for c in S._campos_pizarra(BASE, ("percepcion", "memoria", "emocion", "seleccion", "motora"), memoria)]
+    recortada = [c["campo"] for c in S.simular(BASE, memoria)["pizarra"]]
+    assert len(completa) > S.MEMORIA_TRABAJO >= len(recortada)
+    assert recortada == [c for c in completa if c in recortada]
+
+
+def test_la_pizarra_es_determinista_y_sin_empates_arbitrarios(memoria):
+    assert S.simular(BASE, memoria)["pizarra"] == S.simular(BASE, copy.deepcopy(memoria))["pizarra"]

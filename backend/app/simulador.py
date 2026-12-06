@@ -29,6 +29,10 @@ FRANJAS = ("manana", "tarde", "noche")
 CONTACTOS = ("ninguno", "obstaculo", "contacto")
 FRANJA_TEXTO = {"manana": "mañana", "tarde": "tarde", "noche": "noche"}
 MEDICAMENTOS = ("Medicamento A", "Medicamento B")  # ejemplos: el documento no fija medicamentos concretos
+ESTADOS_ANIMO = ("neutra", *(f"{p}_{n}" for p in ("negativa", "positiva") for n in ("baja", "media", "alta")))
+# Todas las claves que el marcador puede generar (medicamento|franja|estado): la memoria que llega del navegador
+# solo puede usar estas
+CLAVES_SITUACION = frozenset(f"{m}|{f}|{a}" for m in MEDICAMENTOS for f in FRANJAS for a in ESTADOS_ANIMO)
 
 ETIQUETA = {
     "insistir": "Insistir con calma",
@@ -167,8 +171,37 @@ def metas(e: Escenario) -> list[dict]:
     return lista
 
 
+def _relevancia(e: Escenario, visitas: int) -> dict[str, float]:
+    """Cuánto pesa cada dato de la pizarra para la decisión del momento (0 a 1). Lo que ya viene en la situación
+    o nunca cambia (la persona, el medicamento) pesa poco; lo que puede cambiar la acción (contacto, envase,
+    batería baja, opciones ordenadas) pesa mucho."""
+    return {
+        "opciones ordenadas": 1.0,
+        "emoción detectada": 0.95,
+        "agenda": 0.9,
+        "contacto": 1.0 if e.contacto != "ninguno" else 0.5,
+        "envase": 0.9 if not e.envase_reconocido else 0.6,
+        "batería": 0.9 if e.bateria <= BATERIA_BAJA else 0.55,
+        "tomas anteriores": 0.8 if visitas else 0.5,
+        "medicamento": 0.4,
+        "persona": 0.3,
+    }
+
+
 def _pizarra(e: Escenario, etapas: tuple[str, ...], memoria: dict) -> list[dict]:
-    """Lo que cada función escribió en la pizarra común (memoria de trabajo)."""
+    """Lo que cada función escribió en la pizarra común, limitado a la memoria de trabajo: como máximo
+    MEMORIA_TRABAJO entradas, las más relevantes para este escenario (conservan el orden en que se escribieron)."""
+    campos = _campos_pizarra(e, etapas, memoria)
+    if len(campos) <= MEMORIA_TRABAJO:
+        return campos
+    _, visitas = valores_situacion(e, memoria)
+    peso = _relevancia(e, visitas)
+    elegidos = sorted(range(len(campos)), key=lambda i: (-peso.get(campos[i]["campo"], 0.0), i))[:MEMORIA_TRABAJO]
+    return [campos[i] for i in sorted(elegidos)]
+
+
+def _campos_pizarra(e: Escenario, etapas: tuple[str, ...], memoria: dict) -> list[dict]:
+    """Todo lo que cada función escribió en la pizarra común, sin recortar."""
     sit = situacion(e)
     _, visitas = valores_situacion(e, memoria)
     ultimo = next((x for x in reversed(memoria["episodios"]) if x["situacion"] == sit["clave"]), None)
@@ -306,6 +339,16 @@ def _respuesta(e, memoria, sit, ops, lista_metas, etapas, pasos, *, via, accion,
 # ── Refuerzo: el resultado de la toma vuelve a la emoción y a la memoria episódica ────────────────
 def recompensa(accion: str, resultado: str) -> float:
     return round(RECOMPENSA[resultado] - COSTO[accion], 4)
+
+
+def verificar_decision(e: Escenario, memoria: dict, accion: str) -> None:
+    """El refuerzo solo vale para lo que el robot de verdad hizo: la acción que el motor decide para este escenario y
+    esta memoria. Si el robot paró por reflejo, recargó o eligió otra opción, no hay nada que reforzar con `accion`."""
+    decidida = simular(e, memoria)
+    if not decidida["refuerzo_aplicable"]:
+        raise ErrorSimulador(f"el robot decidió «{decidida['accion']['etiqueta']}», que no es una opción del marcador: no hay nada que reforzar")
+    if decidida["accion"]["clave"] != accion:
+        raise ErrorSimulador(f"solo se refuerza la acción que el robot decidió para este escenario y esta memoria: «{decidida['accion']['etiqueta']}»")
 
 
 def aplicar_refuerzo(e: Escenario, memoria: dict, accion: str, resultado: str) -> tuple[dict, dict]:
