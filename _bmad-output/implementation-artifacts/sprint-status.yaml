@@ -1,0 +1,73 @@
+# generated: 12-06-2026 12:00
+# project: Acompaña · Robot bioinspirado
+# project_key: NOKEY
+# tracking_system: file-system
+# story_location: _bmad-output/implementation-artifacts
+#
+# Estado del desarrollo del PORTAL (capa B). No es la propuesta del enunciado (capa A):
+# las cuatro funciones cognitivas, el diagrama unificado y el documento entregado son contenido, no trabajo.
+# Planificación: specs/001-acompana/ (Spec Kit) · Épicas: _bmad-output/planning-artifacts/epics.md
+#
+# STATUS DEFINITIONS:
+# Epic: backlog | in-progress | done
+# Story: backlog | ready-for-dev | in-progress | review | done
+# Retrospective: optional | done
+#
+# Criterio usado aquí: done = código escrito y probado con pytest; review = código escrito, falta revisión
+# (ng build, teclado, 360 px o prueba en vivo); in-progress = hay una tarea abierta de la historia (ver tasks.md);
+# backlog = sin empezar. Nada de lo que depende del DNS (despliegue) está hecho.
+
+generated: 12-06-2026 12:00
+last_updated: 12-06-2026 12:00
+project: Acompaña · Robot bioinspirado
+project_key: NOKEY
+tracking_system: file-system
+story_location: "_bmad-output/implementation-artifacts"
+
+development_status:
+  epic-1: in-progress
+  1-1-esquema-y-seguridad: done
+  1-2-semilla-desde-la-fuente-unica: done
+  1-3-api-base-y-shell-del-portal: review
+  epic-1-retrospective: optional
+
+  epic-2: in-progress
+  2-1-el-problema-y-el-equipo: review
+  2-2-las-cuatro-funciones: review
+  2-3-unificado-conclusion-y-referencias: review
+  epic-2-retrospective: optional
+
+  epic-3: in-progress
+  3-1-comprobaciones-contra-el-documento: review
+  3-2-resumen-y-pagina-de-cumplimiento: review
+  epic-3-retrospective: optional
+
+  epic-4: in-progress
+  4-1-objetos-relaciones-y-parametros: review
+  epic-4-retrospective: optional
+
+  epic-5: in-progress
+  5-1-motor-determinista: done
+  5-2-refuerzo-y-memoria-en-el-navegador: review
+  5-3-simulador-en-la-pagina: review
+  epic-5-retrospective: optional
+
+  # 6-2 en review hasta medir SC-006 de punta a punta (T049)
+  epic-6: in-progress
+  6-1-persona-simulada-y-worker: done
+  6-2-entrenamiento-en-la-pagina: review
+  epic-6-retrospective: optional
+
+  epic-7: in-progress
+  7-1-catalogo-paquete-de-entrega-y-zip: review
+  epic-7-retrospective: optional
+
+  # Despliegue PENDIENTE: el DNS de acompana.iagentek.com.mx aún no existe y lo hará otra persona.
+  epic-8: in-progress
+  8-1-stack-y-traefik: review
+  8-2-deploy-sh-reproducible: review
+  8-3-servidor-local-sin-base: review
+  8-4-accesibilidad-y-responsive: backlog
+  8-5-memoria-del-simulador-frente-al-limite-de-cuerpo: review
+  8-6-despliegue-en-el-vps-pendiente: backlog
+  epic-8-retrospective: optional

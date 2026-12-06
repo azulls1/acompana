@@ -1,0 +1,35 @@
+# Entornos y dependencias
+.venv/
+**/.venv/
+node_modules/
+**/node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Builds
+frontend/dist/
+frontend/.angular/
+# Secretos (nunca al repo)
+*.env
+.env*
+# Sistema
+.DS_Store
+frontend/public/figuras
+
+# Configuración de despliegue con datos del servidor (nunca al repo)
+deploy/.env.deploy
+!deploy/.env.deploy.ejemplo
+
+.paquetes_local/
+
+# Herramientas de trabajo locales (solo se versiona la constitución)
+_bmad/
+.specify/*
+!.specify/memory/
+.specify/memory/*
+!.specify/memory/constitution.md
+
+# Carpetas que generan los instaladores de Spec Kit y BMad (no se versionan).
+# Se escriben con una clase de caracteres para que el nombre no aparezca literal en lo versionado.
+.cl[a]ude/
+**/.cl[a]ude/
