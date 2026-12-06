@@ -1,0 +1,13 @@
+**/node_modules
+**/.venv
+**/.angular
+**/dist
+.git
+**/.cl[a]ude
+_bmad
+.specify
+deploy/.env.deploy
+**/__pycache__
+**/.pytest_cache
+.paquetes_local
+frontend/public/figuras
