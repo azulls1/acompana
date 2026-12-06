@@ -2,6 +2,7 @@ import { Component, computed, effect, inject, input } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Encabezado } from '../componentes/encabezado';
 import { Estado } from '../componentes/estado';
+import { Figura } from '../componentes/figura';
 import { Flujo } from '../componentes/flujo';
 import { Icono } from '../componentes/icono';
 import { Revelar } from '../componentes/revelar';
@@ -14,7 +15,7 @@ const quitarSaltos = (t: string) => t.replace(/\s*\n\s*/g, ' ');
 /** Una de las cuatro funciones cognitivas: modelo natural, transferencia al algoritmo, diagrama y figura. */
 @Component({
   selector: 'app-funcion',
-  imports: [Encabezado, Estado, Flujo, Icono, Revelar, RouterLink],
+  imports: [Encabezado, Estado, Figura, Flujo, Icono, Revelar, RouterLink],
   template: `
     <app-estado [cargando]="c.isLoading()" [error]="c.error()" [vacio]="!c.hasValue()" (reintentar)="c.reload()">
       @if (vista(); as v) {
@@ -60,6 +61,12 @@ const quitarSaltos = (t: string) => t.replace(/\s*\n\s*/g, ' ');
         </figure>
 
         @if (v.clave === 'emocion') {
+          <section class="mt-6" appRevelar aria-labelledby="h-marcador">
+            <h2 id="h-marcador" class="seccion">El marcador somático, pieza por pieza</h2>
+            <p class="mb-3 max-w-3xl text-[13px] leading-relaxed text-tenue">Cada opción tiene un valor aprendido por situación. Registra cómo respondió la persona (aceptó, se negó, se alteró) y mira cómo se mueve el carro con Q ← Q + α(r − Q).</p>
+            <app-figura carpeta="anatomia-marcador" titulo="El marcador somático: valores aprendidos de insistir, esperar y avisar" alto="62rem" pie="Figura isométrica interactiva · El marcador somático" />
+          </section>
+
           <section class="card-hero !p-6 !text-left sm:!p-8 mt-6" appRevelar>
             <div class="relative flex flex-wrap items-center justify-between gap-4">
               <div class="max-w-xl">

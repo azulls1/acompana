@@ -3,13 +3,14 @@ import { RouterLink } from '@angular/router';
 import { EsquemaUnificado } from '../componentes/esquema-unificado';
 import { Encabezado } from '../componentes/encabezado';
 import { Estado } from '../componentes/estado';
+import { Figura } from '../componentes/figura';
 import { Icono } from '../componentes/icono';
 import { Revelar } from '../componentes/revelar';
 import { Datos } from '../core/datos';
 
 @Component({
   selector: 'app-unificado',
-  imports: [Encabezado, EsquemaUnificado, Estado, Icono, Revelar, RouterLink],
+  imports: [Encabezado, EsquemaUnificado, Estado, Figura, Icono, Revelar, RouterLink],
   template: `
     <app-encabezado titulo="Diagrama unificado del agente" icono="capas" etiqueta="Paso 7 · integración">
       <span entrada>Las cuatro funciones se integran alrededor de una memoria de trabajo común que hace de pizarra compartida.</span>
@@ -23,6 +24,12 @@ import { Datos } from '../core/datos';
         <section class="panel mt-6" appRevelar aria-labelledby="h-esquema">
           <h2 id="h-esquema" class="seccion">Esquema animado del flujo</h2>
           <app-esquema-unificado />
+        </section>
+
+        <section class="mt-6" appRevelar aria-labelledby="h-robot">
+          <h2 id="h-robot" class="seccion">El robot por dentro</h2>
+          <p class="mb-3 max-w-3xl text-[13px] leading-relaxed text-tenue">Las cuatro funciones como piezas de un gabinete abierto: recorre las etapas, elige la toma normal, el reflejo de paro o el malestar intenso, y mira por qué carril viaja cada señal.</p>
+          <app-figura carpeta="anatomia-robot" titulo="El robot por dentro: percepción, memoria, emoción, selección y función motora" alto="66rem" pie="Figura isométrica interactiva · El robot por dentro" />
         </section>
 
         <figure class="panel mt-6" appRevelar>
