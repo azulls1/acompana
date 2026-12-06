@@ -18,5 +18,6 @@ export const routes: Routes = [
   { path: 'referencias', title: t('Referencias'), loadComponent: () => import('./paginas/referencias').then((m) => m.ReferenciasPagina) },
   { path: 'cumplimiento', title: t('Cumplimiento'), loadComponent: () => import('./paginas/cumplimiento').then((m) => m.CumplimientoPagina) },
   { path: 'descargas', title: t('Descargas'), loadComponent: () => import('./paginas/descargas').then((m) => m.DescargasPagina) },
-  { path: '**', redirectTo: 'resumen' },
+  // Cualquier otra dirección: página 404 con la URL pedida y salida a Resumen (ya no se redirige en silencio)
+  { path: '**', title: t('Página no encontrada'), loadComponent: () => import('./paginas/no-encontrada').then((m) => m.NoEncontradaPagina) },
 ];

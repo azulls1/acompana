@@ -1,4 +1,4 @@
-import { Component, DestroyRef, effect, inject, signal, untracked } from '@angular/core';
+import { Component, DestroyRef, computed, effect, inject, signal, untracked } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Subscription } from 'rxjs';
 import { limpiar } from '../core/formato';
@@ -39,7 +39,8 @@ const ANTIRREBOTE_MS = 350;
         <h2 id="h-escenario" class="seccion flex items-center justify-between">Escenario
           @if (calculando()) { <span class="flex items-center gap-1.5 normal-case tracking-normal text-pine"><span class="h-3 w-3 animate-spin rounded-full border-2 border-fog border-t-forest"></span> calculando</span> }</h2>
         <app-panel-escenario [(escenario)]="escenario" [modelo]="datos.modelo.value() ?? null" />
-        @if (error() && paso()) {
+        @if (actualizando()) { <p class="mt-3 text-xs text-tenue" role="status">Actualizando el resultado…</p> }
+        @if (errorDeActualizacion()) {
           <!-- El error se ve junto a los controles (siempre a la vista) aunque ya haya un resultado en pantalla -->
           <div class="mt-3 rounded-lg border border-mal/40 bg-mal-suave p-3 text-sm text-mal" role="alert">
             <p>{{ error()!.message }}</p>
@@ -51,9 +52,11 @@ const ANTIRREBOTE_MS = 350;
       </aside>
 
       <div class="min-w-0">
-        <app-estado [cargando]="!paso() && !error()" [error]="paso() ? null : error()" [vacio]="false" (reintentar)="calcular()">
+        <!-- Carga inicial y error inicial: solo mientras NO hay un resultado. Después, cada recálculo es una «actualización»
+             (indicador junto a los controles) y su error se ve junto al último resultado, sin taparlo. -->
+        <app-estado [cargando]="cargaInicial()" [error]="errorInicial()" [vacio]="false" (reintentar)="calcular()">
           @if (paso(); as p) {
-            @if (error()) { <p class="panel mb-4 border-mal/40 bg-mal-suave text-sm text-mal" role="alert">{{ error()!.message }} Se muestra el último resultado, que ya no corresponde al escenario actual.</p> }
+            @if (errorDeActualizacion()) { <p class="panel mb-4 border-mal/40 bg-mal-suave text-sm text-mal" role="alert">{{ error()!.message }} Se muestra el último resultado, que ya no corresponde al escenario actual.</p> }
 
             <!-- 2. Canal cognitivo -->
             <section class="panel" aria-labelledby="h-canal">
@@ -62,12 +65,12 @@ const ANTIRREBOTE_MS = 350;
             </section>
 
             <!-- 4. Marcador somático (la parte central) -->
-            <section class="mt-6 overflow-hidden rounded-xl border-2 border-emo bg-white shadow-[0_12px_32px_-12px_rgba(190,24,93,0.35)]" appRevelar aria-labelledby="h-marcador">
-              <div class="flex flex-wrap items-center gap-3 bg-emo px-5 py-3 text-white">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15"><app-icono nombre="corazon" clase="h-4.5 w-4.5" /></span>
+            <section class="mt-6 overflow-hidden rounded-xl border-2 border-emo bg-panel shadow-marcador" appRevelar aria-labelledby="h-marcador">
+              <div class="flex flex-wrap items-center gap-3 bg-emo px-5 py-3 text-sobre-acento">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-sobre-acento/15"><app-icono nombre="corazon" clase="h-4.5 w-4.5" /></span>
                 <div class="min-w-0 flex-1">
                   <h2 id="h-marcador" class="font-display text-base font-semibold leading-tight">Marcador somático</h2>
-                  <p class="text-xs text-white/80">Damasio (1994): la emoción sesga las opciones antes de razonar</p>
+                  <p class="text-xs text-sobre-acento/80">Damasio (1994): la emoción sesga las opciones antes de razonar</p>
                 </div>
               </div>
               <div class="p-5"><app-marcador [paso]="p" /></div>
@@ -88,22 +91,22 @@ const ANTIRREBOTE_MS = 350;
             <!-- 6. Acción elegida -->
             <section class="card-hero !p-6 !text-left sm:!p-8 mt-6" appRevelar aria-labelledby="h-accion">
               <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-                <div class="orbe absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#5B7065]/25 blur-3xl"></div>
+                <div class="orbe absolute -right-20 -top-20 h-64 w-64 rounded-full bg-pine/25 blur-3xl"></div>
               </div>
               <div class="relative grid gap-5 md:grid-cols-[1fr_1fr]">
                 <div>
-                  <h2 id="h-accion" class="font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">Acción elegida</h2>
-                  <p class="mt-2 font-display text-3xl font-semibold leading-tight text-white sm:text-4xl">{{ p.accion.etiqueta }}</p>
-                  <p class="mt-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs text-white">
-                    <span class="h-2 w-2 rounded-full" [class]="p.accion.via === 'planificada' ? 'bg-emerald-400' : p.accion.via === 'reflejo' ? 'bg-amber-400' : 'bg-pink-400'"></span>
+                  <h2 id="h-accion" class="font-mono text-etiqueta uppercase tracking-rotulo text-sobre-acento/70">Acción elegida</h2>
+                  <p class="mt-2 font-display text-3xl font-semibold leading-tight text-sobre-acento sm:text-4xl">{{ p.accion.etiqueta }}</p>
+                  <p class="mt-3 inline-flex items-center gap-2 rounded-full border border-sobre-acento/20 bg-sobre-acento/10 px-3 py-1 text-xs text-sobre-acento">
+                    <span class="h-2 w-2 rounded-full" [class]="p.accion.via === 'planificada' ? 'bg-bien-claro' : p.accion.via === 'reflejo' ? 'bg-aviso-claro' : 'bg-emo-claro'"></span>
                     Vía: {{ via(p.accion.via) }}</p>
-                  @if (p.meta) { <p class="mt-3 text-sm text-white/70">Meta activa: {{ metaEtiqueta(p) }}</p> }
+                  @if (p.meta) { <p class="mt-3 text-sm text-sobre-acento/70">Meta activa: {{ metaEtiqueta(p) }}</p> }
                 </div>
-                <div class="rounded-xl border border-white/10 bg-white/5 p-4">
-                  <p class="mb-2 font-mono text-[10px] uppercase tracking-[0.14em] text-white/50">Pasos de la función motora</p>
-                  <ol class="grid gap-1.5 text-[13px] text-white/90">
+                <div class="rounded-xl border border-sobre-acento/10 bg-sobre-acento/5 p-4">
+                  <p class="mb-2 font-mono text-micro uppercase tracking-rotulo text-sobre-acento/70">Pasos de la función motora</p>
+                  <ol class="grid gap-1.5 text-detalle text-sobre-acento/90">
                     @for (d of pasosMotores(p); track $index) {
-                      <li class="flex gap-2"><span class="font-mono text-[11px] text-white/50">{{ $index + 1 }}.</span><span>{{ limpiar(d) }}</span></li>
+                      <li class="flex gap-2"><span class="font-mono text-etiqueta text-sobre-acento/70">{{ $index + 1 }}.</span><span>{{ limpiar(d) }}</span></li>
                     }
                   </ol>
                 </div>
@@ -151,6 +154,14 @@ export class SimuladorPagina {
   protected readonly desactualizado = signal(false);
   protected readonly calculando = signal(false);
   protected readonly error = signal<{ message: string } | null>(null);
+  /** Aún no hay ningún resultado y se está pidiendo el primero (esqueleto de carga a pantalla completa). */
+  protected readonly cargaInicial = computed(() => !this.paso() && !this.error());
+  /** Falló el primer cálculo: no hay resultado que mostrar, así que el error ocupa el lugar del contenido. */
+  protected readonly errorInicial = computed(() => (this.paso() ? null : this.error()));
+  /** Ya hay un resultado en pantalla y se está recalculando: se avisa junto a los controles, sin quitarlo. */
+  protected readonly actualizando = computed(() => this.calculando() && !!this.paso());
+  /** Falló un recálculo: se muestra junto al último resultado, que sigue visible aunque ya no corresponda al escenario. */
+  protected readonly errorDeActualizacion = computed(() => (this.paso() ? this.error() : null));
 
   constructor() {
     // Cada cambio de escenario o de memoria recalcula, con un pequeño antirrebote

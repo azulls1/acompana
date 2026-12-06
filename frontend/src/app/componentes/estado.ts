@@ -1,7 +1,7 @@
 import { Component, input, output } from '@angular/core';
 
 /**
- * Envoltorio de estados de un recurso remoto: carga, error con reintento, vacío o contenido.
+ * Envoltorio de estados de un recurso remoto: carga, error con reintento, vacío con acción o contenido.
  * Uso: <app-estado [cargando]="r.isLoading()" [error]="r.error()" [vacio]="!r.hasValue()" (reintentar)="r.reload()">…</app-estado>
  */
 @Component({
@@ -21,7 +21,10 @@ import { Component, input, output } from '@angular/core';
         }
       </div>
     } @else if (vacio()) {
-      <div class="panel text-sm text-tenue">{{ textoVacio() }}</div>
+      <div class="panel flex flex-col items-start gap-3" role="status">
+        <p class="text-sm text-tenue">{{ textoVacio() }}</p>
+        <button type="button" class="boton" (click)="reintentar.emit()">{{ textoAccion() }}</button>
+      </div>
     } @else {
       <ng-content />
     }
@@ -32,6 +35,8 @@ export class Estado {
   readonly error = input<unknown>(null);
   readonly vacio = input(false);
   readonly textoVacio = input('Todavía no hay datos cargados.');
+  /** Salida del estado vacío: por omisión vuelve a pedir los datos. */
+  readonly textoAccion = input('Volver a cargar');
   readonly reintentar = output<void>();
 
   protected mensaje() {
