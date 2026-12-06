@@ -211,7 +211,7 @@ export class DescargasPagina {
   }
 
   protected mb(b: number) {
-    return `${(b / 1e6).toFixed(1).replace('.', ',')} MB`;
+    return `${(b / 1e6).toLocaleString('es-MX', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} MB`;
   }
   protected url(a: Pick<ArchivoEntregable, 'ruta'>, ver = false) {
     return `/api/entregables/archivo?${ver ? 'ver=1&' : ''}ruta=${encodeURIComponent(a.ruta)}`;

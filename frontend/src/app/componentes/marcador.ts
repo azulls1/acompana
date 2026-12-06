@@ -13,7 +13,6 @@ import { Icono } from './icono';
   template: `
     <div class="flex flex-wrap items-center gap-2">
       <span class="rounded-md bg-acento-suave px-2 py-1 text-xs text-forest">{{ situacion() }}</span>
-      <span class="font-mono text-[10px] text-pine" [title]="paso().situacion.clave">{{ paso().situacion.clave }}</span>
       <span class="ml-auto inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium"
             [class]="paso().valores_aprendidos ? 'bg-bien-suave text-bien' : 'bg-aviso-suave text-aviso'">
         <app-icono [nombre]="paso().valores_aprendidos ? 'checkCirculo' : 'etiqueta'" clase="h-3.5 w-3.5" />

@@ -39,3 +39,19 @@ def test_el_antirrebote_deja_margen_bajo_el_limite_de_traefik():
 
 def test_el_navegador_solo_conserva_claves_de_situacion_validas():
     assert "CLAVE_SITUACION" in MEMORIA and "claveSegura(e['situacion'])" in MEMORIA
+
+
+def test_el_marcador_no_muestra_la_clave_interna_de_la_situacion():
+    marcador = (FRONT / "componentes" / "marcador.ts").read_text(encoding="utf-8")
+    assert "{{ paso().situacion.clave }}" not in marcador and "situacionLegible(" in marcador
+    formato = (FRONT / "core" / "formato.ts").read_text(encoding="utf-8")
+    assert "ánimo neutro" in formato
+
+
+def test_formato_numerico_es_mx_sin_coma_decimal_a_mano():
+    """es-MX usa punto decimal: ningún archivo del portal convierte el punto en coma ni usa otro idioma de formato."""
+    for ruta in FRONT.rglob("*.ts"):
+        codigo = ruta.read_text(encoding="utf-8")
+        assert not re.search(r"replace\(\s*'\.'\s*,\s*','\s*\)", codigo), ruta.name
+        assert not re.search(r"toLocale\w*\(\s*'es(-ES)?'", codigo), ruta.name
+        assert "es-ES" not in codigo, ruta.name
