@@ -16,8 +16,8 @@ description: "Lista de tareas — Portal Acompaña · Robot bioinspirado"
 del enunciado ni con las funciones cognitivas (capa A), que son contenido.
 
 **Regla de marcado**: una tarea se marca `[x]` solo si su archivo existe en el repositorio (comprobado con `ls`/`grep`); lo que
-falta queda `[ ]` y rotulado como **pendiente**. No hay tareas de despliegue cerradas: el DNS aún no existe y el despliegue lo
-hará otra persona.
+falta queda `[ ]` y rotulado como **pendiente**. Las tareas de despliegue y de calidad se cierran solo con evidencia fechada: el
+portal está en vivo en `https://acompana.iagentek.com.mx` desde el 6-dic-2026 y la suite está en 228 pruebas (194 al desplegar).
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -127,7 +127,7 @@ hará otra persona.
 - [x] T046 [US5] Rutas `POST /api/simulador/entrenamiento` (202; 403, 422, 503) y `GET /api/simulador/entrenamiento/{eid}` en `backend/app/main.py`
 - [x] T047 [P] [US5] `componentes/grafica-entrenamiento.ts`: curva de aceptación y valores por opción en SVG con descripción textual
 - [x] T048 [US5] `componentes/entrenamiento.ts` y sección 2 de `paginas/simulador.ts`: controles con los mismos rangos, sondeo (tope 60 s), comparación con lo esperado y mensajes 429/503
-- [ ] T049 [US5] **Pendiente**: medir SC-006 de punta a punta (200 episodios < 3 s con el sondeo) con el portal completo en local
+- [x] T049 [US5] SC-006 medido de punta a punta en vivo el 6-dic-2026: 200 episodios completados y mostrados en 1329 ms (< 3 s) con el sondeo
 
 **Checkpoint**: simulador y entrenamiento completos.
 
@@ -144,12 +144,12 @@ hará otra persona.
 
 ## Phase 9: Polish & Cross-Cutting Concerns
 
-- [x] T054 `deploy/stack.yml`: servicios `web`, `api`, `worker`, `redis` (direccionado como `acompana_redis`), redes `interna`, `iagenteknet` y `supabase_maestria_internal`, secreto `acompana_db_dsn_v1`, volumen `paquetes`, límites de memoria y CPU, *healthcheck* del worker con `celery inspect ping` (escrito, **sin desplegar**)
+- [x] T054 `deploy/stack.yml`: servicios `web`, `api`, `worker`, `redis` (direccionado como `acompana_redis`), redes `interna`, `iagenteknet` y `supabase_maestria_internal`, secreto `acompana_db_dsn_v1`, volumen `paquetes`, límites de memoria y CPU, *healthcheck* del worker con `celery inspect ping` (desplegado el 6-dic-2026: 4 servicios 1/1)
 - [x] T055 Labels Traefik en `deploy/stack.yml`: routers web (10), api (100) y api-escritura (110), middlewares `acompana-hsts`, `-cabeceras-api`, `-limite` (20/s, ráfaga 60), `-limite-escritura` (60/min, ráfaga 10) y `-cuerpo` (65 536 bytes, R10) (R9)
-- [x] T056 `deploy/deploy.sh` y `deploy/.env.deploy.ejemplo`: semilla y entregables, rsync, migraciones (seguridad al final), contraseña generada en el servidor, build `:{sha}`, secreto, stack deploy, imagen forzada y verificación (escrito, **sin ejecutar**)
+- [x] T056 `deploy/deploy.sh` y `deploy/.env.deploy.ejemplo`: semilla y entregables, rsync, migraciones (seguridad al final), contraseña generada en el servidor, build `:{sha}`, secreto, stack deploy, imagen forzada y verificación (ejecutado el 6-dic-2026, TAG `70633de25718`, salida 0)
 - [x] T057 `scripts/servidor_local.py` y `frontend/proxy.local.json`: la misma API sin Postgres ni Redis para revisar el portal en local
-- [ ] T058 [P] **Pendiente**: revisión de teclado, foco, contraste y movimiento reducido en las 11 rutas; revisión a 360 px, 768 px y 1440 px (FR-027, SC-009)
-- [ ] T059 **Pendiente**: ejecutar `quickstart.md` de punta a punta en local (pruebas, `ng build`, servidor local) y marcar `sprint-status.yaml`
+- [x] T058 [P] Revisión de teclado, foco, contraste y movimiento reducido en las 14 rutas, y a 360, 640, 768 y 1440 px (FR-027, SC-009): recorrido e2e 12 de 12 en OK, contraste calculado en `test_diseno.py`; evidencia en `checklists/accesibilidad-2026-12-06.md`. Excepciones: foco de 1 a 2 px en las figuras incrustadas y sin prueba con lector de pantalla
+- [x] T059 `quickstart.md` ejecutado de punta a punta el 6-dic-2026 con `bash scripts/verificar.sh --e2e` (pytest 228, `ng build`, guardián, pruebas de node, `bash -n`, menciones y recorrido con servidor local: todo en OK) y `sprint-status.yaml` marcado
 - [x] T060 `_bmad-output/implementation-artifacts/sprint-status.yaml` al día con las tareas cerradas de este archivo
 
 ---
@@ -158,18 +158,35 @@ hará otra persona.
 
 - [x] T061 Límite de cuerpo de Traefik subido a 65 536 bytes en `deploy/stack.yml` (research R10) y prueba de contrato `test_una_memoria_llena_cabe_en_el_limite_de_cuerpo_de_traefik` en `backend/tests/test_api.py`
 - [x] T062 `cumplimiento.py` ya no falla sin el .docx (S2) y `test_sin_el_docx_no_falla_y_marca_los_requisitos_como_no_cumplidos` borra el documento (research R11)
-- [ ] T063 **Pendiente (otra persona, requiere DNS)**: desplegar en el VPS con `deploy/deploy.sh`, verificar réplicas 1/1, `/api/health` en `ok`, TLS válido y que la llave `anon` de Supabase no lea `Acompana_*` (SC-007, SC-008)
+- [x] T063 Desplegado en el VPS con `deploy/deploy.sh` el 6-dic-2026 (TAG `70633de25718`): réplicas 1/1 en los 4 servicios, `/api/health` 200 en `ok`, TLS válido, `X-Robots-Tag` presente y la 404 nueva servida (SC-008). SC-007: comprobado por privilegios de la base (`Acompana_*` sin permisos para `anon`, `authenticated`, `service_role` ni `PUBLIC`); la llamada REST con la llave `anon` queda **pendiente** de ejecutar con esa llave
 
 - [x] T064 Rótulo «Ampliación del portal» en `paginas/simulador.ts`, `paginas/modelo.ts` y `paginas/cumplimiento.ts` y mensaje en español para el 413 en `paginas/simulador.ts` (FR-007, US3 escenario 1, US4 escenarios 7 y 9)
 
-> Fuera de esta lista y todavía **no hecho**: el DNS de `acompana.iagentek.com.mx`, el despliegue en el VPS y el primer
-> arranque de los 4 servicios.
+> Fuera de esta lista y todavía **no hecho**: la llamada REST con la llave `anon` de Supabase (SC-007) y una prueba con lector de
+> pantalla real.
+
+---
+
+## Phase 11: Base de proyectos nuevos (6-dic-2026)
+
+Cada tarea se cierra con su archivo y su prueba; el commit está en `git log` (un commit por módulo).
+
+- [x] T065 Reproducibilidad: `.specify/init-options.json` y `_bmad/_config/manifest.yaml` versionados y `docs/METODO.md` con los comandos de restauración de Spec Kit 1.2.2 y BMad 6.12.4 (`test_base_nueva.py`)
+- [x] T066 `AGENTS.md` y `PRODUCT.md`, enlazados desde la constitución 1.1.0 (`.specify/memory/constitution.md`)
+- [x] T067 Base y Celery: revocaciones a `PUBLIC` y `service_role`, límites del rol, `keepalives` y `prepare_threshold=None` en el pool, `acks_late`, `reject_on_worker_lost`, límite blando (45 s) y duro (60 s) y `visibility_timeout` mayor al límite duro (`db/migraciones/002_seguridad.sql`, `backend/app/db.py`, `backend/app/celery_app.py`)
+- [x] T068 Traefik con `traefik.swarm.network=iagenteknet` (v3.7.16 del VPS, proveedor Swarm), `X-Robots-Tag: noindex, nofollow` y `50x.html` estático en nginx (`deploy/stack.yml`, `frontend/*.conf`, `frontend/50x.html`)
+- [x] T069 Página 404 con la URL pedida (`paginas/no-encontrada.ts`), estado vacío con acción, simulador con carga inicial separada de la actualización y error junto al último resultado, y reintentos acotados de 429 y 503 en lecturas (`core/reintentos.ts`, `pruebas/reintentos.test.mjs`)
+- [x] T070 Maestro de estilos en `styles.css`, paleta de fábrica apagada (`@theme static`, `--color-*: initial`), fichas en vez de hex, guardián de estilo con topes en 0 (`herramientas/revisa-estilo-global.mjs`) y contraste calculado (`backend/tests/test_diseno.py`); `docs/DISENO.md` §10 con fichas
+- [x] T071 Foco de 3 px y recorrido e2e (`scripts/e2e.mjs`, 12 comprobaciones); tabla WCAG 2.2 AA en `docs/DISENO.md` §10.9 y registro `checklists/accesibilidad-2026-12-06.md`
+- [x] T072 `scripts/verificar.sh` (tabla OK/FALLA, `--e2e` opcional), `.github/workflows/ci.yml` (pruebas, build, guardián, secretos en todo el historial con Betterleaks fijado, auditoría de dependencias), `.githooks/pre-commit` y el perfil Forest de diagramas en la raíz
+- [x] T073 Corrección: los recursos HTTP ya no lanzan al leer su valor en error (`sinLanzar` en `core/datos.ts`): la página muestra el error con «Reintentar» en vez de quedarse en «Cargando…»
+- [x] T074 Despliegue del 6-dic-2026 y comprobación en vivo (`/api/health` 200, 404 nueva, `X-Robots-Tag`, SC-006 en 1329 ms)
 
 ---
 
 ## Dependencies & Execution Order
 
-- Setup (1) → Foundational (2) → US1 y US2 (P1) → US3 → US4 → US5 (usa el simulador y el worker) → US6 → Polish → Pendientes.
+- Setup (1) → Foundational (2) → US1 y US2 (P1) → US3 → US4 → US5 (usa el simulador y el worker) → US6 → Polish → Pendientes → Base de proyectos nuevos.
 - US2 depende de US1 (el cumplimiento usa `consultas.contenido()` y el contenido servido).
 - US3 depende de US4 y US5 solo en el contenido de `/api/modelo` (`modelo.py` importa `simulador` y `entrenamiento`).
 - US4 y US5 comparten `paginas/simulador.ts`; US5 depende de T012 (Celery) y de T035–T037 (simulador y refuerzo).
@@ -187,4 +204,4 @@ Task: "Pruebas backend/tests/test_simulador.py"
 ## Implementation Strategy
 
 MVP = Fases 1–4 (la propuesta + cumplimiento): basta para que la profesora revise el trabajo. Después, incrementos US3 → US4/US5 →
-US6, cada uno confirmable con sus pruebas; el despliegue (T063) es posterior y de otra persona.
+US6, cada uno confirmable con sus pruebas; el despliegue (T063) se hizo el 6-dic-2026.
