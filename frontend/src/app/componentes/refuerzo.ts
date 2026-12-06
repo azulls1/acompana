@@ -23,10 +23,13 @@ const orden = (ops: OpcionMarcador[]) => [...ops].filter((o) => !o.descartada).s
       <div class="mt-3 grid gap-2 sm:grid-cols-3" role="group" aria-label="Resultado de la toma">
         @for (b of botones; track b.valor) {
           <button type="button" class="foco flex items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50"
-                  [class]="b.clase" [disabled]="enviando()" (click)="reforzar(b.valor)">
+                  [class]="b.clase" [disabled]="enviando() || bloqueado()" (click)="reforzar(b.valor)">
             <app-icono [nombre]="b.icono" clase="h-4 w-4" /> {{ b.texto }}</button>
         }
       </div>
+      @if (bloqueado()) {
+        <p class="mt-2 text-xs text-tenue" aria-live="polite">El escenario cambió: el refuerzo se habilita cuando el robot termine de recalcular.</p>
+      }
     } @else {
       <p class="flex items-start gap-2 rounded-lg bg-acento-suave p-3 text-sm text-evergreen">
         <app-icono nombre="escudo" clase="mt-0.5 h-4 w-4 shrink-0 text-pine" />
@@ -72,7 +75,10 @@ const orden = (ops: OpcionMarcador[]) => [...ops].filter((o) => !o.descartada).s
 })
 export class Refuerzo {
   readonly paso = input.required<PasoSimulador>();
+  /** El escenario con el que se calculó `paso` (no el que se esté editando ahora). */
   readonly escenario = input.required<Escenario>();
+  /** Hay cambios sin recalcular: `paso` no corresponde a lo que ve la persona, así que no se puede reforzar. */
+  readonly bloqueado = input(false);
   private readonly http = inject(HttpClient);
   private readonly almacen = inject(MemoriaDelRobot);
   protected readonly enviando = signal(false);
@@ -103,6 +109,7 @@ export class Refuerzo {
   }
 
   protected reforzar(resultado: Resultado) {
+    if (this.bloqueado() || this.enviando()) return;
     const p = this.paso();
     const antes = orden(p.opciones);
     this.enviando.set(true);

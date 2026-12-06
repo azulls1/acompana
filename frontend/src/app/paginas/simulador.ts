@@ -18,7 +18,8 @@ import { Pizarra } from '../componentes/pizarra';
 import { Refuerzo } from '../componentes/refuerzo';
 import { Revelar } from '../componentes/revelar';
 
-const ANTIRREBOTE_MS = 250;
+// Espera tras el último cambio antes de pedir el paso: arrastrar un control no dispara una petición por cada valor
+const ANTIRREBOTE_MS = 350;
 
 /** La página central: el robot completo en vivo, con su canal cognitivo, el marcador somático y el aprendizaje. */
 @Component({
@@ -38,13 +39,21 @@ const ANTIRREBOTE_MS = 250;
         <h2 id="h-escenario" class="seccion flex items-center justify-between">Escenario
           @if (calculando()) { <span class="flex items-center gap-1.5 normal-case tracking-normal text-pine"><span class="h-3 w-3 animate-spin rounded-full border-2 border-fog border-t-forest"></span> calculando</span> }</h2>
         <app-panel-escenario [(escenario)]="escenario" [modelo]="datos.modelo.value() ?? null" />
+        @if (error() && paso()) {
+          <!-- El error se ve junto a los controles (siempre a la vista) aunque ya haya un resultado en pantalla -->
+          <div class="mt-3 rounded-lg border border-mal/40 bg-mal-suave p-3 text-sm text-mal" role="alert">
+            <p>{{ error()!.message }}</p>
+            <p class="mt-1 text-xs">Lo que se ve abajo es el resultado anterior; el refuerzo queda en pausa hasta recalcular.</p>
+            <button type="button" class="boton mt-2" (click)="calcular()">Reintentar</button>
+          </div>
+        }
         @if (datos.modelo.error()) { <p class="mt-3 text-xs text-aviso">No se cargaron los preajustes; los controles funcionan igual.</p> }
       </aside>
 
       <div class="min-w-0">
         <app-estado [cargando]="!paso() && !error()" [error]="paso() ? null : error()" [vacio]="false" (reintentar)="calcular()">
           @if (paso(); as p) {
-            @if (error()) { <p class="panel mb-4 border-mal/40 bg-mal-suave text-sm text-mal" role="alert">{{ error()!.message }} Se muestra el último resultado.</p> }
+            @if (error()) { <p class="panel mb-4 border-mal/40 bg-mal-suave text-sm text-mal" role="alert">{{ error()!.message }} Se muestra el último resultado, que ya no corresponde al escenario actual.</p> }
 
             <!-- 2. Canal cognitivo -->
             <section class="panel" aria-labelledby="h-canal">
@@ -104,7 +113,7 @@ const ANTIRREBOTE_MS = 250;
             <!-- 7. Refuerzo -->
             <section class="panel mt-6" appRevelar aria-labelledby="h-refuerzo">
               <h2 id="h-refuerzo" class="seccion">Refuerzo · el resultado vuelve al marcador</h2>
-              <app-refuerzo [paso]="p" [escenario]="escenario()" />
+              <app-refuerzo [paso]="p" [escenario]="escenarioDelPaso() ?? escenario()" [bloqueado]="desactualizado()" />
             </section>
           }
         </app-estado>
@@ -136,6 +145,10 @@ export class SimuladorPagina {
   protected readonly limpiar = limpiar;
   protected readonly escenario = signal<Escenario>({ ...ESCENARIO_INICIAL });
   protected readonly paso = signal<PasoSimulador | null>(null);
+  /** El escenario con el que el servidor calculó el paso que se muestra: el refuerzo se liga a ese, no al que se está editando. */
+  protected readonly escenarioDelPaso = signal<Escenario | null>(null);
+  /** El paso en pantalla ya no corresponde al escenario o a la memoria actuales (hay cambios por calcular): el refuerzo espera. */
+  protected readonly desactualizado = signal(false);
   protected readonly calculando = signal(false);
   protected readonly error = signal<{ message: string } | null>(null);
 
@@ -145,6 +158,7 @@ export class SimuladorPagina {
       const e = this.escenario();
       const m = this.almacen.memoria();
       clearTimeout(this.temporizador);
+      untracked(() => this.desactualizado.set(true));
       this.temporizador = setTimeout(() => untracked(() => this.pedir(e, m)), ANTIRREBOTE_MS);
     });
     inject(DestroyRef).onDestroy(() => {
@@ -163,6 +177,9 @@ export class SimuladorPagina {
     this.sub = this.http.post<PasoSimulador>('/api/simulador/paso', { escenario, memoria }).subscribe({
       next: (p) => {
         this.paso.set(p);
+        this.escenarioDelPaso.set(escenario);
+        // Si mientras tanto cambió algo, esta respuesta ya es vieja: el refuerzo sigue en pausa hasta la siguiente
+        this.desactualizado.set(escenario !== this.escenario() || memoria !== this.almacen.memoria());
         this.error.set(null);
         this.calculando.set(false);
       },

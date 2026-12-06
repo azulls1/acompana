@@ -78,3 +78,38 @@ def test_la_verificacion_final_usa_curl_fail_con_reintentos():
     for l in finales:
         for opcion in ("--fail", "--retry 10", "--retry-delay 3", "--retry-all-errors"):
             assert opcion in l, f"falta {opcion} en: {l}"
+
+
+# ── 9. /api/simulador/paso tiene un límite propio, más holgado que el de las escrituras pesadas ─────────────
+def _etiquetas_api() -> dict[str, str]:
+    etiquetas = {}
+    for linea in STACK["services"]["api"]["deploy"]["labels"]:
+        clave, _, valor = str(linea).partition("=")
+        etiquetas[clave.removeprefix("traefik.")] = valor
+    return etiquetas
+
+
+def _por_segundo(mw: str) -> float:
+    et = _etiquetas_api()
+    periodo = et[f"http.middlewares.{mw}.ratelimit.period"]
+    segundos = float(periodo[:-1]) * {"s": 1, "m": 60, "h": 3600}[periodo[-1]]
+    return float(et[f"http.middlewares.{mw}.ratelimit.average"]) / segundos
+
+
+def test_el_paso_del_simulador_tiene_su_propio_router_y_limite():
+    et = _etiquetas_api()
+    regla = et["http.routers.acompana-api-paso.rule"]
+    assert "/api/simulador/paso" in regla and "Method(`POST`)" in regla
+    assert "acompana-limite-paso" in et["http.routers.acompana-api-paso.middlewares"].split(",")
+    assert "acompana-limite-escritura" not in et["http.routers.acompana-api-paso.middlewares"]
+    # Debe ganarle al router de escrituras (priority más alta) o su regla nunca se aplica
+    assert int(et["http.routers.acompana-api-paso.priority"]) > int(et["http.routers.acompana-api-escritura.priority"])
+    assert et["http.routers.acompana-api-paso.service"] == "acompana-api"
+
+
+def test_el_limite_del_paso_es_mas_holgado_que_el_de_las_escrituras_pesadas():
+    et = _etiquetas_api()
+    assert _por_segundo("acompana-limite-paso") > _por_segundo("acompana-limite-escritura")
+    assert int(et["http.middlewares.acompana-limite-paso.ratelimit.burst"]) > int(et["http.middlewares.acompana-limite-escritura.ratelimit.burst"])
+    # Alcanza para el recálculo normal: el frontend espera 250 ms entre peticiones, es decir, 4 por segundo sostenidas
+    assert _por_segundo("acompana-limite-paso") >= 4

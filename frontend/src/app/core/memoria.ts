@@ -11,7 +11,9 @@ const MAX_EPISODIOS = 50;
 export const memoriaVacia = (): MemoriaRobot => ({ valores: {}, visitas: {}, episodios: [] });
 
 const esNumero = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);
-const claveSegura = (k: string) => k.length > 0 && k.length <= 80 && !['__proto__', 'constructor', 'prototype'].includes(k);
+// Solo las situaciones que el marcador puede generar (medicamento|franja|estado): el servidor rechaza cualquier otra clave
+const CLAVE_SITUACION = /^Medicamento [AB]\|(manana|tarde|noche)\|(neutra|(negativa|positiva)_(baja|media|alta))$/;
+const claveSegura = (k: string) => CLAVE_SITUACION.test(k);
 const esObjeto = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x);
 
 /** Lee lo guardado y descarta lo que no tenga la forma esperada (un valor corrupto nunca llega al servidor). */
@@ -32,7 +34,7 @@ export function validarMemoria(bruto: unknown): MemoriaRobot {
   if (Array.isArray(bruto['episodios'])) {
     const validos = bruto['episodios'].filter(
       (e): e is Episodio =>
-        esObjeto(e) && esNumero(e['n']) && typeof e['situacion'] === 'string' && ACCIONES.includes(e['accion'] as Accion) &&
+        esObjeto(e) && esNumero(e['n']) && typeof e['situacion'] === 'string' && claveSegura(e['situacion']) && ACCIONES.includes(e['accion'] as Accion) &&
         RESULTADOS.includes(e['resultado'] as Resultado) && esNumero(e['recompensa']) && esNumero(e['antes']) && esNumero(e['despues']),
     );
     m.episodios = validos.slice(-MAX_EPISODIOS);

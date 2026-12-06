@@ -35,13 +35,21 @@ services:
         - traefik.http.routers.acompana-api.priority=100
         - traefik.http.routers.acompana-api.service=acompana-api
         - traefik.http.routers.acompana-api.middlewares=acompana-hsts,acompana-cabeceras-api,acompana-limite,acompana-cuerpo
-        # Escrituras (escenario, simular, generar ZIP): límite más estricto por IP
+        # Escrituras pesadas (refuerzo, entrenamiento, generar ZIP): límite más estricto por IP
         - traefik.http.routers.acompana-api-escritura.rule=Host(`${DOMINIO}`) && PathPrefix(`/api`) && Method(`POST`)
         - traefik.http.routers.acompana-api-escritura.entrypoints=websecure
         - traefik.http.routers.acompana-api-escritura.tls.certresolver=letsencryptresolver
         - traefik.http.routers.acompana-api-escritura.priority=110
         - traefik.http.routers.acompana-api-escritura.service=acompana-api
         - traefik.http.routers.acompana-api-escritura.middlewares=acompana-hsts,acompana-cabeceras-api,acompana-limite-escritura,acompana-cuerpo
+        # /api/simulador/paso: el recalculo normal de la pantalla (un POST por cambio de control, ~4 por segundo al arrastrar);
+        # límite propio, bastante más holgado que el de las escrituras pesadas (refuerzo, entrenamiento y ZIP)
+        - traefik.http.routers.acompana-api-paso.rule=Host(`${DOMINIO}`) && Path(`/api/simulador/paso`) && Method(`POST`)
+        - traefik.http.routers.acompana-api-paso.entrypoints=websecure
+        - traefik.http.routers.acompana-api-paso.tls.certresolver=letsencryptresolver
+        - traefik.http.routers.acompana-api-paso.priority=120
+        - traefik.http.routers.acompana-api-paso.service=acompana-api
+        - traefik.http.routers.acompana-api-paso.middlewares=acompana-hsts,acompana-cabeceras-api,acompana-limite-paso,acompana-cuerpo
         - traefik.http.services.acompana-api.loadbalancer.server.port=8000
         # Middlewares propios del stack (no se toca la configuración global de Traefik)
         - traefik.http.middlewares.acompana-hsts.headers.stsSeconds=31536000
@@ -55,6 +63,9 @@ services:
         - traefik.http.middlewares.acompana-limite-escritura.ratelimit.average=60
         - traefik.http.middlewares.acompana-limite-escritura.ratelimit.period=1m
         - traefik.http.middlewares.acompana-limite-escritura.ratelimit.burst=10
+        - traefik.http.middlewares.acompana-limite-paso.ratelimit.average=300
+        - traefik.http.middlewares.acompana-limite-paso.ratelimit.period=1m
+        - traefik.http.middlewares.acompana-limite-paso.ratelimit.burst=40
         - traefik.http.middlewares.acompana-cuerpo.buffering.maxRequestBodyBytes=65536
 
   worker:
