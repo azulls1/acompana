@@ -13,8 +13,8 @@ Una API FastAPI sirve el contenido, comprueba el enunciado contra el documento e
 leer el PDF) y ejecuta un simulador determinista del agente (percepción → memoria → emoción → selección → motora) cuya
 memoria viaja en cada petición, sin estado en el servidor. Un worker Celery (broker Redis) corre el entrenamiento del marcador
 somático con una persona simulada y arma el ZIP de entregables. Un frontend Angular 22 + Tailwind 4 con Forest DS muestra 11
-rutas. Todo está pensado para Docker Swarm detrás de Traefik en `acompana.iagentek.com.mx`; **el despliegue está pendiente**
-(el DNS aún no existe y lo hará otra persona).
+rutas. Todo está pensado para Docker Swarm detrás de Traefik en `acompana.iagentek.com.mx`; **desplegado el 6-dic-2026** (TAG
+`70633de25718`, los 4 servicios 1/1).
 
 ## Technical Context
 
@@ -25,7 +25,7 @@ rutas. Todo está pensado para Docker Swarm detrás de Traefik en `acompana.iage
 Transitions), Tailwind CSS 4.3
 
 **Storage**: PostgreSQL 15 de Supabase maestría (servicio `supabase-maestria_db`), esquema `public`, prefijo `Acompana_`, rol
-`acompana_app`, DSN en el secreto Swarm `acompana_db_dsn_v1`. Redis 7 sin persistencia (`maxmemory 64mb`, `allkeys-lru`), solo
+`acompana_app`, DSN en el secreto Swarm `acompana_db_dsn_v1`. Redis 7 con AOF cada segundo en un volumen (`maxmemory 64mb`, `noeviction`: no expulsa tareas), solo
 broker (db 0) y resultados (db 1) de Celery, direccionado como `acompana_redis` (en la red compartida `iagenteknet` el nombre
 corto `redis` resuelve al de otro stack). Volumen `paquetes` compartido entre `api` y `worker` para los ZIP. La memoria del
 robot **no** se guarda en el servidor: vive en el navegador.
@@ -40,7 +40,7 @@ documentación apagada) · `ng build` · servidor local sin base (`scripts/servi
 `deploy.sh`.
 
 **Target Platform**: VPS iaGentek (Linux x86-64, Docker Swarm de un nodo), Traefik v3 + Let's Encrypt, red `iagenteknet`
-(**pendiente**: sin DNS no hay despliegue).
+(desplegado el 6-dic-2026).
 
 **Project Type**: web-service + SPA + worker de cola.
 
@@ -69,7 +69,7 @@ con concurrencia 2 y `task_time_limit` de 60 s; sin llaves ni servicios de pago.
 | VI. Español | UI, errores (`{"detail": "…"}`), rutas, tablas, código y documentación | Cumple |
 | VII. Simplicidad | 4 servicios; Celery solo para el entrenamiento y el ZIP; el simulador no guarda nada | Cumple |
 | VIII. Método y pruebas | Spec Kit + BMad; pruebas del backend antes de confirmar; contrato en `contracts/api.md` | Cumple |
-| IX. Despliegue con DNS | `deploy.sh` única vía, imágenes `:{sha}`; despliegue pendiente y rotulado como tal | Cumple |
+| IX. Despliegue con DNS | `deploy.sh` única vía, imágenes `:{sha}`; desplegado el 6-dic-2026 por esa vía | Cumple |
 
 Re-evaluado tras la Fase 1: sin violaciones; el riesgo R10 se resolvió con la tarea T061 y no exige *Complexity Tracking*.
 
@@ -160,7 +160,7 @@ reproducir solo y entra a la base únicamente por `scripts/generar_semilla.py`.
   en la petición, R6 entrenamiento, R7 Celery + Redis, R8 cumplimiento con pypdf, R9 seguridad en el borde y Supabase, R10 tamaño
   de la memoria frente al límite de cuerpo, R11 hallazgos abiertos.
 - **Fase 1** — `data-model.md`, `contracts/api.md`, `quickstart.md`.
-- **Fase 2** — `tasks.md` por historia de usuario (US1–US6) más plataforma, calidad y despliegue pendiente.
+- **Fase 2** — `tasks.md` por historia de usuario (US1–US6) más plataforma, calidad, despliegue y base de proyectos nuevos.
 
 ## Complexity Tracking
 

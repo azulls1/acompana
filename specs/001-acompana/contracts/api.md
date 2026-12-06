@@ -1,4 +1,4 @@
-# Contrato REST — `https://acompana.iagentek.com.mx/api` (dominio previsto; el DNS aún no existe)
+# Contrato REST — `https://acompana.iagentek.com.mx/api` (en vivo desde el 6-dic-2026)
 
 JSON UTF-8. Errores con forma `{"detail": "{mensaje en español}"}` y el código HTTP correspondiente (los de validación de
 Pydantic, `{"detail": [ … ]}` con 422). Implementación: `backend/app/main.py` (sin `/docs`, `/redoc` ni `/openapi.json`).

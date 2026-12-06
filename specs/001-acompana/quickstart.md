@@ -6,7 +6,7 @@ reproducir solo.
 
 ## Requisitos
 
-Python 3.11 · Node 22+ (la imagen usa Node 24) + npm · para desplegar (**pendiente**, lo hará otra persona cuando exista el DNS):
+Python 3.11 · Node 22+ (la imagen usa Node 24) + npm · para desplegar (hecho el 6-dic-2026):
 Docker en el servidor, acceso SSH y `deploy/.env.deploy` (plantilla en `deploy/.env.deploy.ejemplo`, fuera del repositorio).
 
 ## 1. Pruebas del backend (sin base de datos)
@@ -43,11 +43,14 @@ backend/.venv/bin/python scripts/servidor_local.py
 cd frontend && npm ci && npx ng serve --proxy-config proxy.local.json
 ```
 
-Sin `--proxy-config proxy.local.json`, `ng serve` usa `proxy.conf.json`, que manda `/api` al dominio previsto (todavía sin DNS).
+Sin `--proxy-config proxy.local.json`, `ng serve` usa `proxy.conf.json`, que manda `/api` al dominio en vivo (`acompana.iagentek.com.mx`).
 Los ZIP generados en local quedan en `.paquetes_local/`. `scripts/generar_semilla.py` crea el enlace
 `frontend/public/figuras` → `docs/figuras` para que `ng serve` y `ng build` encuentren las figuras.
 
 ## 3. Comprobaciones antes de confirmar un cambio
+
+Todo junto, con tabla OK/FALLA (la misma que el CI): `bash scripts/verificar.sh` (con `--e2e`, además el recorrido con navegador
+sin ventana). Corrida del 6-dic-2026: 7 pasos en OK, pytest con 228 pruebas, e2e con 12 de 12. Por partes:
 
 ```bash
 cd backend && .venv/bin/python -m pytest -q          # todas en verde
@@ -80,10 +83,10 @@ curl -s -X POST localhost:8000/api/simulador/entrenamiento -H 'X-Requested-With:
    corre).
 4. Correr las pruebas y revisar la página *Cumplimiento*.
 
-## 5. Despliegue en producción — PENDIENTE
+## 5. Despliegue en producción — HECHO el 6-dic-2026
 
-El portal **no está desplegado**: `acompana.iagentek.com.mx` aún no tiene DNS y el despliegue lo hará otra persona con acceso al
-VPS. Cuando exista el DNS, una sola vez: copiar `deploy/.env.deploy.ejemplo` a `deploy/.env.deploy` y llenar `DOMINIO`,
+El portal está **en vivo** en `https://acompana.iagentek.com.mx` (TAG `70633de25718`, los 4 servicios 1/1). Para un clon nuevo,
+una sola vez: copiar `deploy/.env.deploy.ejemplo` a `deploy/.env.deploy` y llenar `DOMINIO`,
 `VPS`, `PUERTO`, `LLAVE`, `DESTINO`, `ARCHIVO_SECRETOS`, `DB_SUPERUSUARIO` y `DB_CONTENEDOR`. La contraseña del rol
 (`ACOMPANA_DB_PASSWORD`) se genera sola en el servidor la primera vez (archivo con permisos 600) y el secreto
 `acompana_db_dsn_v1` lo crea `deploy.sh` si falta.
@@ -114,7 +117,11 @@ Rollback: `git checkout SHA_ANTERIOR && deploy/deploy.sh` (`api` y `web` usan `u
 Redis: la API y el worker usan `redis://acompana_redis:6379`; en `iagenteknet` el nombre corto `redis` resolvería al servicio de
 otro stack.
 
-## 6. Verificación de seguridad (cuando exista el despliegue)
+## 6. Verificación de seguridad (sobre el despliegue en vivo)
+
+Estado al 6-dic-2026: `/api/health` 200, TLS válido, `X-Robots-Tag: noindex, nofollow` y la 404 nueva servidos; los privilegios de
+`Acompana_*` comprobados en la base (sin permisos para `anon`, `authenticated`, `service_role` ni `PUBLIC`). La consulta REST con
+la llave `anon` (primer comando de abajo) queda por ejecutar con esa llave.
 
 ```bash
 # anon de Supabase no ve filas (SC-007)

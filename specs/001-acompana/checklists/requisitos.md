@@ -48,10 +48,10 @@
 - [x] CHK026 Principio I: ningún requisito pide escribir texto académico en el código
 - [x] CHK027 Principio II: el simulador es determinista y publica sus parámetros; el servidor no guarda el estado del robot [FR-012–FR-018]
 - [x] CHK028 Principio IV: RLS y secretos verificables por un criterio de éxito [SC-007]
-- [x] CHK029 Principio IX: el despliegue está rotulado como pendiente y depende de DNS [SC-008, Assumptions]
+- [x] CHK029 Principio IX: el despliegue se hizo por `deploy.sh` el 6-dic-2026 [SC-008, Assumptions]
 - [x] CHK030 Solo se publica la versión de entrega del documento, nunca la de revisión del equipo [FR-022]
 
 ## Notes
 
 - Iteración 1: todos los puntos pasan. El enunciado (`../enunciado/`), su desglose (`../README.md`), `docs/DISENO.md` y la fuente resuelven alcance, datos y destino.
-- Pendiente de operación (no de requisitos): el DNS de `acompana.iagentek.com.mx` y el despliegue en el VPS, que hará otra persona; la decisión sobre el tamaño de la memoria frente al límite de cuerpo (R10) y la guarda de S2 sin documento (R11).
+- Operación al 6-dic-2026: el portal está en vivo en `acompana.iagentek.com.mx`; queda pendiente la consulta REST con la llave `anon` (SC-007). La decisión sobre el tamaño de la memoria frente al límite de cuerpo (R10) y la guarda de S2 sin documento (R11).

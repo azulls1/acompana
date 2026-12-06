@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-06
 
-**Status**: En desarrollo (backend, base de datos y generadores escritos; frontend y despliegue pendientes)
+**Status**: Desplegado el 6-dic-2026 en `https://acompana.iagentek.com.mx` (228 pruebas en verde; 194 al desplegar). Pendiente: la consulta REST con la llave `anon` (SC-007) y una prueba con lector de pantalla
 
 **Input**: User description: "Portal web (dominio previsto acompana.iagentek.com.mx) que presente, de forma navegable y
 verificable, la Actividad 2 grupal de IACC: el diseño de un prototipo de IA bioinspirado, un robot doméstico que ayuda a
@@ -347,9 +347,9 @@ asignatura.
 - **SC-004**: Las cifras del simulador coinciden con un cálculo manual: «Toma sin novedad» da insistir 0,30, esperar 0,20,
   avisar 0,05; «insistir → aceptó» da Q = 0,51; «insistir → se alteró» da Q = −0,09; «esperar → se negó» da Q = 0,005.
 - **SC-005**: Todas las pruebas de `backend/tests` pasan (`pytest`, sin base de datos) y `ng build` termina sin errores.
-- **SC-006**: Un entrenamiento de 200 episodios se completa y se muestra en menos de 3 s de punta a punta.
-- **SC-007**: Una consulta con la llave `anon` de Supabase a cualquier tabla `Acompana_*` devuelve 0 filas o error de permisos.
-- **SC-008**: *(Pendiente: requiere DNS y a otra persona.)* Un despliegue con `deploy/deploy.sh` deja los 4 servicios 1/1
+- **SC-006**: Un entrenamiento de 200 episodios se completa y se muestra en menos de 3 s de punta a punta. *(Medido en vivo el 6-dic-2026: 1329 ms.)*
+- **SC-007**: Una consulta con la llave `anon` de Supabase a cualquier tabla `Acompana_*` devuelve 0 filas o error de permisos. *(6-dic-2026: comprobado por privilegios de la base; la consulta REST con la llave queda pendiente.)*
+- **SC-008**: *(Cumplido el 6-dic-2026: TAG `70633de25718`, 4 servicios 1/1, TLS válido, `/api/health` 200 en `ok`.)* Un despliegue con `deploy/deploy.sh` deja los 4 servicios 1/1
   con la imagen del commit y el dominio responde con TLS válido y `/api/health` en `ok`.
 - **SC-009**: Con `prefers-reduced-motion: reduce` no se ejecuta ninguna animación y todas las páginas muestran su contenido
   completo.
@@ -369,5 +369,4 @@ asignatura.
   (`../fuente/construir.py`); ambos ocupan 5 páginas como máximo.
 - La entrega cierra el lunes 11 de enero de 2027 a las 23:59 y la sube un integrante por todo el equipo; el portal es
   material de apoyo.
-- El dominio previsto es `acompana.iagentek.com.mx`; el DNS aún no existe y el despliegue en el VPS lo hará otra persona
-  cuando exista.
+- El dominio es `acompana.iagentek.com.mx`, en vivo desde el 6-dic-2026 en el VPS iaGentek.

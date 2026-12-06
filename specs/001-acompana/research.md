@@ -115,7 +115,7 @@ Alternativas.
 - **Decisión**: Celery 5.6 con Redis 7 como broker (db 0) y backend de resultados (db 1); dos tareas
   (`acompana.entrenar_marcador`, `acompana.generar_entregable`). La API inserta la fila (`estado = pendiente`), encola con el
   mismo id y responde 202; el worker actualiza la fila. `task_acks_late`, `worker_prefetch_multiplier = 1`,
-  `task_time_limit = 60`, concurrencia 2, `result_expires = 3600`. Redis sin persistencia y con `allkeys-lru`. En local,
+  `task_time_limit = 60`, concurrencia 2, `result_expires = 3600`. Redis con AOF cada segundo en un volumen y política `noeviction` (llena, rechaza escrituras en vez de perder tareas); `acks_late` con `reject_on_worker_lost`, límite blando de 45 s y duro de 60 s, y `visibility_timeout` de 120 s, mayor que el límite duro. En local,
   `scripts/servidor_local.py` levanta la misma API con consultas en memoria y Celery en modo inmediato
   (`task_always_eager`), sin Postgres ni Redis.
 - **Justificación**: el ZIP no debe bloquear Uvicorn, y el entrenamiento sigue el mismo patrón para que crezca (más
