@@ -1,0 +1,191 @@
+import { Component, DestroyRef, effect, inject, signal, untracked } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Subscription } from 'rxjs';
+import { limpiar } from '../core/formato';
+import { Datos } from '../core/datos';
+import { MemoriaDelRobot } from '../core/memoria';
+import { Escenario, MemoriaRobot, PasoSimulador } from '../core/modelos';
+import { Encabezado } from '../componentes/encabezado';
+import { Entrenar } from '../componentes/entrenamiento';
+import { Estado } from '../componentes/estado';
+import { Etapas } from '../componentes/etapas';
+import { Icono } from '../componentes/icono';
+import { Marcador } from '../componentes/marcador';
+import { TablaMemoria } from '../componentes/memoria-robot';
+import { Metas } from '../componentes/metas';
+import { ESCENARIO_INICIAL, PanelEscenario } from '../componentes/panel-escenario';
+import { Pizarra } from '../componentes/pizarra';
+import { Refuerzo } from '../componentes/refuerzo';
+import { Revelar } from '../componentes/revelar';
+
+const ANTIRREBOTE_MS = 250;
+
+/** La página central: el robot completo en vivo, con su canal cognitivo, el marcador somático y el aprendizaje. */
+@Component({
+  selector: 'app-simulador',
+  imports: [Encabezado, Entrenar, Estado, Etapas, Icono, Marcador, Metas, PanelEscenario, Pizarra, Refuerzo, Revelar, TablaMemoria],
+  template: `
+    <app-encabezado titulo="Simulador del agente" icono="simulacion" etiqueta="Ampliación del portal · en vivo · el marcador somático decide">
+      <span entrada>Cambia lo que el robot percibe y mira cómo atraviesa el canal cognitivo: percepción, pizarra de memoria de trabajo,
+        emoción, selección de la acción y función motora. Cada cambio se calcula en el servidor, sin azar; lo que el robot aprende se
+        queda en tu navegador.</span>
+    </app-encabezado>
+    <p class="sr-only" aria-live="polite">{{ resumenVoz() }}</p>
+
+    <div class="lg:grid lg:grid-cols-[21rem_minmax(0,1fr)] lg:items-start lg:gap-6">
+      <!-- 1. Escenario -->
+      <aside class="panel mb-6 lg:sticky lg:top-4 lg:mb-0 lg:max-h-[calc(100dvh-2rem)] lg:overflow-y-auto" aria-labelledby="h-escenario">
+        <h2 id="h-escenario" class="seccion flex items-center justify-between">Escenario
+          @if (calculando()) { <span class="flex items-center gap-1.5 normal-case tracking-normal text-pine"><span class="h-3 w-3 animate-spin rounded-full border-2 border-fog border-t-forest"></span> calculando</span> }</h2>
+        <app-panel-escenario [(escenario)]="escenario" [modelo]="datos.modelo.value() ?? null" />
+        @if (datos.modelo.error()) { <p class="mt-3 text-xs text-aviso">No se cargaron los preajustes; los controles funcionan igual.</p> }
+      </aside>
+
+      <div class="min-w-0">
+        <app-estado [cargando]="!paso() && !error()" [error]="paso() ? null : error()" [vacio]="false" (reintentar)="calcular()">
+          @if (paso(); as p) {
+            @if (error()) { <p class="panel mb-4 border-mal/40 bg-mal-suave text-sm text-mal" role="alert">{{ error()!.message }} Se muestra el último resultado.</p> }
+
+            <!-- 2. Canal cognitivo -->
+            <section class="panel" aria-labelledby="h-canal">
+              <h2 id="h-canal" class="seccion">Canal cognitivo</h2>
+              <app-etapas [paso]="p" />
+            </section>
+
+            <!-- 4. Marcador somático (la parte central) -->
+            <section class="mt-6 overflow-hidden rounded-xl border-2 border-emo bg-white shadow-[0_12px_32px_-12px_rgba(190,24,93,0.35)]" appRevelar aria-labelledby="h-marcador">
+              <div class="flex flex-wrap items-center gap-3 bg-emo px-5 py-3 text-white">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15"><app-icono nombre="corazon" clase="h-4.5 w-4.5" /></span>
+                <div class="min-w-0 flex-1">
+                  <h2 id="h-marcador" class="font-display text-base font-semibold leading-tight">Marcador somático</h2>
+                  <p class="text-xs text-white/80">Damasio (1994): la emoción sesga las opciones antes de razonar</p>
+                </div>
+              </div>
+              <div class="p-5"><app-marcador [paso]="p" /></div>
+            </section>
+
+            <!-- 3. Pizarra común -->
+            <section class="panel mt-6" appRevelar aria-labelledby="h-pizarra">
+              <h2 id="h-pizarra" class="seccion">Pizarra común · memoria de trabajo</h2>
+              <app-pizarra [campos]="p.pizarra" />
+            </section>
+
+            <!-- 5. Metas y batería -->
+            <section class="panel mt-6" appRevelar aria-labelledby="h-metas">
+              <h2 id="h-metas" class="seccion">Metas y batería</h2>
+              <app-metas [paso]="p" [bateria]="escenario().bateria" [umbral]="datos.modelo.value()?.parametros?.bateria_baja ?? 20" />
+            </section>
+
+            <!-- 6. Acción elegida -->
+            <section class="card-hero !p-6 !text-left sm:!p-8 mt-6" appRevelar aria-labelledby="h-accion">
+              <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+                <div class="orbe absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#5B7065]/25 blur-3xl"></div>
+              </div>
+              <div class="relative grid gap-5 md:grid-cols-[1fr_1fr]">
+                <div>
+                  <h2 id="h-accion" class="font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">Acción elegida</h2>
+                  <p class="mt-2 font-display text-3xl font-semibold leading-tight text-white sm:text-4xl">{{ p.accion.etiqueta }}</p>
+                  <p class="mt-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs text-white">
+                    <span class="h-2 w-2 rounded-full" [class]="p.accion.via === 'planificada' ? 'bg-emerald-400' : p.accion.via === 'reflejo' ? 'bg-amber-400' : 'bg-pink-400'"></span>
+                    Vía: {{ via(p.accion.via) }}</p>
+                  @if (p.meta) { <p class="mt-3 text-sm text-white/70">Meta activa: {{ metaEtiqueta(p) }}</p> }
+                </div>
+                <div class="rounded-xl border border-white/10 bg-white/5 p-4">
+                  <p class="mb-2 font-mono text-[10px] uppercase tracking-[0.14em] text-white/50">Pasos de la función motora</p>
+                  <ol class="grid gap-1.5 text-[13px] text-white/90">
+                    @for (d of pasosMotores(p); track $index) {
+                      <li class="flex gap-2"><span class="font-mono text-[11px] text-white/50">{{ $index + 1 }}.</span><span>{{ limpiar(d) }}</span></li>
+                    }
+                  </ol>
+                </div>
+              </div>
+            </section>
+
+            <!-- 7. Refuerzo -->
+            <section class="panel mt-6" appRevelar aria-labelledby="h-refuerzo">
+              <h2 id="h-refuerzo" class="seccion">Refuerzo · el resultado vuelve al marcador</h2>
+              <app-refuerzo [paso]="p" [escenario]="escenario()" />
+            </section>
+          }
+        </app-estado>
+
+        <!-- 8. Memoria del robot -->
+        <section class="panel mt-6" appRevelar aria-labelledby="h-memoria">
+          <h2 id="h-memoria" class="seccion">Memoria del robot</h2>
+          <app-memoria-robot [ventana]="datos.modelo.value()?.parametros?.memoria_trabajo ?? 7" />
+        </section>
+      </div>
+    </div>
+
+    <!-- 9. Entrenamiento -->
+    <section class="panel mt-6" appRevelar aria-labelledby="h-entrenar">
+      <h2 id="h-entrenar" class="seccion">Entrenar con una persona simulada</h2>
+      <p class="mb-4 max-w-3xl text-sm text-tenue">En lugar de registrar cada toma a mano, una persona simulada responde cientos de veces y el robot ajusta su marcador con la misma
+        regla de refuerzo. El trabajo corre en un worker de Celery y aquí se dibuja su curva.</p>
+      <app-entrenamiento [modelo]="datos.modelo.value() ?? null" />
+    </section>
+  `,
+})
+export class SimuladorPagina {
+  protected readonly datos = inject(Datos);
+  private readonly http = inject(HttpClient);
+  private readonly almacen = inject(MemoriaDelRobot);
+  private temporizador: ReturnType<typeof setTimeout> | undefined;
+  private sub?: Subscription;
+
+  protected readonly limpiar = limpiar;
+  protected readonly escenario = signal<Escenario>({ ...ESCENARIO_INICIAL });
+  protected readonly paso = signal<PasoSimulador | null>(null);
+  protected readonly calculando = signal(false);
+  protected readonly error = signal<{ message: string } | null>(null);
+
+  constructor() {
+    // Cada cambio de escenario o de memoria recalcula, con un pequeño antirrebote
+    effect(() => {
+      const e = this.escenario();
+      const m = this.almacen.memoria();
+      clearTimeout(this.temporizador);
+      this.temporizador = setTimeout(() => untracked(() => this.pedir(e, m)), ANTIRREBOTE_MS);
+    });
+    inject(DestroyRef).onDestroy(() => {
+      clearTimeout(this.temporizador);
+      this.sub?.unsubscribe();
+    });
+  }
+
+  protected calcular() {
+    this.pedir(this.escenario(), this.almacen.memoria());
+  }
+
+  private pedir(escenario: Escenario, memoria: MemoriaRobot) {
+    this.sub?.unsubscribe();
+    this.calculando.set(true);
+    this.sub = this.http.post<PasoSimulador>('/api/simulador/paso', { escenario, memoria }).subscribe({
+      next: (p) => {
+        this.paso.set(p);
+        this.error.set(null);
+        this.calculando.set(false);
+      },
+      error: (e) => {
+        this.calculando.set(false);
+        this.error.set({ message: e?.status === 429 ? 'Demasiados cálculos seguidos: espera un momento.'
+          : e?.status === 413 ? 'La memoria del robot ya es demasiado grande para enviarla: usa «Olvidar lo aprendido».'
+          : e?.status === 0 ? 'El servidor no responde. Revisa tu conexión.' : (e?.error?.detail && typeof e.error.detail === 'string' ? e.error.detail : 'No se pudo calcular el escenario.') });
+      },
+    });
+  }
+
+  protected via(v: string) {
+    return v === 'planificada' ? 'planificada (la elige el planificador con la meta del momento)' : v === 'reflejo' ? 'reflejo de paro (sensor → motor)' : 'atajo de malestar (emoción → aviso)';
+  }
+  protected metaEtiqueta(p: PasoSimulador) {
+    return p.metas.find((m) => m.meta === p.meta)?.etiqueta ?? p.meta;
+  }
+  protected pasosMotores(p: PasoSimulador) {
+    return p.pasos.find((x) => x.etapa === 'motora')?.detalle ?? [];
+  }
+  protected resumenVoz() {
+    const p = this.paso();
+    return p ? `Acción elegida: ${p.accion.etiqueta}. Vía ${p.accion.via.replace('_', ' ')}.` : '';
+  }
+}

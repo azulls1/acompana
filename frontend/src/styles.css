@@ -1,0 +1,150 @@
+@import "tailwindcss";
+/* Forest Design System (kit de diseño de iAgentek) */
+@import "./forest/forest.css";
+
+/* ═══════════════════════════════════════════════════════════
+   Tokens de la app mapeados a la paleta Forest.
+   Reglas heredadas del Forest DS: solo modo claro, fondo #F7F8F7,
+   primario forest #04202C, Sora (títulos) · DM Sans (texto) · JetBrains Mono (datos).
+   ═══════════════════════════════════════════════════════════ */
+@theme {
+  --color-fondo: #F7F8F7;
+  --color-panel: #FFFFFF;
+  --color-borde: #DFE4E0;
+  --color-texto: #04202C;
+  --color-tenue: #5B7065;
+  --color-acento: #04202C;
+  --color-acento-suave: #EFF2F0;
+  --color-bien: #059669;
+  --color-bien-suave: #ECFDF5;
+  --color-mal: #DC2626;
+  --color-mal-suave: #FEF2F2;
+  --color-aviso: #D97706;
+  --color-aviso-suave: #FFFBEB;
+  /* Un color por función cognitiva (el mismo en el canal, la pizarra y los diagramas) */
+  --color-percep: #0E7490;
+  --color-percep-suave: #ECFEFF;
+  --color-memo: #6D28D9;
+  --color-memo-suave: #F5F3FF;
+  --color-emo: #BE185D;
+  --color-emo-suave: #FDF2F8;
+  --color-selec: #3730A3;
+  --color-selec-suave: #EEF2FF;
+  --color-moto: #B45309;
+  --color-moto-suave: #FFFBEB;
+  --color-homeo: #047857;
+  --color-homeo-suave: #ECFDF5;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Sora", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer components {
+  .panel {
+    @apply min-w-0 rounded-xl border bg-panel p-5;
+    border-color: var(--color-border-subtle);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03), 0 4px 12px -2px rgba(0,0,0,0.04);
+    transition: box-shadow 0.25s var(--ease-apple);
+  }
+  .panel:hover { box-shadow: 0 1px 2px rgba(0,0,0,0.03), 0 8px 20px -4px rgba(4,32,44,0.1); }
+  .titulo { @apply font-display text-2xl font-semibold tracking-tight text-forest; }
+  .subtitulo { @apply text-sm text-tenue; }
+  .seccion { @apply mb-3 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-moss; }
+  .etiqueta { @apply inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium; }
+  .tabla { @apply w-full text-sm; }
+  .tabla th { @apply border-b border-borde px-3 py-2 text-left font-mono text-[11px] font-medium uppercase tracking-wider text-tenue; }
+  .tabla td { @apply border-b border-borde/60 px-3 py-2 align-top; }
+  .boton {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-forest px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50;
+    transition: all 150ms var(--ease-apple);
+  }
+  .boton:hover:not(:disabled) { background-color: #1A3036; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(4,32,44,0.25); }
+  .boton:focus-visible { outline: none; box-shadow: 0 0 0 2px #F7F8F7, 0 0 0 4px #04202C; }
+  .campo {
+    @apply w-full rounded-lg border border-borde bg-white px-3 py-2 text-sm text-forest outline-none placeholder:text-moss;
+    transition: all 150ms var(--ease-apple);
+  }
+  .campo:focus { border-color: #04202C; box-shadow: 0 0 0 2px rgba(4,32,44,0.15); }
+}
+
+code, .mono { font-family: var(--font-mono); font-size: .85em; }
+h1, h2, h3 { font-family: var(--font-display); }
+
+/* ─── Movimiento ─── */
+/* Cada página entra con un desplazamiento suave; las cuadrículas marcadas aparecen escalonadas. */
+router-outlet + * { display: block; }
+.stagger-children > * { animation: fadeInUp var(--duration-slow) var(--ease-apple) backwards; }
+.stagger-children > *:nth-child(n+9) { animation-delay: 540ms; }
+@keyframes flotar { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(18px, -14px); } }
+.orbe { animation: flotar 12s ease-in-out infinite; }
+.orbe--lento { animation-duration: 18s; animation-direction: reverse; }
+@keyframes aparecerToken { from { opacity: 0; transform: translateY(6px) scale(.9); } to { opacity: 1; transform: none; } }
+.token-entra { animation: aparecerToken 280ms var(--ease-spring) backwards; }
+/* ─── Transición entre páginas (View Transitions) ─── */
+::view-transition-old(root) { animation: 220ms var(--ease-apple) both salirPagina; }
+::view-transition-new(root) { animation: 420ms var(--ease-apple) 60ms both entrarPagina; }
+@keyframes salirPagina { to { opacity: 0; transform: translateY(-8px) scale(.995); filter: blur(2px); } }
+@keyframes entrarPagina { from { opacity: 0; transform: translateY(14px); filter: blur(3px); } }
+
+/* ─── Aparición al hacer scroll ─── */
+.revelar { opacity: 0; transform: translateY(22px); transition: opacity 700ms var(--ease-apple), transform 700ms var(--ease-apple); }
+.revelar--visible { opacity: 1; transform: none; }
+
+/* ─── Trazos que se dibujan (gráficas) ─── */
+.trazo { stroke-dasharray: 1; stroke-dashoffset: 1; animation: dibujar 1.4s var(--ease-apple) forwards; }
+.trazo--2 { animation-delay: .35s; }
+.trazo--3 { animation-delay: .7s; }
+@keyframes dibujar { to { stroke-dashoffset: 0; } }
+.punto-pop { transform-box: fill-box; transform-origin: center; animation: pop 420ms var(--ease-spring) backwards; }
+@keyframes pop { from { transform: scale(0); } }
+.banda-entra { animation: fadeIn 900ms var(--ease-apple) .5s backwards; }
+.barra-crece { transform-origin: bottom; animation: crecer 800ms var(--ease-spring) backwards; }
+@keyframes crecer { from { transform: scaleY(0); } }
+
+/* ─── Detalles juguetones ─── */
+@keyframes ondear { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+.ondea:hover { animation: ondear 600ms ease-in-out; }
+@keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.latido { animation: latido 2.4s ease-in-out infinite; }
+@keyframes brillo { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+.brillo { background-image: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); background-size: 200% 100%; animation: brillo 3.5s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .revelar { opacity: 1; transform: none; }
+  .trazo { stroke-dasharray: none; stroke-dashoffset: 0; }
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
+
+/* Anillo de cumplimiento y barras de ocupación que se llenan */
+.anillo-llena { stroke-dashoffset: 100; animation: llenarAnillo 1.3s var(--ease-apple) .2s forwards; }
+@keyframes llenarAnillo { to { stroke-dashoffset: 0; } }
+.barra-ancho { transform-origin: left; animation: anchoCrece 1s var(--ease-apple) .3s backwards; }
+@keyframes anchoCrece { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .anillo-llena { stroke-dashoffset: 0; } }
+
+
+/* ═══ Acompaña ═══ */
+/* Conectores del canal cognitivo: la línea «fluye» cuando el camino está activo */
+@keyframes fluir { to { stroke-dashoffset: -24; } }
+.flujo-activo { stroke-dasharray: 6 6; animation: fluir 900ms linear infinite; }
+.flujo-inactivo { stroke-dasharray: 3 5; }
+@keyframes encender { from { opacity: .35; transform: scale(.96); } to { opacity: 1; transform: none; } }
+.nodo-enciende { animation: encender 420ms var(--ease-spring) backwards; }
+@keyframes pulsoNodo { 0%, 18%, 100% { filter: none; } 8% { filter: drop-shadow(0 0 6px rgba(4,32,44,.45)); } }
+.nodo-pulso { animation: pulsoNodo 6s ease-in-out infinite; }
+.en-pausa .nodo-pulso, .en-pausa .flujo-activo { animation-play-state: paused; }
+/* Barras que crecen desde el eje y cambian suave al recalcular */
+.barra-valor { transition: left 600ms var(--ease-apple), width 600ms var(--ease-apple), background-color 300ms; }
+.barra-ancho-suave { transition: width 500ms var(--ease-apple), background-color 300ms; }
+.rayado { background-image: repeating-linear-gradient(135deg, rgba(4,32,44,.10) 0 4px, transparent 4px 9px); }
+/* Control deslizante con el estilo Forest */
+input[type='range'].deslizador { width: 100%; height: 1.5rem; background: transparent; accent-color: #04202C; cursor: pointer; }
+input[type='range'].deslizador:focus-visible { outline: 2px solid #04202C; outline-offset: 2px; border-radius: 6px; }
+/* Foco visible en botones y enlaces propios */
+.foco:focus-visible { outline: 2px solid #04202C; outline-offset: 2px; }
+.sangria-francesa { padding-left: 2rem; text-indent: -2rem; }
+@media (prefers-reduced-motion: reduce) {
+  .flujo-activo { animation: none; }
+  .nodo-pulso { animation: none; }
+}
+.stagger-item { animation: fadeInUp var(--duration-slow) var(--ease-apple) backwards; }

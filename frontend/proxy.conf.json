@@ -1,0 +1,3 @@
+{
+  "/api": { "target": "https://acompana.iagentek.com.mx", "secure": true, "changeOrigin": true }
+}
