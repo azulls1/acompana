@@ -1,6 +1,7 @@
 """Tareas de Celery."""
 import hashlib
 import logging
+import os
 import time
 import zipfile
 from datetime import datetime
@@ -11,6 +12,7 @@ from .config import config
 
 log = logging.getLogger("acompana.tareas")
 PAQUETES_CONSERVADOS = 3
+GRACIA_HUERFANOS = 600  # s: un ZIP sin registro más joven que esto puede estar a punto de registrarse
 
 
 @celery.task(name="acompana.entrenar_marcador")
@@ -40,12 +42,19 @@ def generar_entregable(paquete_id: str) -> dict:
         cfg.dir_paquetes.mkdir(parents=True, exist_ok=True)
         nombre = f"Acompana_Actividad2_Equipo2073F_{datetime.now():%Y%m%d-%H%M%S}_{paquete_id[:8]}.zip"
         destino = cfg.dir_paquetes / nombre
-        with zipfile.ZipFile(destino, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
-            for a in archivos:
-                z.write(cfg.dir_entregables / a["ruta"], arcname=f"Acompana_Actividad2/{a['ruta']}")
-            z.writestr("Acompana_Actividad2/MANIFIESTO_SHA256.txt",
-                       "".join(f"{a['sha256']}  {a['ruta']}\n" for a in archivos))
-        sha = hashlib.sha256(destino.read_bytes()).hexdigest()
+        # Se escribe en «*.zip.part» y solo al terminar se publica con os.replace (atómico en el mismo volumen): nadie
+        # ve ni purga un ZIP a medias, y la purga ignora los «.part».
+        parcial = destino.with_name(destino.name + ".part")
+        try:
+            with zipfile.ZipFile(parcial, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+                for a in archivos:
+                    z.write(cfg.dir_entregables / a["ruta"], arcname=f"Acompana_Actividad2/{a['ruta']}")
+                z.writestr("Acompana_Actividad2/MANIFIESTO_SHA256.txt",
+                           "".join(f"{a['sha256']}  {a['ruta']}\n" for a in archivos))
+            sha = hashlib.sha256(parcial.read_bytes()).hexdigest()
+            os.replace(parcial, destino)
+        finally:
+            parcial.unlink(missing_ok=True)
         consultas.completar_paquete(paquete_id, nombre, len(archivos) + 1, destino.stat().st_size, sha)
         _purgar(cfg.dir_paquetes)
         return {"archivo": nombre, "sha256": sha}
@@ -56,9 +65,11 @@ def generar_entregable(paquete_id: str) -> dict:
 
 
 def _purgar(carpeta) -> None:
-    """Conserva solo los últimos paquetes: borra registros viejos y cualquier ZIP que ya no esté registrado."""
+    """Conserva solo los últimos paquetes: borra registros viejos y cualquier ZIP que ya no esté registrado.
+    Los «*.zip.part» (ZIP en escritura de otro worker) no se tocan, y un ZIP recién publicado que aún no tiene su
+    registro tampoco: solo se borran los huérfanos con más de GRACIA_HUERFANOS segundos."""
     consultas.purgar_paquetes(PAQUETES_CONSERVADOS)
     vigentes = {p["archivo"] for p in consultas.paquetes_recientes(PAQUETES_CONSERVADOS + 5) if p.get("archivo")}
-    for f in carpeta.glob("*.zip"):
-        if f.name not in vigentes:
+    for f in carpeta.glob("*.zip"):  # el patrón no incluye «*.zip.part»
+        if f.name not in vigentes and time.time() - f.stat().st_mtime > GRACIA_HUERFANOS:
             f.unlink(missing_ok=True)

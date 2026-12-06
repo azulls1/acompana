@@ -52,6 +52,13 @@ create table if not exists public."Acompana_paquetes" (
     completado_en  timestamptz
 );
 
+-- Un solo paquete pendiente a la vez: la reserva es atómica (INSERT ... ON CONFLICT DO NOTHING) y no depende de
+-- consultar y luego insertar. Si una instalación vieja tiene varios pendientes, se cierran todos menos el más reciente.
+update public."Acompana_paquetes" set estado = 'error', error = 'Reemplazado: solo puede haber un paquete pendiente', completado_en = now()
+ where estado = 'pendiente'
+   and id <> (select id from public."Acompana_paquetes" where estado = 'pendiente' order by creado_en desc limit 1);
+create unique index if not exists "Acompana_paquetes_un_pendiente" on public."Acompana_paquetes" ((true)) where estado = 'pendiente';
+
 -- Seguridad en la MISMA transacción que crea las tablas: Supabase abre las tablas nuevas de public a anon y
 -- authenticated, así que no puede haber un instante (ni una falla posterior) en que queden con esos privilegios.
 -- Sin políticas ni permisos para acompana_app aquí: lo concede 002_seguridad.sql (que reaplica todo esto).

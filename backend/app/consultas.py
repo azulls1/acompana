@@ -53,6 +53,23 @@ def crear_paquete() -> dict:
     return uno('insert into "Acompana_paquetes" default values returning id::text, estado')
 
 
+def reservar_paquete() -> tuple[dict, bool]:
+    """Reserva ATÓMICAMENTE el único paquete pendiente. Devuelve (paquete, nuevo): si otra solicitud ya lo reservó
+    (índice único parcial «Acompana_paquetes_un_pendiente»), devuelve el de esa solicitud con nuevo=False.
+    Consultar y luego insertar dejaba una ventana en la que dos solicitudes creaban dos ZIP a la vez."""
+    # Un pendiente que nadie terminó (worker caído) deja de bloquear pasados dos minutos
+    uno('''update "Acompana_paquetes" set estado = 'error', error = 'Se agotó el tiempo de espera del paquete.',
+           completado_en = now() where estado = 'pendiente' and creado_en <= now() - interval '2 minutes' returning id''')
+    for _ in range(3):
+        nuevo = uno('insert into "Acompana_paquetes" default values on conflict do nothing returning id::text, estado')
+        if nuevo:
+            return nuevo, True
+        en_curso = paquete_en_curso()  # lo reservó otra solicitud; si ya terminó entre una consulta y otra, se reintenta
+        if en_curso:
+            return en_curso, False
+    raise RuntimeError("no se pudo reservar el paquete")
+
+
 def asignar_tarea_paquete(pid: str, task_id: str) -> None:
     uno('update "Acompana_paquetes" set task_id = %s where id = %s returning id', (task_id, pid))
 

@@ -254,16 +254,16 @@ def entregable_archivo(ruta: str, ver: bool = False):
 def entregables_generar():
     from .tareas import generar_entregable
 
-    # Si ya se está generando uno, o el último sigue vigente (posterior al catálogo desplegado), se reutiliza
-    en_curso = consultas.paquete_en_curso()
-    if en_curso:
-        return {"paquete_id": en_curso["id"], "reutilizado": True}
+    # Si el último sigue vigente (posterior al catálogo desplegado), se reutiliza
     ultimo = consultas.ultimo_paquete()
     if ultimo and (config().dir_paquetes / ultimo["archivo"]).is_file() and \
             ultimo["completado_en"].timestamp() > _version_catalogo():
         return {"paquete_id": ultimo["id"], "reutilizado": True}
 
-    p = consultas.crear_paquete()
+    # La reserva es atómica: si ya se está generando uno (otra solicitud, otro worker), se reutiliza ese
+    p, nuevo = consultas.reservar_paquete()
+    if not nuevo:
+        return {"paquete_id": p["id"], "reutilizado": True}
     try:
         r = generar_entregable.apply_async(args=[p["id"]], task_id=p["id"])
     except Exception as e:
