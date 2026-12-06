@@ -389,31 +389,37 @@ La 404 y el 50x también llevan `X-Robots-Tag: noindex`.
 
 ### 10.9 Accesibilidad: WCAG 2.2 AA
 
-Evidencia reproducible. Todo lo automático corre en `bash scripts/verificar.sh`; el recorrido con navegador, en `--e2e`.
+Evidencia reproducible. «Automática» corre en `bash scripts/verificar.sh` (pruebas) o en `bash scripts/verificar.sh --e2e`
+(recorrido con navegador sin ventana, `scripts/e2e.mjs`); «manual» es una revisión de las plantillas hecha el 6-dic-2026 sin
+herramienta que la repita. Registro de la corrida que cierra la tarea T058: `specs/001-acompana/checklists/accesibilidad-2026-12-06.md`.
 
 | Criterio | Cómo se cumple | Evidencia |
 |---|---|---|
-| 1.1.1 Contenido no textual | Figuras con `alt`; esquemas con `role="img"`, `<title>` y `<desc>`; la gráfica de entrenamiento ofrece su tabla de datos | `componentes/*`, recorrido e2e |
-| 1.3.1 Información y relaciones | Encabezados jerárquicos, `<th scope>`, regiones con `aria-labelledby`, listas semánticas | Revisión de plantillas |
-| 1.4.1 Uso del color | Etapas, acciones y estados llevan texto o icono además del color (10.3) | Revisión de plantillas |
-| 1.4.3 Contraste (mínimo) | Todas las parejas en uso, ≥ 4,5:1 (10.2) | `backend/tests/test_diseno.py` |
-| 1.4.4 Cambio de tamaño del texto | Tamaños en `rem`; sin altura fija en el texto | Guardián de estilo |
-| 1.4.10 Reflujo | Usable desde 360 px, sin desplazamiento horizontal de la página | Recorrido e2e a 360 px |
-| 1.4.11 Contraste no textual | Foco, flechas e indicadores ≥ 3:1 (10.2) | `test_diseno.py` |
-| 1.4.12 Espaciado del texto | Sin alturas fijas en contenedores de texto | Revisión de plantillas |
-| 2.1.1 Teclado | Todo es alcanzable con Tab; el menú, los segmentos y los deslizadores son controles nativos | Recorrido e2e |
-| 2.2.2 Pausar, detener, ocultar | Los esquemas animados tienen botón «Pausar animación» | `esquema-unificado.ts` |
-| 2.3.3 / movimiento | `prefers-reduced-motion: reduce` apaga las animaciones | `styles.css` |
-| 2.4.1 Saltar bloques | Enlace «Saltar al contenido» | `app.html` |
-| 2.4.2 Título de la página | Un título por ruta, incluida la 404 | `app.routes.ts` |
-| 2.4.7 Foco visible y 2.4.11 Foco no oculto | Anillo de 3 px con separación; la barra lateral fija no tapa el foco | `styles.css`, recorrido e2e |
-| 2.5.8 Tamaño del objetivo (mínimo) | Botones y segmentos de al menos 24 × 24 px (paginación 32 px) | Revisión de plantillas |
-| 3.1.1 Idioma | `lang="es-MX"` | `index.html` |
-| 3.3.1 / 4.1.3 Mensajes de estado | Errores con `role="alert"`; avances con `aria-live="polite"` | `componentes/estado.ts`, `simulador.ts` |
-| 4.1.2 Nombre, función, valor | `aria-current`, `aria-pressed`, `aria-expanded` en los controles que lo requieren | Revisión de plantillas |
+| 1.1.1 Contenido no textual | Figuras con `alt`; esquemas con `role="img"`, `<title>` y `<desc>`; la gráfica de entrenamiento ofrece su tabla de datos | Automática (e2e: abre la tabla de datos); resto, manual |
+| 1.3.1 Información y relaciones | Encabezados jerárquicos, `<th scope>`, regiones con `aria-labelledby`, listas semánticas | Manual |
+| 1.4.1 Uso del color | Etapas, acciones y estados llevan texto o icono además del color (10.3) | Manual |
+| 1.4.3 Contraste (mínimo) | Todas las parejas en uso, ≥ 4,5:1 (10.2) | Automática: `backend/tests/test_diseno.py` |
+| 1.4.4 Cambio de tamaño del texto | Sin pérdida de contenido ni desplazamiento horizontal a 640 px de ancho, que equivale al 200 % de zoom sobre 1280 px | Automática: e2e |
+| 1.4.10 Reflujo | Sin desplazamiento horizontal de la página a 360, 640, 768 y 1440 px en las 14 rutas | Automática: e2e |
+| 1.4.11 Contraste no textual | Foco, flechas e indicadores ≥ 3:1 (10.2) | Automática: `test_diseno.py` |
+| 2.1.1 Teclado | En las 14 rutas, 40 pulsaciones de Tab recorren al menos 5 controles, todos dentro de la pantalla; el menú, los segmentos y los deslizadores son controles nativos | Automática: e2e |
+| 2.2.2 Pausar, detener, ocultar | Los esquemas animados tienen el botón «Pausar animación» | Manual |
+| 2.3.3 Animación por interacción | `prefers-reduced-motion: reduce` apaga las animaciones: ninguna animación infinita corre en `/unificado` ni `/simulador` | Automática: e2e |
+| 2.4.1 Saltar bloques | El primer Tab llega a «Saltar al contenido» | Automática: e2e |
+| 2.4.2 Título de la página | Un título por ruta, incluida la 404 | Automática: e2e (14 rutas) |
+| 2.4.7 Foco visible | Anillo de 3 px con 2 px de separación, en blanco sobre fondo oscuro; cada elemento enfocado en el recorrido lo muestra | Automática: e2e |
+| 2.4.11 Foco no oculto (mínimo) | `scroll-padding-top` evita que la barra fija tape lo enfocado; ningún foco cae fuera de la pantalla | Automática (fuera de pantalla); resto, manual |
+| 2.5.8 Tamaño del objetivo (mínimo) | Botones y segmentos de la barra y del simulador de al menos 24 × 24 px | Automática: e2e |
+| 3.1.1 Idioma de la página | `lang="es-MX"` | Manual |
+| 4.1.3 Mensajes de estado | Errores con `role="alert"`, avances y recálculos con `role="status"` o `aria-live="polite"` | Automática: e2e comprueba el `role="alert"` del error |
 
-Alcance honesto: el contraste está calculado para las parejas de color que usa el portal (incluido el kit en lo que el portal
-consume). No se ha hecho una auditoría con lector de pantalla real; queda como mejora.
+Excepciones y límites conocidos, sin ocultar:
+
+- Las **figuras isométricas incrustadas** (`docs/figuras/anatomia-*`, dentro de un `iframe`) son documentos aparte: el foco entra en
+  ellas y su anillo lo pinta su propia hoja de estilo, de 1 a 2 px. No cumplen el anillo de 3 px de este portal; se corrigen en la
+  herramienta que las genera y se regeneran, no a mano. Cada figura se ofrece además como PNG y SVG.
+- El contraste está calculado para las parejas de color que usa el portal (incluido el kit en lo que el portal consume).
+- No se ha hecho una auditoría con lector de pantalla real (NVDA, VoiceOver); queda como mejora.
 
 ## 11. Cómo se construyó (metodología)
 

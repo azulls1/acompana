@@ -101,8 +101,8 @@ try {
     await pagina.waitForURL('**/resumen');
   });
 
-  await paso('sin desplazamiento horizontal a 360 px y a 640 px (equivale a 200 % de zoom) en las 14 rutas', async () => {
-    for (const ancho of [360, 640]) {
+  await paso('sin desplazamiento horizontal a 360, 640 (200 % de zoom), 768 y 1440 px en las 14 rutas', async () => {
+    for (const ancho of [360, 640, 768, 1440]) {
       await pagina.setViewportSize({ width: ancho, height: 800 });
       for (const r of RUTAS) {
         await pagina.goto(`${BASE}/${r}`);
@@ -124,6 +124,46 @@ try {
     await pagina.keyboard.press('Tab');
     const ancho = await pagina.evaluate(() => getComputedStyle(document.activeElement).outlineWidth);
     afirma(ancho === '3px', `el anillo de foco mide ${ancho}`);
+  });
+
+  await paso('teclado: en las 14 rutas cada elemento que recibe foco muestra un anillo de 3 px y nada queda atrapado', async () => {
+    for (const r of RUTAS) {
+      await pagina.goto(`${BASE}/${r}`);
+      await pagina.waitForSelector('h1');
+      const vistos = new Set();
+      for (let i = 0; i < 40; i++) {
+        await pagina.keyboard.press('Tab');
+        const info = await pagina.evaluate(() => {
+          const e = document.activeElement;
+          if (!e || e === document.body) return null;
+          const c = getComputedStyle(e);
+          const r = e.getBoundingClientRect();
+          // controles nativos ocultos (radio visualmente oculto): su tarjeta contenedora lleva el anillo
+          const oculto = e.matches('input[type="radio"], input[type="checkbox"]') && e.closest('label')?.matches(':has(:focus-visible)');
+          const tarjeta = oculto ? getComputedStyle(e.closest('label')) : c;
+          return { id: `${e.tagName}:${(e.textContent || e.getAttribute('aria-label') || e.id || '').trim().slice(0, 24)}`, ancho: tarjeta.outlineWidth, estilo: tarjeta.outlineStyle,
+                   tapado: r.width > 0 && r.height > 0 && (r.bottom < 0 || r.top > innerHeight) };
+        });
+        if (!info) break;
+        // Las figuras isométricas incrustadas son documentos aparte (docs/figuras): el foco entra en ellas y su anillo lo pinta su
+        // propia hoja de estilo (1-2 px hoy). Se registra como excepción conocida en docs/DISENO.md, no se mide aquí.
+        if (info.id.startsWith('IFRAME:')) continue;
+        afirma(info.estilo !== 'none' && info.ancho === '3px', `${r}: «${info.id}» recibe foco con outline ${info.estilo} ${info.ancho}`);
+        afirma(!info.tapado, `${r}: «${info.id}» recibe foco fuera de la pantalla`);
+        vistos.add(info.id);
+      }
+      afirma(vistos.size >= 5, `${r}: solo ${vistos.size} elementos alcanzables con Tab`);
+    }
+  });
+
+  await paso('movimiento reducido: ninguna animación infinita corre en /unificado ni /simulador', async () => {
+    for (const r of ['unificado', 'simulador']) {
+      await pagina.goto(`${BASE}/${r}`);
+      await pagina.waitForSelector('h1');
+      await pagina.waitForTimeout(500);
+      const infinitas = await pagina.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.getComputedTiming().iterations === Infinity).length);
+      afirma(infinitas === 0, `${r}: ${infinitas} animación(es) infinita(s) en marcha`);
+    }
   });
 
   await paso('objetivos táctiles: botones y enlaces de la barra y del simulador de al menos 24 × 24 px', async () => {
