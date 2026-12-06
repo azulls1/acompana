@@ -1,10 +1,16 @@
 <!--
 Sync Impact Report
-- Versión: (plantilla de la integración de Spec Kit) → 1.0.0 — ratificación inicial para el portal Acompaña · Robot bioinspirado
+- Versión: (plantilla de la integración de Spec Kit) → 1.0.0 → 1.1.0 — ratificación inicial para el portal Acompaña · Robot bioinspirado
 - Principios añadidos: I–IX (todos nuevos)
 - Secciones añadidas: «Dos capas: la propuesta y el portal», «Restricciones técnicas», «Flujo de trabajo», «Gobernanza»
 - Plantillas revisadas: plan-template.md (Constitution Check usa I–IX) · spec-template.md · tasks-template.md: revisadas
 - Dominio previsto: `acompana.iagentek.com.mx` (el DNS aún no existe; el despliegue queda pendiente, ver principio IX)
+
+Enmienda 1.1.0 (6-dic-2026)
+- Principio IX redactado de nuevo: el portal está desplegado en https://acompana.iagentek.com.mx desde el 6-dic-2026.
+- Principio V: WCAG 2.2 AA, foco de 3 px y un maestro de estilos con guardián (`docs/DISENO.md`).
+- Principio VIII: la puerta de pruebas es `bash scripts/verificar.sh`, la misma que corre el CI.
+- Se enlazan `AGENTS.md` (instrucciones de trabajo) y `PRODUCT.md` (ficha de producto).
 -->
 
 # Constitución de Acompaña · Robot bioinspirado
@@ -16,7 +22,8 @@ un prototipo de IA bioinspirado, Acompaña, un robot doméstico que ayuda a una 
 medicamentos. Cuatro funciones cognitivas, cada una con su modelo de la neurociencia o la psicología: Percepción
 (Marr; Ellis y Young), Motora (control motor jerárquico con reflejo), Memoria (Atkinson y Shiffrin; Baddeley) y
 Emoción (marcador somático de Damasio), unidas por una memoria de trabajo que hace de pizarra común. Documento de
-diseño de referencia: `docs/DISENO.md`.
+diseño de referencia: `docs/DISENO.md`. Instrucciones de trabajo: `AGENTS.md`. Ficha de producto: `PRODUCT.md`
+(detalle en `_bmad-output/planning-artifacts/product-brief.md`). Restauración de las herramientas: `docs/METODO.md`.
 
 ## Dos capas: la propuesta y el portal (regla de lectura)
 
@@ -90,8 +97,9 @@ portal.
 
 ### V. Accesibilidad y movimiento reducido
 
-- Identidad Forest DS (paleta y tipografías de `docs/DISENO.md`), modo claro, sobre Angular 22 y Tailwind 4.
-- WCAG 2.1 AA: contraste ≥ 4.5:1 en texto, foco visible, navegación por teclado, `lang="es-MX"`, enlace «Saltar al
+- Identidad Forest DS (fichas de `docs/DISENO.md`, centralizadas en `frontend/src/styles.css`, que el guardián
+  `frontend/herramientas/revisa-estilo-global.mjs` protege), modo claro, sobre Angular 22 y Tailwind 4.
+- WCAG 2.2 AA: contraste ≥ 4.5:1 en texto, foco visible de 3 px, navegación por teclado, `lang="es-MX"`, enlace «Saltar al
   contenido», tablas con encabezados y toda figura con descripción textual (`alt` en las cinco figuras, `role="img"`
   y resumen en los esquemas del simulador).
 - Cada vista tiene estados de carga, vacío y error con reintento (`componentes/estado.ts`). Usable desde 360 px.
@@ -116,23 +124,23 @@ portal.
 - Cada capacidad nueva pasa por Spec Kit (`/speckit-specify → clarify → plan → tasks → analyze → implement`) y queda
   registrada en BMad (`_bmad-output/planning-artifacts/`); un arreglo trivial se confirma directo, con su prueba.
 - Antes de confirmar un cambio de código corren las pruebas del backend (`backend/tests`, sin base de datos) y, si se
-  tocó el frontend, `ng build` sin errores. Una prueba en rojo bloquea el cambio; «pendiente de pruebas» no es un
+  tocó el frontend, `ng build` sin errores; el comando único es `bash scripts/verificar.sh`, el mismo que el CI. Una prueba en rojo bloquea el cambio; «pendiente de pruebas» no es un
   estado de cierre.
 - Un cambio de contrato (ruta, campo, vocabulario, cabecera) actualiza `specs/001-acompana/contracts/api.md` y a los
   consumidores en el mismo lote, con una prueba de contrato.
 - Cada tarea cerrada se marca en `tasks.md` solo si su archivo existe en el repositorio; lo que falta queda sin marcar y
   rotulado como pendiente.
 
-### IX. Despliegue con dominio y por otra persona
+### IX. Despliegue reproducible y verificado en vivo
 
-- El portal **no está desplegado**: el dominio `acompana.iagentek.com.mx` aún no tiene DNS. Ningún documento del
-  repositorio puede describir un despliegue como hecho mientras no lo haya.
-- El despliegue lo hará otra persona con acceso al VPS, solo cuando exista el DNS, usando `deploy/deploy.sh` (única vía
-  de despliegue). Las imágenes se etiquetan con el **sha corto del commit** (sufijo `-dirty` si hay cambios sin
-  confirmar en `backend`, `frontend`, `deploy`, `db` o `docs`); el stack nunca usa `:latest`.
+- El portal está **desplegado** en https://acompana.iagentek.com.mx (VPS iaGentek) desde el 6-dic-2026. Un documento solo
+  describe como hecho lo que se comprobó contra lo servido (`/api/health` en 200, cabeceras y contenido).
+- La única vía de despliegue es `deploy/deploy.sh`. Las imágenes se etiquetan con el **sha corto del commit** (sufijo `-dirty`
+  si hay cambios sin confirmar en `backend`, `frontend`, `deploy`, `db` o `docs`); el stack nunca usa `:latest`.
 - `deploy.sh` regenera semilla y entregables, migra, construye, crea el secreto si falta, despliega, fuerza la imagen
   nueva y verifica réplicas, imágenes, contenedores, portada HTTPS y `/api/health`. Migraciones SQL numeradas e
   idempotentes en `db/migraciones/`; `002_seguridad.sql` se reaplica al final de cada despliegue.
+- Redis conserva sus datos (AOF cada segundo) y no expulsa claves (`noeviction`): una cola llena rechaza, no pierde trabajos.
 
 ## Restricciones técnicas
 
@@ -151,7 +159,7 @@ equipo.
    Spec Kit por id; no repite requisitos. El estado vive en `_bmad-output/implementation-artifacts/sprint-status.yaml`.
 3. Cada tarea cerrada se marca en `tasks.md` y su historia en `sprint-status.yaml`.
 4. Antes de confirmar: pruebas del backend en verde y, si cambió el frontend, `ng build` sin errores. Antes de
-   desplegar (cuando exista DNS): además, la página *Cumplimiento* con las 14 comprobaciones en verde.
+   desplegar: además, la página *Cumplimiento* con las 14 comprobaciones en verde.
 
 ## Gobernanza
 
@@ -160,4 +168,4 @@ versión semántica (MAJOR = principio eliminado o redefinido, MINOR = principio
 revisión del *Constitution Check* de `plan.md`. Toda revisión de código verifica la regla de las dos capas y los
 principios I–IX.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-06
+**Version**: 1.1.0 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-06
