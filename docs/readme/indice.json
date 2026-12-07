@@ -1,0 +1,112 @@
+[
+  {
+    "archivo": "01-resumen.png",
+    "titulo": "Resumen",
+    "pie": "Presentación de Acompaña, cifras clave y las cuatro funciones cognitivas con su integrante responsable"
+  },
+  {
+    "archivo": "02-problema.png",
+    "titulo": "El problema",
+    "pie": "La adherencia a los medicamentos en personas mayores que viven solas y la Tabla 1: función, bioinspiración, modelo y responsable"
+  },
+  {
+    "archivo": "03-equipo.png",
+    "titulo": "Equipo",
+    "pie": "Los cuatro integrantes, cada uno con su función cognitiva y su modelo de la neurociencia o la psicología"
+  },
+  {
+    "archivo": "04-percepcion.png",
+    "titulo": "Percepción",
+    "pie": "Marr (1982) y Ellis y Young (1992): del modelo natural al algoritmo, con su diagrama de flujo"
+  },
+  {
+    "archivo": "05-motora.png",
+    "titulo": "Motora",
+    "pie": "Control motor jerárquico: meta, árbol de comportamiento, planificador RRT*, cinemática inversa y control de impedancia"
+  },
+  {
+    "archivo": "06-memoria.png",
+    "titulo": "Memoria",
+    "pie": "Atkinson y Shiffrin (1968) y Baddeley y Hitch (1974): del búfer sensorial a la memoria de largo plazo"
+  },
+  {
+    "archivo": "07-emocion.png",
+    "titulo": "Emoción",
+    "pie": "Marcador somático de Damasio (1994): valorar la situación y decidir el trato"
+  },
+  {
+    "archivo": "08-marcador-somatico.png",
+    "titulo": "Figura del marcador somático",
+    "pie": "Figura isométrica interactiva: el carro de cada opción se mueve con Q ← Q + α(r − Q) al registrar cómo respondió la persona"
+  },
+  {
+    "archivo": "09-unificado.png",
+    "titulo": "Diagrama unificado",
+    "pie": "Figura isométrica «El robot por dentro»: las cinco etapas, el reflejo de paro y el aviso por malestar intenso"
+  },
+  {
+    "archivo": "10-modelo.png",
+    "titulo": "Modelo de objetos",
+    "pie": "Persona, medicamento, toma, situación y acción, con sus variables y relaciones"
+  },
+  {
+    "archivo": "11-simulador.png",
+    "titulo": "Simulador · escenario inicial",
+    "pie": "Toma sin novedad y el canal cognitivo reproduciendo su recorrido, etapa por etapa"
+  },
+  {
+    "archivo": "12-simulador-marcador.png",
+    "titulo": "Simulador · marcador somático",
+    "pie": "Tras varios refuerzos el marcador reordena las opciones: avisar a la familia pasa a ser la primera"
+  },
+  {
+    "archivo": "13-simulador-refuerzo.png",
+    "titulo": "Simulador · refuerzo",
+    "pie": "La fórmula Q ← Q + α·(r − Q) con cada sustitución, la memoria del robot y su bitácora de sucesos"
+  },
+  {
+    "archivo": "14-simulador-reflejo.png",
+    "titulo": "Simulador · reflejo de paro",
+    "pie": "Con un obstáculo en el camino el sensor va directo al motor y se saltan la memoria, la emoción y la selección"
+  },
+  {
+    "archivo": "15-simulador-malestar.png",
+    "titulo": "Simulador · aviso por malestar intenso",
+    "pie": "Con ánimo negativo de intensidad alta la emoción salta la cola y manda avisar a la familia"
+  },
+  {
+    "archivo": "16-simulador-entrenamiento.png",
+    "titulo": "Simulador · entrenamiento terminado",
+    "pie": "Una persona simulada entrena al robot en un worker de Celery: orden final del marcador y curvas de aprendizaje"
+  },
+  {
+    "archivo": "17-descargas.png",
+    "titulo": "Descargas",
+    "pie": "Documento en Word y PDF, paquete de entrega con su SHA-256 y catálogo de archivos"
+  },
+  {
+    "archivo": "movil-resumen.png",
+    "titulo": "En el celular · Resumen",
+    "pie": "Portada de Acompaña en pantalla de 390 px, con el menú plegado"
+  },
+  {
+    "archivo": "movil-simulador.png",
+    "titulo": "En el celular · Simulador",
+    "pie": "El canal cognitivo se apila en vertical en una sola columna"
+  },
+  {
+    "archivo": "movil-emocion.png",
+    "titulo": "En el celular · Emoción",
+    "pie": "La figura isométrica del marcador somático y sus controles caben en 390 px"
+  },
+  {
+    "archivo": "recorrido.mp4",
+    "titulo": "Video del recorrido",
+    "pie": "Resumen, problema y equipo, percepción, emoción con la figura del marcador, diagrama unificado, simulador con refuerzos, reflejo, malestar y entrenamiento, y descargas"
+  },
+  {
+    "archivo": "recorrido.gif",
+    "titulo": "Recorrido (GIF)",
+    "pie": "Misma toma del video en GIF de 800 px y 6 cuadros por segundo"
+  }
+]
