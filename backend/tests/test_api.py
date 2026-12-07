@@ -14,7 +14,7 @@ def cliente(sin_base):
 def test_contenido_es_el_del_documento(cliente, contenido):
     r = cliente.get("/api/contenido").json()
     assert r["funciones"].keys() == {"percepcion", "motora", "memoria", "emocion"}
-    assert r["conclusion"] == contenido["conclusion"] and len(r["referencias"]) == 10
+    assert r["conclusion"] == contenido["conclusion"] and len(r["referencias"]) == 11
     assert [i["funcion"] for i in r["integrantes"]] == ["percepcion", "motora", "memoria", "emocion"]
 
 

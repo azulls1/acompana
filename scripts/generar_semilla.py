@@ -9,6 +9,7 @@ Uso:  python3 scripts/generar_semilla.py
 """
 import importlib
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -42,6 +43,38 @@ ENUNCIADO = {
 AVISO_REPARTO = ("El reparto de funciones entre los integrantes es una propuesta que el equipo todavía revisa: cada "
                  "integrante puede conservar o cambiar la suya antes de la entrega final.")
 NOMBRE_FUNCION = {"percepcion": "Percepción", "motora": "Motora", "memoria": "Memoria", "emocion": "Emoción"}
+# Ampliación del portal (no está en el documento como campo): el atajo punteado que dibuja la página de la función motora.
+# Su rótulo repite el de la figura 2 del documento (sensor de fuerza o de proximidad → paro).
+REFLEJO = {"motora": "Reflejo: sensor de fuerza o de proximidad → paro inmediato"}
+URL = re.compile(r"(https?://\S+)")
+OBJETO_ATRIBUTOS = re.compile(r"([A-ZÁÉÍÓÚÑ][\wáéíóúñ]+) \(([^)]*)\)")
+
+
+def referencia_plana(ref: str) -> str:
+    """Texto de la referencia tal como sale en el documento: sin los asteriscos que marcan la cursiva."""
+    return ref.replace("*", "")
+
+
+def referencia_segmentos(ref: str) -> list[dict]:
+    """La referencia partida en tramos: {t, cursiva} y, para un DOI o una dirección, {t, url}.
+    Las cursivas se marcan con *...* en fuente/contenido.py (APA 7: títulos de libros, nombre y volumen de revista)."""
+    if ref.count("*") % 2:
+        raise ValueError(f"Asteriscos de cursiva sin cerrar en la referencia: {ref[:60]}")
+    segmentos = []
+    for i, trozo in enumerate(ref.split("*")):
+        for parte in URL.split(trozo):
+            if not parte:
+                continue
+            if URL.fullmatch(parte):
+                segmentos.append({"t": parte, "url": parte})
+            else:
+                segmentos.append({"t": parte, "cursiva": bool(i % 2)})
+    return segmentos
+
+
+def objetos_del_documento(texto: str) -> list[dict]:
+    """Los objetos del esbozo de alto nivel con sus atributos: «Persona (id, rostro, ánimo), Toma (hora, …)»."""
+    return [{"nombre": n, "atributos": [a.strip() for a in atr.split(",")]} for n, atr in OBJETO_ATRIBUTOS.findall(texto)]
 
 
 def sincronizar() -> None:
@@ -62,8 +95,14 @@ def construir() -> dict:
     C = importlib.import_module("contenido")
     por_responsable = {t[3]: t for t in C.TABLA_FUNCIONES}
     funciones = {}
-    for clave, f in C.FUNCIONES.items():
-        funciones[clave] = {**f, "nombre": NOMBRE_FUNCION[clave], "figura": f"/figuras/funcion_{clave}.png"}
+    for n, (clave, f) in enumerate(C.FUNCIONES.items(), 1):
+        titulo_pie, nota_pie = C.PIES[clave]
+        funciones[clave] = {**f, "nombre": NOMBRE_FUNCION[clave], "figura": f"/figuras/funcion_{clave}.png",
+                            "pie": {"numero": n, "titulo": titulo_pie, "nota": nota_pie},
+                            **({"reflejo": REFLEJO[clave]} if clave in REFLEJO else {})}
+    objetos = objetos_del_documento(C.MODELO_ALTO_NIVEL)
+    if len(objetos) != 5:
+        raise ValueError(f"El modelo de alto nivel del documento debe nombrar cinco objetos con atributos, hay {len(objetos)}")
     return {
         "encabezado": C.ENCABEZADO,
         "titular": C.TITULAR,
@@ -76,8 +115,12 @@ def construir() -> dict:
         "funciones": funciones,
         "unificado": C.UNIFICADO,
         "figura_unificada": "/figuras/prototipo_unificado.png",
+        "pie_unificado": {"numero": 5, "titulo": C.PIES["union"][0], "nota": C.PIES["union"][1]},
+        "modelo_alto_nivel": C.MODELO_ALTO_NIVEL,
+        "modelo_objetos": objetos,
         "conclusion": C.CONCLUSION,
-        "referencias": C.REFERENCIAS,
+        "referencias": [referencia_plana(r) for r in C.REFERENCIAS],
+        "referencias_apa": [referencia_segmentos(r) for r in C.REFERENCIAS],
         "enunciado": ENUNCIADO,
     }
 
@@ -102,4 +145,4 @@ if __name__ == "__main__":
     DESTINO.write_text(sql(c), encoding="utf-8")
     (RAIZ / "fuente" / "contenido.json").write_text(json.dumps(c, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{DESTINO.relative_to(RAIZ)}: {len(c['funciones'])} funciones, {len(c['integrantes'])} integrantes, "
-          f"{len(c['referencias'])} referencias")
+          f"{len(c['referencias'])} referencias, {len(c['modelo_objetos'])} objetos del modelo")
