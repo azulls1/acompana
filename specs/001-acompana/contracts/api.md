@@ -344,7 +344,7 @@ resultado es idéntico. Estados: `pendiente` → `completada` | `error` (con `"e
 }
 ```
 
-El catálogo trae ocho archivos: el .docx, el .pdf y el paquete de entrega (con LEEME), y las cinco figuras (`figuras/…`). Nunca
+El catálogo trae 19 archivos: el .docx, el .pdf y el paquete de entrega (con LEEME), las cinco figuras del documento, los 9 diagramas y las 2 figuras isométricas (`figuras/…`). Nunca
 la versión de revisión del equipo. `entrega` es el registro de tipo `Paquete` del catálogo con su contenido **leído del
 propio ZIP**; `null` si no existe. Descarga: `/api/entregables/archivo?ruta={ruta}`; con `&ver=1` se sirve en línea.
 
@@ -361,6 +361,6 @@ volumen). Consulta:
   "creado_en": "2026-12-06T19:41:00Z", "completado_en": "2026-12-06T19:41:01Z" }
 ```
 
-Descarga: `/api/entregables/paquete/{id}/descargar`. El ZIP (carpeta `Acompana_Actividad2/`) incluye los ocho archivos del catálogo con
+Descarga: `/api/entregables/paquete/{id}/descargar`. El ZIP (carpeta `Acompana_Actividad2/`) incluye los archivos del catálogo con
 su ruta y `MANIFIESTO_SHA256.txt` en formato de `sha256sum` (`{hash}  {ruta}`); `n_archivos` cuenta el manifiesto. Se conservan
 los 3 paquetes más recientes.

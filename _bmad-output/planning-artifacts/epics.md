@@ -155,7 +155,7 @@ As a visitante, I want entrenar al marcador con una persona receptiva, reacia o 
 
 ### Story 7.1: Catálogo, paquete de entrega y ZIP con manifiesto
 
-**Given** el catálogo **When** se abre Descargas **Then** se ven los ocho archivos de la versión de entrega con SHA-256 y el contenido real del paquete **And** no aparece la versión de revisión del equipo **And** al generar un ZIP este contiene `MANIFIESTO_SHA256.txt` con hashes que coinciden con el catálogo.
+**Given** el catálogo **When** se abre Descargas **Then** se ven los 19 archivos de la versión de entrega con SHA-256 y el contenido real del paquete **And** no aparece la versión de revisión del equipo **And** al generar un ZIP este contiene `MANIFIESTO_SHA256.txt` con hashes que coinciden con el catálogo.
 
 ## Epic 8: Despliegue y calidad
 

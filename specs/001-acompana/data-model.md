@@ -80,7 +80,7 @@ Los textos van tal como los entrega `contenido.py`; los pasos `natural` y `artif
 | `orden` | smallint | not null, `default 0` |
 
 `preparar_entregables.py` recalcula `bytes` y `sha256` en cada despliegue (dato medido, no escrito) y el catálogo se
-reemplaza completo (`delete` + `insert` en una transacción). Contenido: ocho archivos, todos de la versión de **entrega**:
+reemplaza completo (`delete` + `insert` en una transacción). Contenido: 19 archivos, todos de la versión de **entrega** (documento, paquete, figuras del documento, 9 diagramas y 2 figuras isométricas):
 `documento/Actividad2_Grupal_Equipo2073F.docx`, `.pdf` y `_Entrega.zip` (con el LEEME), y las cinco figuras
 (`figuras/funcion_percepcion.png`, `funcion_motora.png`, `funcion_memoria.png`, `funcion_emocion.png` y
 `prototipo_unificado.png`). La versión de revisión del equipo (`…_REVISION_EQUIPO`) no entra al catálogo.

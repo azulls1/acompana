@@ -129,7 +129,7 @@ El simulador interactivo **no** usa la cola: `POST /api/simulador/paso` y `/refu
 |---|---|
 | `Acompana_contenido` | una fila (`actividad2grupal`) en jsonb: encabezado, titular, integrantes, aviso del reparto, problema, tabla de funciones, cuatro funciones, unificado, conclusión, referencias y desglose del enunciado |
 | `Acompana_entrenamientos` | cada entrenamiento pedido: parámetros, estado, resultado (jsonb); se conservan 200 |
-| `Acompana_entregables` | catálogo de ocho archivos de la versión de entrega con tamaño y SHA-256 |
+| `Acompana_entregables` | catálogo de 19 archivos (versión de entrega, figuras del documento, diagramas y figuras isométricas) con tamaño y SHA-256 |
 | `Acompana_paquetes` | ZIP generados por el worker |
 
 Seguridad: RLS forzado en todas las tablas, `anon`/`authenticated` sin privilegios, política única para `acompana_app`.
