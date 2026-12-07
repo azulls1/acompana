@@ -62,8 +62,8 @@ def leeme() -> str:
 | 1-2. Problema y funciones | Sección 1 y tabla 1 | {URL}/problema |
 | 3-6. Una función cognitiva por integrante: modelo, esquema y algoritmo | Sección 2 (2.1 a 2.4) y figuras 1 a 4 | {URL}/funcion/percepcion |
 | 7. Diagrama unificado | Sección 3 y figura 5 | {URL}/unificado |
-| Modelo de alto nivel | Sección 3 (cinco objetos) | {URL}/modelo |
-| Referencias APA | Al final | {URL}/referencias |
+| Modelo de alto nivel | Sección 3 (cinco objetos con atributos y relaciones) | {URL}/modelo |
+| Referencias APA | Al final (11, con cursivas y DOI) | {URL}/referencias |
 
 Portal con el simulador del agente (marcador somático con aprendizaje por refuerzo): **{URL}** · código: {REPO}
 """
