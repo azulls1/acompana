@@ -6,7 +6,9 @@ import { Accion, ResultadoEntrenamiento } from '../core/modelos';
 const ACCIONES: Accion[] = ['insistir', 'esperar', 'avisar'];
 const NOMBRE: Record<Accion, string> = { insistir: 'Insistir con calma', esperar: 'Esperar diez minutos', avisar: 'Avisar a la familia' };
 const W = 640;
-const H = 270;
+/** Alto de la gráfica de valores; el pie (marcas y rótulo «episodios») suma `PIE` para que no se rocen. */
+const PIE = 14;
+const H = 270 + PIE;
 const M = { l: 46, r: 16, t: 14, b: 34 };
 
 /** Curvas del entrenamiento dibujadas con SVG propio: valor de cada opción por episodio y tasa de aceptación. */
@@ -36,15 +38,15 @@ const M = { l: 46, r: 16, t: 14, b: 34 };
           <text [attr.x]="M.l - 8" [attr.y]="yv(t) + 4" text-anchor="end" font-size="11" fill="var(--color-tenue)" class="font-mono">{{ signo(t, 1) }}</text>
         }
         @for (t of ticksX(); track t) {
-          <text [attr.x]="x(t)" [attr.y]="H - 12" text-anchor="middle" font-size="11" fill="var(--color-tenue)" class="font-mono">{{ t }}</text>
+          <text [attr.x]="x(t)" [attr.y]="H - PIE - 12" text-anchor="middle" font-size="11" fill="var(--color-tenue)" class="font-mono">{{ t }}</text>
         }
-        <text [attr.x]="(M.l + W - M.r) / 2" [attr.y]="H - 0.5" text-anchor="middle" font-size="10" fill="var(--color-tenue)">episodios</text>
+        <text [attr.x]="(M.l + W - M.r) / 2" [attr.y]="H - 3" text-anchor="middle" font-size="10" fill="var(--color-tenue)">episodios</text>
         @for (a of acciones; track a) {
           <line [attr.x1]="M.l" [attr.x2]="W - M.r" [attr.y1]="yv(r().esperado[a])" [attr.y2]="yv(r().esperado[a])" [attr.stroke]="color(a)" stroke-width="1.2" stroke-dasharray="5 4" opacity=".55" />
           <path [attr.d]="rutaValores(a)" fill="none" [attr.stroke]="color(a)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="trazo" />
         }
         @if (punto(); as p) {
-          <line [attr.x1]="x(p.episodio)" [attr.x2]="x(p.episodio)" [attr.y1]="M.t" [attr.y2]="H - M.b" stroke="var(--color-texto)" stroke-width="1" stroke-dasharray="2 3" />
+          <line [attr.x1]="x(p.episodio)" [attr.x2]="x(p.episodio)" [attr.y1]="M.t" [attr.y2]="H - PIE - M.b" stroke="var(--color-texto)" stroke-width="1" stroke-dasharray="2 3" />
           @for (a of acciones; track a) { <circle [attr.cx]="x(p.episodio)" [attr.cy]="yv(p.valores[a])" r="4" [attr.fill]="color(a)" stroke="var(--color-panel)" stroke-width="1.5" /> }
         }
       </svg>
@@ -94,6 +96,7 @@ export class GraficaEntrenamiento {
   protected readonly r = computed(() => this.resultado());
   protected readonly W = W;
   protected readonly H = H;
+  protected readonly PIE = PIE;
   protected readonly H2 = 190;
   protected readonly M = M;
   protected readonly acciones = ACCIONES;
@@ -130,7 +133,7 @@ export class GraficaEntrenamiento {
     return M.l + (ep / this.maxEp()) * (W - M.l - M.r);
   }
   protected yv(v: number) {
-    return M.t + ((1 - v) / 2) * (H - M.t - M.b);
+    return M.t + ((1 - v) / 2) * (H - PIE - M.t - M.b);
   }
   protected yt(v: number) {
     return M.t + (1 - v) * (this.H2 - M.t - M.b);
