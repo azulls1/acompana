@@ -34,7 +34,7 @@ const ICONO_TIPO: Record<string, NombreIcono> = { Documento: 'libro', PDF: 'arch
               <div class="orbe absolute -right-20 -top-20 h-64 w-64 rounded-full bg-pine/25 blur-3xl"></div>
               <div class="orbe orbe--lento absolute -bottom-24 left-10 h-56 w-56 rounded-full bg-moss/15 blur-3xl"></div>
             </div>
-            <div class="relative grid gap-6 lg:grid-cols-[1fr_22rem]">
+            <div class="relative grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
               <div>
                 <span class="inline-flex items-center gap-2 rounded-full border border-sobre-acento/10 bg-sobre-acento/10 px-3 py-1 text-etiqueta text-sobre-acento/85">
                   <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-bien-claro"></span> Listo para entregar</span>
