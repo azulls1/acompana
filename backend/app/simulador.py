@@ -47,7 +47,7 @@ ETIQUETA = {
 ALFA = 0.3                    # tasa de aprendizaje del refuerzo
 UMBRAL_MALESTAR = 0.8         # intensidad desde la que un malestar es «intenso» y salta la cola
 BATERIA_BAJA = 20             # % de batería desde el que la recarga se vuelve un motivo
-MEMORIA_TRABAJO = 7           # «unos siete elementos» (gestor de atención)
+MEMORIA_TRABAJO = 7           # «unos siete elementos» (Miller, 1956, como se citó en UNIR, 2026): gestor de atención
 EPISODIOS_MAX = 50            # sucesos que conserva la bitácora episódica del simulador
 RECOMPENSA = {"acepto": 1.0, "se_nego": -0.4, "se_altero": -1.0}
 COSTO = {"insistir": 0.0, "esperar": 0.05, "avisar": 0.15}  # costo de molestar, tardar o involucrar a la familia
@@ -257,7 +257,7 @@ def simular(e: Escenario, memoria: dict | None = None) -> dict:
     if e.contacto != "ninguno":
         etapas = ("percepcion", "motora")
         pasos = [
-            {"etapa": "percepcion", "titulo": "El sensor de fuerza o proximidad detecta " + (
+            {"etapa": "percepcion", "titulo": "El sensor de fuerza o de proximidad detecta " + (
                 "un obstáculo" if e.contacto == "obstaculo" else "un contacto"),
              "detalle": ["El reflejo no pasa por los niveles superiores, como el reflejo medular."]},
             {"etapa": "motora", "titulo": "Reflejo de paro: el brazo se detiene al instante", "detalle": _MOTOR["paro"]},
@@ -272,8 +272,8 @@ def simular(e: Escenario, memoria: dict | None = None) -> dict:
 
     # ── Percepción y memoria (pizarra) se ejecutan siempre en el camino cognitivo
     paso_percepcion = {"etapa": "percepcion", "titulo": "Percepción: a quién ve y qué envase tiene enfrente", "detalle": [
-        "Persona mayor identificada por sus rasgos faciales.",
-        "Envase " + ("reconocido por forma, etiqueta y OCR." if e.envase_reconocido else "NO reconocido: no coincide con ningún medicamento de la agenda."),
+        "Persona mayor identificada: sus rasgos faciales se comparan con la memoria a largo plazo.",
+        "Envase " + ("reconocido por forma, etiqueta y OCR." if e.envase_reconocido else "NO reconocido: la coincidencia es baja y no corresponde a ningún medicamento de la agenda (el robot repite la captura)."),
         f"Emoción detectada (rostro y voz): {e.polaridad}, intensidad {fmt(e.intensidad)} ({nivel(e.intensidad)}).",
     ]}
     paso_memoria = {"etapa": "memoria", "titulo": "Memoria de trabajo: la pizarra reúne agenda, historia y datos", "detalle": [

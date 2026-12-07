@@ -32,7 +32,7 @@ const NODOS: Nodo[] = [
       <div class="overflow-x-auto rounded-xl border border-fog bg-panel">
         <svg viewBox="0 0 760 350" class="mx-auto block min-w-[680px] w-full" role="img" aria-labelledby="t-unif d-unif">
           <title id="t-unif">Esquema del agente unificado</title>
-          <desc id="d-unif">La percepción escribe en la pizarra común de la memoria de trabajo, la emoción valora y ordena las opciones, la selección de la acción elige y la función motora ejecuta. Un reflejo va del sensor al motor y un malestar intenso va de la emoción al aviso a la familia. La batería escribe en la pizarra como motivo homeostático.</desc>
+          <desc id="d-unif">La percepción escribe en la pizarra común de la memoria de trabajo, la emoción valora y ordena las opciones, la selección de la acción (árbol de comportamiento) elige y la función motora ejecuta. Un reflejo va del sensor al motor y un malestar intenso va de la emoción al aviso a la familia. La batería escribe en la pizarra como motivo homeostático.</desc>
           <defs>
             <marker id="u-flecha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--color-texto)" /></marker>
             <marker id="u-flecha-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--color-moto)" /></marker>
@@ -85,9 +85,9 @@ const NODOS: Nodo[] = [
       <li class="rounded-lg bg-percep-suave p-3"><strong class="text-percep">1. Percepción</strong> escribe en la pizarra a quién ve, qué envase tiene enfrente y su estado de ánimo.</li>
       <li class="rounded-lg bg-memo-suave p-3"><strong class="text-memo">2. Memoria de trabajo</strong> es la pizarra común: reúne agenda, historia y datos del medicamento.</li>
       <li class="rounded-lg bg-emo-suave p-3"><strong class="text-emo">3. Emoción</strong> valora la situación con el marcador somático y entrega las opciones ordenadas.</li>
-      <li class="rounded-lg bg-selec-suave p-3"><strong class="text-selec">4. Selección de la acción</strong> elige la opción que cumple la meta del momento.</li>
+      <li class="rounded-lg bg-selec-suave p-3"><strong class="text-selec">4. Selección de la acción (árbol de comportamiento)</strong> elige la opción que cumple la meta del momento.</li>
       <li class="rounded-lg bg-moto-suave p-3"><strong class="text-moto">5. Función motora</strong> la ejecuta; su resultado vuelve como refuerzo a la emoción y como suceso a la memoria.</li>
-      <li class="rounded-lg bg-acento-suave p-3"><strong class="text-forest">Atajos.</strong> El reflejo de paro va del sensor al motor; un malestar intenso salta la cola y avisa a la familia.</li>
+      <li class="rounded-lg bg-acento-suave p-3"><strong class="text-forest">Atajos.</strong> El reflejo de paro va del sensor de fuerza o de proximidad al motor; un malestar intenso salta la cola y avisa a la familia.</li>
     </ol>
   `,
 })

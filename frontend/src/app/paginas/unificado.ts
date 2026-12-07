@@ -33,9 +33,9 @@ import { Datos } from '../core/datos';
         </section>
 
         <figure class="panel mt-6" appRevelar>
-          <img [src]="d.figura_unificada" alt="Diagrama unificado del prototipo Acompaña: percepción, memoria de trabajo como pizarra común, emoción, selección de la acción y función motora, con el reflejo de paro y el aviso por malestar intenso como atajos y la batería como motivo homeostático."
+          <img [src]="d.figura_unificada" alt="Diagrama unificado del prototipo Acompaña: el entorno con su cámara, micrófono y sensor de fuerza o de proximidad; percepción, memoria de trabajo como pizarra común, memoria a largo plazo, emoción, selección de la acción (árbol de comportamiento), metas, función motora y expresión y aviso. Atajos: el reflejo de paro va del sensor al motor y el malestar intenso va al aviso a la familia. El resultado de la toma vuelve como refuerzo del valor Q a la emoción y la percepción lee la memoria a largo plazo."
                loading="lazy" class="mx-auto h-auto max-h-[46rem] w-full rounded-lg border border-fog/60 bg-panel object-contain" />
-          <figcaption class="mt-3 text-center text-xs text-tenue"><span class="font-medium text-forest">Figura 5.</span> Prototipo unificado de Acompaña</figcaption>
+          <figcaption class="mt-3 text-center text-xs text-tenue"><span class="font-medium text-forest">Figura {{ d.pie_unificado.numero }}.</span> <em>{{ d.pie_unificado.titulo }}</em> {{ d.pie_unificado.nota }}</figcaption>
         </figure>
 
         <section class="card-hero !p-6 !text-left sm:!p-8 mt-6" appRevelar>

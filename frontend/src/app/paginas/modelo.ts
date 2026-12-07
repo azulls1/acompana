@@ -19,12 +19,25 @@ const NOMBRE_RESULTADO: Record<Resultado, string> = { acepto: 'La persona acept�
   imports: [Encabezado, EsquemaObjetos, Estado, Icono, Revelar, RouterLink],
   template: `
     <app-encabezado titulo="Modelo de alto nivel: objetos, variables y relaciones" icono="cubo" etiqueta="Suma puntos · modelo de objetos · parámetros: ampliación del portal">
-      <span entrada>Cinco objetos describen todo lo que el simulador calcula. Las variables y los parámetros que se muestran aquí son los que el servidor usa de verdad: no hay nada oculto.</span>
+      <span entrada>El documento esboza cinco objetos con sus atributos y relaciones; el portal los lleva al código. Las variables y los parámetros que se muestran aquí son los que el servidor usa de verdad: no hay nada oculto.</span>
     </app-encabezado>
 
     <app-estado [cargando]="m.isLoading()" [error]="m.error()" [vacio]="!m.hasValue()" (reintentar)="m.reload()">
       @if (m.value(); as d) {
-        <h2 class="seccion">Los cinco objetos</h2>
+        @if (doc.value(); as dc) {
+          <h2 class="seccion">El esbozo del documento · sección 3</h2>
+          <section class="panel max-w-4xl border-l-4 border-l-forest animate-fadeInUp">
+            <p class="text-lectura leading-relaxed text-evergreen"><strong class="text-forest">Modelo de alto nivel.</strong> {{ dc.modelo_alto_nivel }}</p>
+            <ul class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3" aria-label="Objetos y atributos del documento">
+              @for (o of dc.modelo_objetos; track o.nombre) {
+                <li class="rounded-lg bg-acento-suave/60 px-3 py-2 text-detalle"><strong class="text-forest">{{ o.nombre }}</strong>
+                  <span class="text-tenue"> · {{ o.atributos.join(', ') }}</span></li>
+              }
+            </ul>
+          </section>
+        }
+
+        <h2 class="seccion mt-8">Los cinco objetos en el portal</h2>
         <section class="stagger-children grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           @for (o of d.objetos; track o.nombre; let i = $index) {
             <article class="panel flex flex-col gap-2">
@@ -33,6 +46,7 @@ const NOMBRE_RESULTADO: Record<Resultado, string> = { acepto: 'La persona acept�
                 <h3 class="font-display text-base font-semibold text-forest">{{ o.nombre }}</h3>
               </div>
               <p class="text-sm text-evergreen">{{ o.descripcion }}</p>
+              @if (atributos(o.nombre); as at) { <p class="text-detalle text-pine"><span class="font-medium">Atributos del documento:</span> {{ at.join(', ') }}</p> }
               <ul class="mt-1 grid gap-1 text-detalle text-tenue">
                 @for (v of o.variables; track v) { <li class="flex gap-2"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-pine"></span><span>{{ v }}</span></li> }
               </ul>
@@ -66,7 +80,7 @@ const NOMBRE_RESULTADO: Record<Resultado, string> = { acepto: 'La persona acept�
                 <tr><th scope="row" class="text-left font-medium text-forest">α · <span class="font-mono text-xs">alfa</span></th><td class="text-right font-mono">{{ dec(d.parametros.alfa) }}</td><td class="text-tenue">Tasa de aprendizaje del refuerzo: cuánto se acerca el valor a la recompensa recibida.</td></tr>
                 <tr><th scope="row" class="text-left font-medium text-forest">Umbral de malestar · <span class="font-mono text-xs">umbral_malestar</span></th><td class="text-right font-mono">{{ dec(d.parametros.umbral_malestar) }}</td><td class="text-tenue">Intensidad (con ánimo negativo) desde la que el malestar es intenso y salta la cola.</td></tr>
                 <tr><th scope="row" class="text-left font-medium text-forest">Batería baja · <span class="font-mono text-xs">bateria_baja</span></th><td class="text-right font-mono">{{ d.parametros.bateria_baja }} %</td><td class="text-tenue">Nivel desde el que recargar se vuelve un motivo homeostático.</td></tr>
-                <tr><th scope="row" class="text-left font-medium text-forest">Memoria de trabajo · <span class="font-mono text-xs">memoria_trabajo</span></th><td class="text-right font-mono">{{ d.parametros.memoria_trabajo }}</td><td class="text-tenue">Elementos que retiene la memoria de trabajo («unos siete»).</td></tr>
+                <tr><th scope="row" class="text-left font-medium text-forest">Memoria de trabajo · <span class="font-mono text-xs">memoria_trabajo</span></th><td class="text-right font-mono">{{ d.parametros.memoria_trabajo }}</td><td class="text-tenue">Elementos que retiene la memoria de trabajo («unos siete», Miller, 1956, como se citó en UNIR, 2026).</td></tr>
               </tbody>
             </table>
           </div>
@@ -117,10 +131,15 @@ const NOMBRE_RESULTADO: Record<Resultado, string> = { acepto: 'La persona acept�
 })
 export class ModeloPagina {
   protected readonly m = inject(Datos).modelo;
+  protected readonly doc = inject(Datos).contenido;
   protected readonly acciones = ACCIONES;
   protected readonly polaridades = POLARIDADES;
   protected readonly resultados = RESULTADOS;
   protected readonly nombreResultado = NOMBRE_RESULTADO;
+  /** Atributos que el documento asigna a un objeto (de /api/contenido). */
+  protected atributos(nombre: string): string[] | undefined {
+    return this.doc.value()?.modelo_objetos.find((o) => o.nombre === nombre)?.atributos;
+  }
   protected readonly dec = dec;
   protected readonly signo = signo;
 }

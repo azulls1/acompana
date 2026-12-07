@@ -29,6 +29,25 @@ export interface FilaFuncion {
   responsable: string;
 }
 
+/** Pie de figura del documento (APA 7): título en cursiva y nota («Adaptado de…»). */
+export interface PieFigura {
+  numero: number;
+  titulo: string;
+  nota: string;
+}
+
+/** Un tramo de una referencia APA: texto normal, en cursiva o un enlace (DOI o dirección). */
+export interface SegmentoReferencia {
+  t: string;
+  cursiva?: boolean;
+  url?: string;
+}
+
+export interface ObjetoDocumento {
+  nombre: string;
+  atributos: string[];
+}
+
 export interface Funcion {
   titulo: string;
   modelo: string;
@@ -39,6 +58,7 @@ export interface Funcion {
   reflejo?: string;
   nombre: string;
   figura: string;
+  pie: PieFigura;
 }
 
 export interface Contenido {
@@ -51,8 +71,13 @@ export interface Contenido {
   funciones: Record<ClaveFuncion, Funcion>;
   unificado: string[];
   figura_unificada: string;
+  pie_unificado: PieFigura;
+  /** Esbozo del modelo de alto nivel tal como lo dice el documento: objetos con atributos y sus relaciones. */
+  modelo_alto_nivel: string;
+  modelo_objetos: ObjetoDocumento[];
   conclusion: string;
   referencias: string[];
+  referencias_apa: SegmentoReferencia[][];
   enunciado: { pasos: string[]; suma_puntos: string[]; formato: string };
 }
 
@@ -62,6 +87,8 @@ export interface Requisito {
   grupo: string;
   texto: string;
   cumplido: boolean;
+  /** Informativo: se mide y se muestra, pero no cuenta como falla. */
+  aviso?: boolean;
   evidencia: string;
   ruta: string;
 }

@@ -9,14 +9,14 @@ import { Datos } from '../core/datos';
   imports: [Encabezado, Estado, RouterLink],
   template: `
     <app-encabezado titulo="Referencias" icono="libro" etiqueta="Formato APA">
-      <span entrada>Las fuentes del documento, tal como se citan en él.</span>
+      <span entrada>Las {{ c.value()?.referencias?.length ?? '' }} fuentes del documento, tal como se citan en él: con cursivas y enlaces a los DOI.</span>
     </app-encabezado>
     <app-estado [cargando]="c.isLoading()" [error]="c.error()" [vacio]="!c.hasValue()" (reintentar)="c.reload()">
       @if (c.value(); as d) {
         <section class="panel max-w-4xl animate-fadeInUp">
           <ul class="grid gap-3">
-            @for (r of d.referencias; track $index) {
-              <li class="sangria-francesa text-lectura leading-relaxed text-evergreen">{{ r }}</li>
+            @for (r of d.referencias_apa; track $index) {
+              <li class="sangria-francesa text-lectura leading-relaxed text-evergreen">@for (s of r; track $index) {@if (s.url) {<a [href]="s.url" target="_blank" rel="noopener" class="foco break-all text-forest underline underline-offset-2">{{ s.t }}</a>} @else if (s.cursiva) {<em>{{ s.t }}</em>} @else {{{ s.t }}}}</li>
             }
           </ul>
         </section>

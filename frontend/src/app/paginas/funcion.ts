@@ -57,7 +57,7 @@ const quitarSaltos = (t: string) => t.replace(/\s*\n\s*/g, ' ');
 
         <figure class="panel mt-6" appRevelar>
           <img [src]="v.f.figura" [alt]="v.alt" loading="lazy" class="mx-auto h-auto max-h-[44rem] w-full rounded-lg border border-fog/60 bg-panel object-contain" />
-          <figcaption class="mt-3 text-center text-xs text-tenue"><span class="font-medium text-forest">Figura {{ v.n + 1 }}.</span> {{ v.f.titulo }}</figcaption>
+          <figcaption class="mt-3 text-center text-xs text-tenue"><span class="font-medium text-forest">Figura {{ v.f.pie.numero }}.</span> <em>{{ v.f.pie.titulo }}</em> {{ v.f.pie.nota }}</figcaption>
         </figure>
 
         @if (v.clave === 'emocion') {
