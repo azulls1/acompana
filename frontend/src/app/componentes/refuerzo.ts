@@ -65,7 +65,7 @@ const orden = (ops: OpcionMarcador[]) => [...ops].filter((o) => !o.descartada).s
             </div>
           </div>
           <p class="mt-3 text-detalle text-evergreen"><span class="text-tenue">Orden antes:</span> {{ u.antes.join(' › ') }}<br />
-            <span class="text-tenue">Orden ahora:</span> <strong>{{ u.despues.join(' › ') }}</strong>
+            <span class="text-tenue">Orden ahora:</span>&ngsp;<strong>{{ u.despues.join(' › ') }}</strong>
             @if (cambioOrden()) { <span class="ml-1 rounded bg-aviso-suave px-1.5 py-0.5 text-etiqueta font-medium text-aviso">el orden cambió</span> }
             @else { <span class="ml-1 text-etiqueta text-tenue">(el orden se mantiene)</span> }</p>
         </div>
