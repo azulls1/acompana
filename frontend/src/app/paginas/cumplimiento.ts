@@ -44,13 +44,13 @@ import { Datos } from '../core/datos';
             <ul class="divide-y divide-fog/60">
               @for (q of g.items; track q.id) {
                 <li class="flex flex-wrap items-start gap-3 px-4 py-3">
-                  <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full" [class]="q.cumplido ? 'bg-bien-suave text-bien' : 'bg-mal-suave text-mal'">
-                    <app-icono [nombre]="q.cumplido ? 'check' : 'x'" clase="h-4 w-4" [grosor]="2.25" /></span>
+                  <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full" [class]="q.aviso ? 'bg-aviso-suave text-aviso' : q.cumplido ? 'bg-bien-suave text-bien' : 'bg-mal-suave text-mal'">
+                    <app-icono [nombre]="q.aviso ? 'alerta' : q.cumplido ? 'check' : 'x'" clase="h-4 w-4" [grosor]="2.25" /></span>
                   <span class="min-w-0 flex-1">
                     <span class="flex flex-wrap items-baseline gap-2">
                       <span class="font-mono text-etiqueta text-pine">{{ q.id }}</span>
                       <span class="font-medium text-forest">{{ q.texto }}</span>
-                      <span class="text-xs font-medium" [class]="q.cumplido ? 'text-bien' : 'text-mal'">{{ q.cumplido ? 'Cumple' : 'No cumple' }}</span>
+                      <span class="text-xs font-medium" [class]="q.aviso ? 'text-aviso' : q.cumplido ? 'text-bien' : 'text-mal'">{{ q.aviso ? 'Aviso informativo' : q.cumplido ? 'Cumple' : 'No cumple' }}</span>
                     </span>
                     <span class="mt-0.5 block text-sm text-tenue">{{ q.evidencia }}</span>
                   </span>
