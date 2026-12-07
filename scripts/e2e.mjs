@@ -94,6 +94,36 @@ try {
     afirma(errores.length === 0, errores.join(' | '));
   });
 
+  await paso('contenido del documento: 11 referencias con cursivas y DOI, modelo de alto nivel, pies de figura y cita de la OMS', async () => {
+    await pagina.goto(`${BASE}/referencias`);
+    await pagina.locator('li.sangria-francesa').first().waitFor({ timeout: 10000 });
+    afirma((await pagina.locator('li.sangria-francesa').count()) === 11, 'no hay 11 referencias');
+    afirma((await pagina.locator('li.sangria-francesa em').count()) >= 11, 'faltan las cursivas APA');
+    afirma((await pagina.locator('li.sangria-francesa a[href^="https://doi.org/"]').count()) === 4, 'no hay 4 enlaces a DOI');
+    afirma(!(await pagina.locator('li.sangria-francesa').first().innerText()).includes('*'), 'quedaron asteriscos de cursiva');
+    await pagina.goto(`${BASE}/modelo`);
+    await pagina.getByText('El esbozo del documento').waitFor({ timeout: 10000 });
+    const doc = await pagina.locator('main').innerText();
+    afirma(/Persona \(id, rostro, ánimo\)|Persona\s*·\s*id, rostro, ánimo/.test(doc) && doc.includes('Una persona tiene muchas tomas'), '/modelo no muestra atributos y relaciones del documento');
+    await pagina.goto(`${BASE}/problema`);
+    await pagina.getByText('World Health Organization [WHO], 2003').waitFor({ timeout: 10000 });
+    await pagina.goto(`${BASE}/funcion/motora`);
+    await pagina.getByText('Adaptado de Kandel et al. (2013) y UNIR (2026).').waitFor({ timeout: 10000 });
+    await pagina.goto(`${BASE}/unificado`);
+    await pagina.getByText('Tecnologías: pizarra').waitFor({ timeout: 10000 });
+    await pagina.getByText('Integración de las cuatro funciones en el prototipo Acompaña.').waitFor({ timeout: 10000 });
+    const ok = await pagina.evaluate(async () => (await fetch('/figuras/prototipo_unificado.png')).ok);
+    afirma(ok, 'la figura 5 no se sirve');
+  });
+
+  await paso('cumplimiento: todo cumple y la tabla y los pies a 10 pt salen como aviso informativo', async () => {
+    await pagina.goto(`${BASE}/cumplimiento`);
+    await pagina.getByText('Aviso informativo', { exact: true }).waitFor({ timeout: 10000 });
+    afirma((await pagina.getByText('No cumple').count()) === 0, 'hay requisitos que no cumplen');
+    afirma((await pagina.getByText('Aviso informativo', { exact: true }).count()) === 1, 'debe haber un solo aviso informativo');
+    afirma((await pagina.locator('li:has-text("F2")').first().innerText()).includes('Calibri 12 a 1,5'), 'F2 no muestra la medición del cuerpo');
+  });
+
   await paso('una ruta inexistente muestra la 404 con la URL pedida y sale a Resumen', async () => {
     await pagina.goto(`${BASE}/esto/no-existe?x=1`);
     await pagina.locator('[data-prueba="url-pedida"]', { hasText: '/esto/no-existe?x=1' }).waitFor({ timeout: 10000 });
