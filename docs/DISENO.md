@@ -44,13 +44,13 @@ Servicios del stack: `web` (nginx sin privilegios :8080), `api` (uvicorn :8000, 
 
 | Función (§) | Modelo natural | Algoritmo del robot | Tecnologías de IA |
 |---|---|---|---|
-| Percepción visual (2.1) | Marr (1982): bosquejo inicial → esquema 2½D → modelo 3D; Ellis y Young (1992): reconocimiento y memoria semántica | Cámara RGB-D → CNN (bordes y texturas) → profundidad y segmentación → pose 6D y malla del rostro → rasgos, identidad, medicamento y OCR | CNN, pose 6D, reconocimiento facial, OCR |
-| Motora (2.2) | Control jerárquico: selección, planificación (AMS y premotora), programación (corteza motora), ejecución (médula); reflejo medular | Árbol de comportamiento → RRT\* → cinemática inversa → control de impedancia; reflejo: sensor de fuerza o proximidad → paro | Árboles de comportamiento, RRT\*, control de impedancia |
-| Memoria (2.3) | Atkinson y Shiffrin (1968); Baddeley y Hitch (1974); Baddeley (2000) | Búfer circular → gestor de atención (unos 7 elementos) → contexto → bitácora con marca de tiempo → grafo, bitácora y políticas | Búfer circular, atención, grafo de conocimiento, base vectorial |
+| Percepción visual (2.1) | Marr (1982): bosquejo inicial → esquema 2½D → modelo 3D; Ellis y Young (1988/1992): reconocimiento y memoria semántica | Cámara RGB-D → CNN (bordes y texturas) → profundidad y segmentación → pose 6D y malla del rostro → rasgos, identidad, medicamento y OCR; si la coincidencia es baja, repite la toma | CNN, pose 6D, reconocimiento facial, OCR |
+| Motora (2.2) | Control jerárquico: selección, planificación (AMS y premotora), programación (corteza motora), ejecución (médula); reflejo medular | Árbol de comportamiento → RRT\* → cinemática inversa → control de impedancia; reflejo: sensor de fuerza o de proximidad → paro | Árboles de comportamiento, RRT\*, control de impedancia |
+| Memoria (2.3) | Atkinson y Shiffrin (1968); Baddeley y Hitch (1974); Baddeley (2000) | Búfer circular → gestor de atención (unos 7 elementos, Miller, 1956) → contexto → bitácora con marca de tiempo → grafo, bitácora y políticas | Búfer circular, atención, grafo de conocimiento, base vectorial |
 | Emoción (2.4) | Marcador somático de Damasio (1994); Bechara et al. (2000) | Rostro, voz y contexto → polaridad, intensidad y emoción básica → valor aprendido por situación → ordena insistir, esperar o avisar → acción y etiqueta emocional propia | CNN de expresión, transformers de audio, aprendizaje por refuerzo (Sutton y Barto, 2018) |
-| Integración (3) | Memoria de trabajo como pizarra común; atajos y motivo homeostático (Hull) | Selección de la acción, reflejo de paro, aviso por malestar intenso, recarga de batería | — |
+| Integración (3) | Memoria de trabajo como pizarra común; atajos y motivo homeostático (Hull, 1943) | Selección de la acción (árbol de comportamiento), lectura de la memoria a largo plazo, refuerzo del valor Q, reflejo de paro, aviso por malestar intenso, recarga de batería | — |
 
-Modelo de alto nivel: cinco objetos (Persona, Medicamento, Toma, Situación y Acción) con las relaciones Persona–Toma (1 a N),
+Modelo de alto nivel: el documento esboza cinco objetos con sus atributos (Persona: id, rostro, ánimo; Toma: hora, dosis, estado; Medicamento: nombre, dosis, envase; Situación: persona, medicamento, franja, estado; Acción: insistir, esperar, avisar) y la página `/modelo` los muestra junto a las variables que el simulador usa de verdad. Relaciones en el portal: Persona–Toma (1 a N),
 Medicamento–Toma (1 a N), Toma–Situación (N a 1), Situación–Acción (1 a 3), Acción–Toma (N a 1) y el refuerzo Toma–Situación.
 
 ## 4. El simulador (ampliación del portal)
@@ -127,7 +127,7 @@ El simulador interactivo **no** usa la cola: `POST /api/simulador/paso` y `/refu
 
 | Tabla | Contenido |
 |---|---|
-| `Acompana_contenido` | una fila (`actividad2grupal`) en jsonb: encabezado, titular, integrantes, aviso del reparto, problema, tabla de funciones, cuatro funciones, unificado, conclusión, referencias y desglose del enunciado |
+| `Acompana_contenido` | una fila (`actividad2grupal`) en jsonb: encabezado, titular, integrantes, aviso del reparto, problema, tabla de funciones, cuatro funciones (con su pie de figura), unificado, modelo de alto nivel y sus objetos con atributos, conclusión, referencias (texto plano y en tramos con cursivas y DOI) y desglose del enunciado |
 | `Acompana_entrenamientos` | cada entrenamiento pedido: parámetros, estado, resultado (jsonb); se conservan 200 |
 | `Acompana_entregables` | catálogo de 19 archivos (versión de entrega, figuras del documento, diagramas y figuras isométricas) con tamaño y SHA-256 |
 | `Acompana_paquetes` | ZIP generados por el worker |
@@ -140,7 +140,7 @@ Seguridad: RLS forzado en todas las tablas, `anon`/`authenticated` sin privilegi
 |---|---|---|
 | GET | `/health` | estado de db y redis |
 | GET | `/contenido` | contenido completo del documento |
-| GET | `/cumplimiento` | 14 comprobaciones (P1–P7, S1–S4, F1–F3) contra el contenido y el .docx/.pdf |
+| GET | `/cumplimiento` | 17 comprobaciones (P1–P7, S1–S4, F1–F6) contra el contenido y el .docx/.pdf; el formato se mide en los párrafos del .docx y F6 (tabla, pies y cabecera a 10 pt) es un aviso informativo |
 | GET | `/modelo` | objetos, relaciones, parámetros, vocabulario, perfiles y escenarios de ejemplo |
 | POST | `/simulador/paso` | un ciclo del agente con su rastro (no se guarda) |
 | POST | `/simulador/refuerzo` | memoria nueva, fórmula del refuerzo y opciones reordenadas (no se guarda) |
@@ -163,10 +163,10 @@ completo en `specs/001-acompana/contracts/api.md`.
 | `/funcion/memoria` | Memoria | Atkinson y Shiffrin; Baddeley: figura 3 |
 | `/funcion/emocion` | Emoción | marcador somático de Damasio: figura 4 |
 | `/unificado` | Diagrama unificado | figura 5, pizarra común, atajos y batería |
-| `/modelo` | Modelo de alto nivel | cinco objetos, variables, relaciones y parámetros del simulador |
+| `/modelo` | Modelo de alto nivel | esbozo del documento (objetos con atributos y relaciones), cinco objetos con variables, relaciones y parámetros del simulador |
 | `/simulador` | Simulador (ampliación) | escenario, recorrido paso a paso, refuerzo, memoria del robot y entrenamiento |
 | `/conclusion` | Conclusión | conclusión del documento |
-| `/referencias` | Referencias | referencias APA del documento |
+| `/referencias` | Referencias | las 11 referencias APA del documento, con cursivas y enlaces a los DOI |
 | `/cumplimiento` | Cumplimiento | 14 comprobaciones con evidencia |
 | `/descargas` | Descargas | paquete de entrega, catálogo con SHA-256, generación de ZIP |
 

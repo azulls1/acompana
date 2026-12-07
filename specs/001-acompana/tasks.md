@@ -71,7 +71,7 @@ portal está en vivo en `https://acompana.iagentek.com.mx` desde el 6-dic-2026 y
 - [x] T020 [P] [US1] `paginas/problema.ts` y `paginas/equipo.ts`: planteamiento, tabla 1, integrantes con su función, titular resaltado y aviso del reparto (FR-002)
 - [x] T021 [P] [US1] `paginas/funcion.ts` (rutas `funcion/:clave`, una por función): modelo, algoritmo, tecnologías, cinco pasos natural y artificial en correspondencia, reflejo en la motora y figura 1 a 4 (FR-003)
 - [x] T022 [P] [US1] `paginas/unificado.ts`: figura 5 y dos párrafos de integración (FR-004)
-- [x] T023 [US1] `paginas/conclusion.ts` y `paginas/referencias.ts`: conclusión y diez referencias APA sin reordenar (FR-006)
+- [x] T023 [US1] `paginas/conclusion.ts` y `paginas/referencias.ts`: conclusión y las referencias APA sin reordenar (diez al inicio; once desde la corrección del 6-dic-2026, con cursivas y DOI) (FR-006)
 - [x] T024 [US1] Verificar que el contenido servido es el de `contenido.py` y que su texto está en el .docx (SC-001, comprobación F3)
 
 **Checkpoint**: pasos 1 a 7 revisables en el portal.
@@ -82,13 +82,13 @@ portal está en vivo en `https://acompana.iagentek.com.mx` desde el 6-dic-2026 y
 
 **Goal**: enunciado comprobado contra el contenido y el documento. **Independent Test**: un texto ausente pasa a rojo.
 
-- [x] T025 [US2] `backend/app/cumplimiento.py`: 14 comprobaciones (P1–P7, S1–S4, F1–F3); lectura del .docx (texto, estilo Normal, imágenes) y del PDF con `pypdf` (páginas) (FR-008, FR-009)
+- [x] T025 [US2] `backend/app/cumplimiento.py`: 17 comprobaciones (P1–P7, S1–S4, F1–F6); lectura del .docx (texto por párrafo, tipografía, tamaño e interlineado efectivos, imágenes) y del PDF con `pypdf` (páginas y fuentes) (FR-008, FR-009)
 - [x] T026 [P] [US2] `backend/tests/test_cumplimiento.py`: todos los requisitos cumplen, el formato se lee del documento y un texto ausente se detecta
 - [x] T027 [US2] Ruta `GET /api/cumplimiento` (404 si el contenido no está cargado)
 - [x] T028 [P] [US2] `componentes/revelar.ts` (aparición al desplazar) y conteo animado en `kpi.ts`, ambos inactivos con movimiento reducido
 - [x] T029 [US2] `paginas/resumen.ts`: título, equipo, contador de cumplimiento y mapa de los siete pasos hacia sus páginas
 - [x] T030 [US2] `paginas/cumplimiento.ts`: comprobaciones agrupadas (Los 7 pasos · Suma puntos · Formato) con evidencia y enlace
-- [x] T031 [US2] Verificar `/api/cumplimiento`: 14 de 14 en verde, F1 = 5 páginas, F2 = Calibri 12 e interlineado 1,5 (SC-002)
+- [x] T031 [US2] Verificar `/api/cumplimiento`: 17 de 17 en verde (F6 como aviso informativo), F1 = 5 páginas, F2 = cuerpo en Calibri 12 con interlineado 1,5 medido en el .docx (SC-002)
 
 **Checkpoint**: SC-001 y SC-002 verificables.
 

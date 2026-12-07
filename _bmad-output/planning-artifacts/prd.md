@@ -42,7 +42,7 @@ un producto de salud, y no guarda datos de personas.
 
 ### 2.3 Key User Journeys
 
-- **UJ-1. La profesora revisa la propuesta en diez minutos.** Abre *Resumen* (título, equipo, contador «14/14» y mapa de los
+- **UJ-1. La profesora revisa la propuesta en diez minutos.** Abre *Resumen* (título, equipo, contador «17/17» y mapa de los
   siete pasos), recorre El problema → El equipo → las cuatro funciones → Diagrama unificado → Conclusión → Referencias y termina en
   *Cumplimiento*, donde ve cada paso comprobado, incluidas las 5 páginas y Calibri 12 / 1,5 leídos del propio PDF y .docx.
 - **UJ-2. Un integrante corrige su sección antes del cierre.** Edita `../fuente/contenido.py`, regenera el documento con
@@ -75,7 +75,7 @@ un producto de salud, y no guarda datos de personas.
 - **Motivo homeostático** — la batería: con ≤ 20 % la meta de recargar gana prioridad, salvo que haya una dosis pendiente.
 - **Memoria del robot** — valores aprendidos, veces vividas y bitácora de sucesos; viaja en cada petición y la guarda el navegador.
 - **Persona simulada** — perfil ilustrativo (receptiva, reacia o sensible) con el que se entrena el marcador.
-- **Requisito de cumplimiento** — regla del enunciado evaluada contra el contenido y el documento (P1–P7, S1–S4, F1–F3).
+- **Requisito de cumplimiento** — regla del enunciado evaluada contra el contenido y el documento (P1–P7, S1–S4, F1–F6).
 - **Ampliación del portal** — lo que no está en el documento: simulador, refuerzo, entrenamiento y verificación.
 - **Entregable** — archivo descargable con SHA-256; **paquete** — ZIP de entregables con manifiesto.
 

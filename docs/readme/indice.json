@@ -17,7 +17,7 @@
   {
     "archivo": "04-percepcion.png",
     "titulo": "Percepción",
-    "pie": "Marr (1982) y Ellis y Young (1992): del modelo natural al algoritmo, con su diagrama de flujo"
+    "pie": "Marr (1982) y Ellis y Young (1988/1992): del modelo natural al algoritmo, con su diagrama de flujo"
   },
   {
     "archivo": "05-motora.png",
@@ -47,7 +47,7 @@
   {
     "archivo": "10-modelo.png",
     "titulo": "Modelo de objetos",
-    "pie": "Persona, medicamento, toma, situación y acción, con sus variables y relaciones"
+    "pie": "El esbozo del documento (objetos con atributos y relaciones) y los cinco objetos del portal con sus variables"
   },
   {
     "archivo": "11-simulador.png",

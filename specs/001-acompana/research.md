@@ -131,18 +131,21 @@ Alternativas.
 
 ## R8. Cumplimiento comprobado contra el documento
 
-- **Decisión**: `backend/app/cumplimiento.py` evalúa 14 comprobaciones agrupadas: **Los 7 pasos** (P1 problema, P2 funciones
+- **Decisión**: `backend/app/cumplimiento.py` evalúa 17 comprobaciones agrupadas: **Los 7 pasos** (P1 problema, P2 funciones
   computacionales, P3 una función distinta por integrante, P4 un modelo por función, P5 esquema por modelo con al menos 5
   figuras, P6 algoritmo por función, P7 diagrama unificado), **Suma puntos** (S1 tecnologías de IA concretas, S2 modelo de
   alto nivel con los cinco objetos, S3 emoción elegida con el marcador somático, S4 al menos 8 referencias APA presentes en el
-  documento) y **Formato** (F1 máximo 5 páginas, F2 Calibri 12 e interlineado 1,5, F3 conclusión y planteamiento tal cual en
-  el .docx). Cada comprobación busca un fragmento de 70 caracteres del contenido en el texto del .docx, extraído de
-  `word/document.xml`; las páginas se cuentan en el PDF con `pypdf`; fuente, tamaño e interlineado salen del estilo Normal de
-  `word/styles.xml`; las imágenes, de `word/media/`.
+  documento) y **Formato** (F1 máximo 5 páginas, F2 cuerpo en Calibri 12 con interlineado 1,5 medido en los párrafos, F3 todos los
+  bloques de texto del portal tal cual en el .docx, F4 cinco figuras, F5 cuatro integrantes y F6 aviso informativo de la
+  tabla y los pies a 10 pt). Desde la corrección del 6-dic-2026 cada comprobación busca el bloque completo (no un
+  fragmento de 70 caracteres) en un párrafo del .docx, leído de `word/document.xml`; las páginas y las fuentes embebidas se leen del PDF con `pypdf`; fuente, tamaño e interlineado se
+  resuelven por tramo de texto (formato directo, estilo del párrafo, Normal, valores del documento y fuente del tema, de
+  `word/styles.xml` y `word/theme/`); las imágenes, de `word/media/`.
 - **Justificación**: el enunciado fija 7 pasos, 4 criterios que suman y un formato; convertirlo en una lista comprobable
   detecta que el documento se desvió del portal antes de la entrega. El número de páginas solo es fiable en el PDF que
-  exporta Word, no en el .docx. `pypdf` es puro Python, sin binarios del sistema; leer el .docx como ZIP con expresiones
-  regulares evita `python-docx` para tres datos.
+  exporta Word, no en el .docx. `pypdf` es puro Python, sin binarios del sistema; leer el .docx como ZIP con `xml.etree`
+  (biblioteca estándar) evita `python-docx` en la imagen del servidor. La tabla, los pies y la cabecera van a 10 pt: el
+  enunciado fija el formato del texto, así que se miden y se reportan como aviso informativo (F6), no como falla.
 - **Alternativas**: `python-docx` (dependencia para tres lecturas); LibreOffice para contar páginas (imagen enorme y conteo
   distinto al de Word); marcar el cumplimiento a mano (viola el principio I).
 

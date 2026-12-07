@@ -54,7 +54,7 @@ confirmar que cada figura del portal es la misma imagen de `entregables/figuras/
    común, selección de la acción, los dos atajos y la batería como motivo homeostático) y el enlace al modelo de alto
    nivel.
 5. **Given** *Conclusión* y *Referencias*, **When** se abren, **Then** la conclusión coincide con la del documento y las
-   diez referencias aparecen en formato APA, en el mismo orden que en el .docx.
+   once referencias aparecen en formato APA (con cursivas y enlaces a los DOI), en el mismo orden que en el .docx.
 6. **Given** `/funcion/otra`, **When** se abre, **Then** el portal muestra «Página no encontrada» con enlace al resumen.
 
 ---
@@ -73,13 +73,14 @@ requisito P6 pasa a rojo (`backend/tests/test_cumplimiento.py::test_detecta_un_t
 **Acceptance Scenarios**:
 
 1. **Given** los datos cargados y el documento en `entregables/documento/`, **When** se abre *Cumplimiento*, **Then** se
-   listan 14 comprobaciones agrupadas (Los 7 pasos: P1–P7; Suma puntos: S1–S4; Formato: F1–F3), cada una con su
+   listan 17 comprobaciones agrupadas (Los 7 pasos: P1–P7; Suma puntos: S1–S4; Formato: F1–F6), cada una con su
    evidencia medida y un enlace a la página donde está.
 2. **Given** el .docx y el .pdf entregados, **When** se evalúa el formato, **Then** F1 lee 5 páginas del PDF (máximo 5),
-   F2 lee Calibri 12 e interlineado 1,5 del estilo Normal y F3 confirma que la conclusión y el planteamiento aparecen
-   tal cual en el .docx.
+   F2 mide en cada párrafo del cuerpo Calibri 12 con interlineado 1,5, F3 confirma que todos los bloques de texto del
+   portal aparecen tal cual en el .docx, F4 cuenta las cinco figuras, F5 los cuatro integrantes y F6 reporta como aviso
+   informativo (no como falla) la tabla, los pies y la cabecera a 10 pt.
 3. **Given** *Resumen*, **When** se abre, **Then** se ven el título de la propuesta, el equipo, el contador de
-   cumplimiento calculado por la API (por ejemplo «14/14») y un mapa de los siete pasos hacia las páginas donde cada uno
+   cumplimiento calculado por la API (por ejemplo «17/17») y un mapa de los siete pasos hacia las páginas donde cada uno
    se resuelve.
 4. **Given** el menú lateral, **When** carga, **Then** la insignia de *Cumplimiento* muestra cumplidos/total calculados
    por la API, no escritos a mano.
@@ -212,7 +213,7 @@ asignatura.
 - **Redis o worker caídos**: lecturas y simulador interactivo siguen funcionando; `POST /api/simulador/entrenamiento` y
   `POST /api/entregables/generar` responden 503 «La cola de trabajos no está disponible» y la fila queda en `error`. Un
   entrenamiento pendiente más de 60 s deja de sondearse.
-- **Documento ausente**: sin .docx en la carpeta de entregables, las comprobaciones F1–F3 no se emiten y las que dependen
+- **Documento ausente**: sin .docx en la carpeta de entregables, las comprobaciones F1–F6 no se emiten y las que dependen
   del texto del documento (P1–P7, S1, S2, S4) quedan en rojo. Hallazgo abierto: hoy S2 lanza un `TypeError` sin .docx y
   la ruta responde 500 (ver `research.md`, R11).
 - **Valor fuera del vocabulario** (franja, medicamento, polaridad, contacto, acción o resultado desconocidos; intensidad
@@ -259,11 +260,11 @@ asignatura.
 
 **Cumplimiento**
 
-- **FR-008**: La API MUST evaluar 14 comprobaciones (P1–P7, S1–S4, F1–F3) contra el contenido y el .docx/.pdf entregados,
+- **FR-008**: La API MUST evaluar 17 comprobaciones (P1–P7, S1–S4, F1–F6) contra el contenido y el .docx/.pdf entregados,
   con evidencia medida, estado y ruta; ninguna se marca a mano.
 - **FR-009**: La API MUST leer del documento las páginas del PDF, la fuente, el tamaño y el interlineado del estilo Normal
   del .docx, y el número de imágenes incrustadas.
-- **FR-010**: Sin .docx entregado, la API MUST omitir F1–F3 y dar por no cumplidas las comprobaciones que dependen del
+- **FR-010**: Sin .docx entregado, la API MUST omitir F1–F6 y dar por no cumplidas las comprobaciones que dependen del
   texto del documento.
 
 **Simulador**
@@ -340,7 +341,7 @@ asignatura.
 
 - **SC-001**: El contenido servido por `/api/contenido` coincide con `fuente/contenido.py` (misma generación que el .docx y el
   .pdf) y F3 de *Cumplimiento* está en verde.
-- **SC-002**: *Cumplimiento* muestra 14 de 14 comprobaciones en verde (P1–P7, S1–S4, F1–F3), con 5 páginas, Calibri 12 e
+- **SC-002**: *Cumplimiento* muestra 17 de 17 comprobaciones en verde (P1–P7, S1–S4, F1–F6; F6 como aviso informativo), con 5 páginas, Calibri 12 e
   interlineado 1,5 leídos del propio documento.
 - **SC-003**: El simulador es determinista: la misma entrada (escenario y memoria) devuelve la misma salida, y el
   entrenamiento con la misma semilla devuelve la misma curva.

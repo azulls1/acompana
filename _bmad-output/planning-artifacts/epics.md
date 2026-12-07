@@ -97,7 +97,7 @@ As a profesora evaluadora, I want ver cada modelo natural junto al algoritmo del
 
 ### Story 2.3: Unificado, conclusión y referencias
 
-**Given** `/unificado`, `/conclusion` y `/referencias` **When** se abren **Then** se ven la figura 5 con los dos párrafos de integración, la conclusión del documento y las diez referencias APA **And** el texto coincide con el .docx (F3 en verde).
+**Given** `/unificado`, `/conclusion` y `/referencias` **When** se abren **Then** se ven la figura 5 con los dos párrafos de integración, la conclusión del documento y las once referencias APA (con cursivas y DOI) **And** el texto coincide con el .docx (F3 en verde).
 
 ## Epic 3: Resumen y cumplimiento
 
@@ -105,7 +105,7 @@ As a profesora evaluadora, I want ver cada modelo natural junto al algoritmo del
 
 As a integrante del equipo, I want cada requisito del enunciado comprobado contra el .docx y el .pdf, So that corrija antes del cierre.
 
-**Given** el contenido y el documento entregado **When** corre `cumplimiento.requisitos()` **Then** P1–P7, S1–S4 y F1–F3 cumplen, con 5 páginas y Calibri 12 / 1,5 leídos del documento **And** si el texto del contenido deja de estar en el .docx, el requisito pasa a rojo.
+**Given** el contenido y el documento entregado **When** corre `cumplimiento.requisitos()` **Then** P1–P7, S1–S4 y F1–F6 cumplen (F6, la tabla y los pies a 10 pt, como aviso informativo), con 5 páginas y el cuerpo en Calibri 12 / 1,5 medido en los párrafos del documento **And** si el texto del contenido deja de estar en el .docx, el requisito pasa a rojo.
 
 ### Story 3.2: Resumen y página de cumplimiento
 

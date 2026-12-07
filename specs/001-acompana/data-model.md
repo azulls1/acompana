@@ -43,7 +43,11 @@ Estructura de `datos` (la arma `generar_semilla.construir()`):
 | `unificado[]` | dos párrafos del diagrama unificado | `contenido.UNIFICADO` |
 | `figura_unificada` | `/figuras/prototipo_unificado.png` | `generar_semilla.py` |
 | `conclusion` | párrafo de conclusión | `contenido.CONCLUSION` |
-| `referencias[]` | 10 referencias APA | `contenido.REFERENCIAS` |
+| `referencias[]` | 11 referencias APA en texto plano (sin los `*` de la cursiva) | `contenido.REFERENCIAS` |
+| `referencias_apa[]` | las mismas 11 partidas en tramos `{t, cursiva?, url?}`: cursivas APA 7 y enlaces a los DOI | `generar_semilla.py` |
+| `modelo_alto_nivel` | párrafo del esbozo con objetos, atributos y relaciones | `contenido.MODELO_ALTO_NIVEL` |
+| `modelo_objetos[]` | `{nombre, atributos[]}` × 5, leídos del párrafo anterior | `generar_semilla.py` |
+| `pie_unificado` y `funciones.*.pie` | `{numero, titulo, nota}` de cada figura (APA 7: «Adaptado de…») | `contenido.PIES` |
 | `enunciado` | `{pasos[7], suma_puntos[4], formato}` | `ENUNCIADO` de `generar_semilla.py` |
 
 Los textos van tal como los entrega `contenido.py`; los pasos `natural` y `artificial` conservan los saltos de línea
@@ -143,8 +147,8 @@ otro.
 - **Resultado del entrenamiento**: `{perfil, episodios, semilla, epsilon, situacion, curva[{episodio, tasa_aceptacion,
   recompensa_media, valores}], valores_finales, orden_final, accion_optima, esperado, elegidas, preferida, aprendio}`.
 
-`backend/app/cumplimiento.py`: **Requisito** `{id, grupo, texto, cumplido, evidencia, ruta}`; los ids van de `P1` a `P7`, de
-`S1` a `S4` y de `F1` a `F3`.
+`backend/app/cumplimiento.py`: **Requisito** `{id, grupo, texto, cumplido, aviso, evidencia, ruta}`; los ids van de `P1` a `P7`, de
+`S1` a `S4` y de `F1` a `F6` (17 en total; `aviso` es verdadero solo en F6).
 
 `backend/app/modelo.py`: **Objeto** `{nombre, descripcion, variables[]}` × 5 (Persona, Medicamento, Toma, Situación,
 Acción) y **Relación** `{de, a, texto, cardinalidad}` × 6.

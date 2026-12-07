@@ -19,11 +19,11 @@
 
 | Problema | Equipo | Documento | Portal | Cumplimiento | Pruebas |
 |---|---|---|---|---|---|
-| 💊 Adherencia a los medicamentos en personas mayores que viven solas | 👥 **4** integrantes · **4** funciones cognitivas | 📄 **5** páginas · Calibri 12 · interlineado 1,5 · **5** figuras · **10** referencias APA | 🌐 **14** páginas · **2** figuras isométricas · **9** diagramas | ✅ **14/14** comprobaciones | 🧪 **228** pruebas del backend · **12** del recorrido con navegador |
+| 💊 Adherencia a los medicamentos en personas mayores que viven solas | 👥 **4** integrantes · **4** funciones cognitivas | 📄 **5** páginas · Calibri 12 · interlineado 1,5 · **5** figuras · **11** referencias APA | 🌐 **14** páginas · **2** figuras isométricas · **9** diagramas | ✅ **14/14** comprobaciones | 🧪 **228** pruebas del backend · **12** del recorrido con navegador |
 
 | Función cognitiva | Modelo de la neurociencia o la psicología | Qué hace en el robot |
 |---|---|---|
-| 👁️ **Percepción** (Tema 6) | Marr (1982) · Ellis y Young (1992) | De la cámara RGB-D al vector de rasgos: reconoce a la persona y el medicamento y lee la etiqueta |
+| 👁️ **Percepción** (Tema 6) | Marr (1982) · Ellis y Young (1988/1992) | De la cámara RGB-D al vector de rasgos: reconoce a la persona y el medicamento y lee la etiqueta |
 | 🦾 **Motora** (Tema 6) | Control motor jerárquico, con reflejo | Un árbol de comportamiento elige la acción, el planificador traza el camino y el brazo acerca la dosis con suavidad; un sensor detiene todo al instante |
 | 🧠 **Memoria** (Tema 8) | Atkinson y Shiffrin (1968) · Baddeley y Hitch (1974) | Búfer, memoria de trabajo como pizarra común, bitácora episódica y grafo de medicamentos |
 | ❤️ **Emoción** (Tema 7) | Marcador somático de Damasio (1994) | Valora cada situación, aprende de lo que pasó con `Q ← Q + α(r − Q)` y ordena insistir, esperar o avisar |
@@ -92,7 +92,7 @@ enunciado.
 
 | Integrante | Función | Modelo cognitivo de referencia |
 |---|---|---|
-| Mauricio Alberto Álvarez Aspeitia | 👁️ Percepción visual | Marr (1982); Ellis y Young (1992) |
+| Mauricio Alberto Álvarez Aspeitia | 👁️ Percepción visual | Marr (1982); Ellis y Young (1988/1992) |
 | César Iván Martínez Pérez | 🦾 Función motora | Secuencia jerárquica del control motor |
 | Diego Alfonso Nájera Ortiz | 🧠 Memoria | Atkinson y Shiffrin (1968); Baddeley y Hitch (1974); Baddeley (2000) |
 | **Adonai Samael Hernández Mata** | ❤️ **Emoción** (titular) | Marcador somático de Damasio (1994); Bechara et al. (2000) |
@@ -129,12 +129,12 @@ el formato se lee del propio documento (páginas del PDF exportado por Word, fue
 | Extra | Evidencia |
 |---|---|
 | **Tecnologías de IA concretas** | CNN, estimación de pose 6D, OCR, RRT\*, grafo de conocimiento, transformers, aprendizaje por refuerzo y más, nombradas en cada función |
-| **Modelo de alto nivel** | Cinco objetos (Persona, Medicamento, Toma, Situación y Acción), sus variables y seis relaciones · [/modelo](https://acompana.iagentek.com.mx/modelo) |
+| **Modelo de alto nivel** | Cinco objetos (Persona, Toma, Medicamento, Situación y Acción) con los atributos y las relaciones que esboza el documento, y en el portal sus variables y seis relaciones · [/modelo](https://acompana.iagentek.com.mx/modelo) |
 | **Emoción, con creatividad** | Marcador somático de Damasio (1994) como función elegida · [/funcion/emocion](https://acompana.iagentek.com.mx/funcion/emocion) |
-| **Referencias en APA** | Diez referencias, todas presentes en el documento · [/referencias](https://acompana.iagentek.com.mx/referencias) |
+| **Referencias en APA** | Once referencias con cursivas APA 7 y enlaces a los DOI, todas presentes en el documento · [/referencias](https://acompana.iagentek.com.mx/referencias) |
 
 <details>
-<summary><b>Las 14 comprobaciones del servidor</b></summary>
+<summary><b>Las 17 comprobaciones del servidor</b></summary>
 
 | Id | Grupo | Requisito | Estado |
 |---|---|---|---|
@@ -150,8 +150,11 @@ el formato se lee del propio documento (páginas del PDF exportado por Word, fue
 | S3 | Suma puntos | Elegir con creatividad la emoción | ✅ |
 | S4 | Suma puntos | Citar en APA | ✅ |
 | F1 | Formato | Extensión máxima de 5 páginas | ✅ |
-| F2 | Formato | Calibri 12 e interlineado 1,5 | ✅ |
-| F3 | Formato | El documento entregado dice lo mismo que el portal | ✅ |
+| F2 | Formato | Cuerpo en Calibri 12 con interlineado 1,5 (medido párrafo por párrafo en el .docx) | ✅ |
+| F3 | Formato | El documento entregado dice lo mismo que el portal (todos los bloques de texto) | ✅ |
+| F4 | Formato | Las 5 figuras del documento | ✅ |
+| F5 | Formato | Los 4 integrantes figuran en el documento | ✅ |
+| F6 | Formato | Tabla, pies de figura y cabecera con letra menor (aviso informativo, no es falla) | ⚠️ aviso |
 
 </details>
 
@@ -164,7 +167,7 @@ el formato se lee del propio documento (páginas del PDF exportado por Word, fue
 </tr>
 <tr>
 <td><img src="docs/readme/03-equipo.png" alt="Equipo"><br><sub><b>Equipo</b> · Los cuatro integrantes, cada uno con su función cognitiva y su modelo de la neurociencia o la psicología</sub></td>
-<td><img src="docs/readme/04-percepcion.png" alt="Percepción"><br><sub><b>Percepción</b> · Marr (1982) y Ellis y Young (1992): del modelo natural al algoritmo, con su diagrama de flujo</sub></td>
+<td><img src="docs/readme/04-percepcion.png" alt="Percepción"><br><sub><b>Percepción</b> · Marr (1982) y Ellis y Young (1988/1992): del modelo natural al algoritmo, con su diagrama de flujo</sub></td>
 </tr>
 <tr>
 <td><img src="docs/readme/05-motora.png" alt="Motora"><br><sub><b>Motora</b> · Control motor jerárquico: meta, árbol de comportamiento, planificador RRT*, cinemática inversa y control de impedancia</sub></td>
@@ -176,7 +179,7 @@ el formato se lee del propio documento (páginas del PDF exportado por Word, fue
 </tr>
 <tr>
 <td><img src="docs/readme/09-unificado.png" alt="Diagrama unificado"><br><sub><b>Diagrama unificado</b> · Figura isométrica «El robot por dentro»: las cinco etapas, el reflejo de paro y el aviso por malestar intenso</sub></td>
-<td><img src="docs/readme/10-modelo.png" alt="Modelo de objetos"><br><sub><b>Modelo de objetos</b> · Persona, medicamento, toma, situación y acción, con sus variables y relaciones</sub></td>
+<td><img src="docs/readme/10-modelo.png" alt="Modelo de objetos"><br><sub><b>Modelo de objetos</b> · El esbozo del documento (objetos con atributos y relaciones) y los cinco objetos del portal con sus variables</sub></td>
 </tr>
 <tr>
 <td><img src="docs/readme/11-simulador.png" alt="Simulador · escenario inicial"><br><sub><b>Simulador · escenario inicial</b> · Toma sin novedad y el canal cognitivo reproduciendo su recorrido, etapa por etapa</sub></td>

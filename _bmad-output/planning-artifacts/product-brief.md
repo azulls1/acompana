@@ -83,7 +83,7 @@ paso a paso; y el entrenamiento enseña, con tres perfiles de persona, que el ma
 ## Success Criteria
 
 - El contenido servido coincide con `fuente/contenido.py` y con el .docx entregado.
-- Cumplimiento: 14 de 14 comprobaciones en verde (P1–P7, S1–S4, F1–F3).
+- Cumplimiento: 17 de 17 comprobaciones en verde (P1–P7, S1–S4, F1–F6; F6 es un aviso informativo).
 - Simulador determinista: «Toma sin novedad» da insistir 0,30 > esperar 0,20 > avisar 0,05; «insistir → aceptó» da Q = 0,51.
 - Todas las pruebas del backend en verde, `ng build` sin errores y accesibilidad AA; `anon` de Supabase sin acceso a las tablas.
 - Despliegue con `deploy/deploy.sh` en `acompana.iagentek.com.mx`: hecho el 6-dic-2026 (en vivo, con TLS).

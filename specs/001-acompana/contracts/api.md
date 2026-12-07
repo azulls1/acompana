@@ -71,7 +71,11 @@ La fila de `Acompana_contenido` (ver `data-model.md`) más `actualizado_en`:
   "unificado": [ "Las cuatro funciones se integran alrededor de una memoria de trabajo común, …", "Hay dos atajos, …" ],
   "figura_unificada": "/figuras/prototipo_unificado.png",
   "conclusion": "Acompaña muestra que la bioinspiración no es una metáfora: …",
-  "referencias": [ "Atkinson, R. C., y Shiffrin, R. M. (1968). …", "… 10 referencias APA …" ],
+  "referencias": [ "Atkinson, R. C., y Shiffrin, R. M. (1968). …", "… 11 referencias APA, sin asteriscos …" ],
+  "referencias_apa": [ [ { "t": "Atkinson, R. C., … (Eds.), " }, { "t": "The psychology of learning and motivation", "cursiva": true }, { "t": " (Vol. 2, pp. 89–195). Academic Press. " }, { "t": "https://doi.org/10.1016/S0079-7421(08)60422-3", "url": "https://doi.org/10.1016/S0079-7421(08)60422-3" } ], "…" ],
+  "modelo_alto_nivel": "El prototipo trabaja con cinco objetos y sus atributos: Persona (id, rostro, ánimo), Toma (…) …",
+  "modelo_objetos": [ { "nombre": "Persona", "atributos": ["id", "rostro", "ánimo"] }, "… 5 objetos …" ],
+  "pie_unificado": { "numero": 5, "titulo": "Integración de las cuatro funciones en el prototipo Acompaña.", "nota": "Elaboración propia." },
   "enunciado": { "pasos": [ "Elegir un problema real.", "… 7 pasos …" ],
                  "suma_puntos": [ "Nombrar tecnologías de IA concretas.", "… 4 criterios …" ],
                  "formato": "5 páginas como máximo, Calibri 12, interlineado 1,5. No hace falta código." },
@@ -83,8 +87,9 @@ Solo la clave `reflejo` de la función motora es opcional. Todo el texto es el d
 
 ## GET `/cumplimiento`
 
-Lista de 14 requisitos, en este orden: P1–P7 («Los 7 pasos»), S1–S4 («Suma puntos») y F1–F3 («Formato»). Si no hay .docx en la
-carpeta de entregables, F1–F3 no se emiten (ver `research.md`, R11 sobre S2).
+Lista de 17 requisitos, en este orden: P1–P7 («Los 7 pasos»), S1–S4 («Suma puntos») y F1–F6 («Formato»). Cada uno trae `aviso`
+(true solo en F6: se mide y se muestra, pero no cuenta como falla). Si no hay .docx en la
+carpeta de entregables, F1–F6 no se emiten (ver `research.md`, R11 sobre S2).
 
 ```json
 [
@@ -94,33 +99,38 @@ carpeta de entregables, F1–F3 no se emiten (ver `research.md`, R11 sobre S2).
   { "id": "P5", "grupo": "Los 7 pasos", "texto": "5. Describir cada modelo con su esquema", "cumplido": true,
     "evidencia": "5 figuras en el documento; en cada una el modelo natural va arriba", "ruta": "/funcion/memoria" },
   { "id": "S4", "grupo": "Suma puntos", "texto": "Citar en APA", "cumplido": true,
-    "evidencia": "10 referencias, todas presentes en el documento", "ruta": "/referencias" },
+    "evidencia": "11 referencias, todas presentes en el documento; 11 con la cursiva APA medida en el .docx y 4 con DOI", "ruta": "/referencias" },
   { "id": "F1", "grupo": "Formato", "texto": "Extensión máxima de 5 páginas", "cumplido": true,
     "evidencia": "5 páginas en el PDF exportado por Word", "ruta": "/descargas" },
-  { "id": "F2", "grupo": "Formato", "texto": "Calibri 12 e interlineado 1,5", "cumplido": true,
-    "evidencia": "Estilo Normal: Calibri 12 pt · interlineado 1.5", "ruta": "/descargas" }
+  { "id": "F2", "grupo": "Formato", "texto": "Cuerpo en Calibri 12 con interlineado 1,5", "cumplido": true, "aviso": false,
+    "evidencia": "8598 de 8598 caracteres del cuerpo (texto corrido y referencias) en Calibri 12 a 1,5; estilo Normal: Calibri 12 pt · interlineado 1,5; fuentes del PDF: Calibri, Calibri-Bold, Calibri-Italic", "ruta": "/descargas" },
+  { "id": "F6", "grupo": "Formato", "texto": "Tabla, pies de figura y cabecera con letra menor (aviso informativo)", "cumplido": true, "aviso": true,
+    "evidencia": "tabla: Calibri 10 pt · interlineado 1 · pies de figura: Calibri 10/12 pt · interlineado 1 · …", "ruta": "/descargas" }
 ]
 ```
 
 | Id | Qué comprueba |
 |---|---|
-| P1 | El primer párrafo del problema aparece en el .docx |
-| P2 | La tabla 1 tiene al menos 4 funciones y cada una aparece en el .docx |
-| P3 | Las cuatro funciones de los integrantes son distintas y los cuatro nombres están en el .docx |
-| P4 | El modelo de cada función aparece en el .docx |
-| P5 | El .docx tiene al menos 5 imágenes y el modelo de cada función aparece en él |
-| P6 | El algoritmo de cada función aparece en el .docx |
-| P7 | Los dos párrafos del diagrama unificado aparecen en el .docx |
-| S1 | Las tecnologías de IA de cada función aparecen en el .docx |
-| S2 | «Persona, Medicamento, Toma, Situación y Acción» aparece en el documento |
+| P1 | El primer párrafo del problema aparece en el .docx y trae la cita de la OMS (2003) |
+| P2 | La tabla 1 del .docx tiene una fila por función computacional (cuatro) y coinciden con el portal |
+| P3 | Las cuatro funciones de los integrantes son distintas y cada nombre está en el título de su apartado 2.1 a 2.4 |
+| P4 | El modelo de cada función aparece en el .docx, en cuatro párrafos «Modelo cognitivo» |
+| P5 | El .docx tiene al menos 5 imágenes, el pie «Adaptado de…» de las figuras 1 a 4 y el modelo de cada función |
+| P6 | El algoritmo de cada función aparece en el .docx, en cuatro párrafos «Transferencia a la IA», con cinco pasos por figura |
+| P7 | La sección 3, los dos párrafos de integración y el pie de la figura 5 aparecen en el .docx |
+| S1 | Las tecnologías de IA de cada función y la frase «Tecnologías:» de la integración aparecen en el .docx |
+| S2 | El párrafo del modelo de alto nivel aparece en el .docx con sus cinco objetos, sus atributos «Objeto (a, b, c)» y sus relaciones |
 | S3 | La función emoción está elegida y su modelo menciona el «marcador somático» |
-| S4 | Hay al menos 8 referencias y todas aparecen en el .docx |
+| S4 | Hay al menos 8 referencias, todas en el .docx, con las cursivas APA medidas en los runs del .docx |
 | F1 | Páginas del PDF ≤ 5 (`pypdf`) |
-| F2 | Estilo Normal del .docx en Calibri 12 con interlineado 1,5 |
-| F3 | La conclusión y el segundo párrafo del problema aparecen tal cual en el .docx |
+| F2 | Cuerpo (texto corrido y referencias) en Calibri 12 con interlineado 1,5, medido carácter por carácter en los párrafos del .docx (formato directo, estilo, Normal y tema); fuentes del PDF solo Calibri |
+| F3 | Todos los bloques de texto del portal aparecen tal cual en un párrafo del .docx (encabezado, problema, tabla 1, funciones, pies, integración, modelo de alto nivel, conclusión y referencias) |
+| F4 | El .docx tiene cinco imágenes y los pies Figura 1 a 5 están en el .docx y en el PDF |
+| F5 | Los cuatro integrantes están en la cabecera y en el título de su apartado |
+| F6 | Aviso informativo (`aviso: true`, siempre `cumplido`): tabla, pies de figura y cabecera van a 10 pt con interlineado sencillo |
 
-«Aparece en el .docx» significa que los primeros 70 caracteres del texto, con espacios normalizados, están en el texto
-extraído de `word/document.xml`.
+«Aparece en el .docx» significa que el bloque completo, con espacios normalizados, está dentro de un párrafo del .docx
+(`word/document.xml`).
 
 ## GET `/modelo`
 
